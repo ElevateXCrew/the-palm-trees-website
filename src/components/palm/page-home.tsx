@@ -142,7 +142,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
               <LuxuryButton
                 size="lg"
                 variant="white"
-                onClick={() => onNavigate("product")}
+                onClick={() => onNavigate("products")}
                 icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
                 Explore Our Palm
@@ -330,7 +330,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
             <Reveal delay={0.25} className="mt-10 flex flex-wrap items-center gap-4">
               <LuxuryButton
                 size="lg"
-                onClick={() => onNavigate("product")}
+                onClick={() => onNavigate("products")}
                 icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
                 Discover the Date Palm
@@ -432,7 +432,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
             <Reveal delay={0.2}>
               <LuxuryButton
                 variant="outline"
-                onClick={() => onNavigate("product")}
+                onClick={() => onNavigate("gallery")}
                 icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
                 View the Collection
@@ -523,9 +523,9 @@ export function PageHome({ onNavigate }: PageHomeProps) {
             <LuxuryButton
               size="lg"
               variant="light"
-              onClick={() => onNavigate("product")}
+              onClick={() => onNavigate("products")}
             >
-              Explore the Product
+              Explore the Products
             </LuxuryButton>
           </Reveal>
         </div>

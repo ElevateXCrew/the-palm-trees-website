@@ -63,14 +63,14 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
         </button>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-9 md:flex">
+        <div className="hidden items-center gap-5 lg:gap-7 md:flex">
           {NAV_LINKS.map((link) => (
             <button
               key={link.id}
               onClick={() => go(link.id)}
               data-active={view === link.id}
               className={cn(
-                "nav-link cursor-pointer text-[0.83rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300",
+                "nav-link cursor-pointer text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 xl:text-[0.83rem] xl:tracking-[0.16em]",
                 scrolled
                   ? view === link.id
                     ? "text-forest"
@@ -99,12 +99,12 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
 
           <LuxuryButton
             size="sm"
-            onClick={() => go("product")}
+            onClick={() => go("products")}
             variant={scrolled ? "primary" : "light"}
             icon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
             className="hidden sm:inline-flex"
           >
-            Explore Product
+            Explore Products
           </LuxuryButton>
 
           {/* Mobile menu */}
@@ -162,10 +162,10 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
                 </div>
                 <LuxuryButton
                   className="mt-8 w-full"
-                  onClick={() => go("product")}
+                  onClick={() => go("products")}
                   icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                 >
-                  Explore Product
+                  Explore Products
                 </LuxuryButton>
                 <div className="mt-8 rounded-2xl bg-mist/70 p-5">
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-moss">

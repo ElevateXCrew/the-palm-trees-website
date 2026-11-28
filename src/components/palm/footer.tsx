@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { NAV_LINKS, SITE, SOCIALS, type View } from "@/lib/site";
+import { PRODUCTS } from "@/lib/products";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,7 @@ const socialIcons = {
 } as const;
 
 interface FooterProps {
-  onNavigate: (view: View) => void;
+  onNavigate: (view: View, slug?: string) => void;
 }
 
 export function Footer({ onNavigate }: FooterProps) {
@@ -94,34 +95,28 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="mt-5 space-y-3.5">
               <li>
                 <button
-                  onClick={() => onNavigate("product")}
-                  className="cursor-pointer text-left text-[0.92rem] text-cream/70 transition-colors duration-300 hover:text-cream"
+                  onClick={() => onNavigate("products")}
+                  className="cursor-pointer text-left text-[0.92rem] font-medium text-cream/85 transition-colors duration-300 hover:text-cream"
                 >
-                  The Signature Date Palm
+                  All Six Varieties
                 </button>
               </li>
+              {PRODUCTS.slice(0, 3).map((p) => (
+                <li key={p.slug}>
+                  <button
+                    onClick={() => onNavigate("product-detail", p.slug)}
+                    className="cursor-pointer text-left text-[0.92rem] text-cream/70 transition-colors duration-300 hover:text-cream"
+                  >
+                    {p.name}
+                  </button>
+                </li>
+              ))}
               <li>
                 <button
-                  onClick={() => onNavigate("home")}
+                  onClick={() => onNavigate("blog")}
                   className="cursor-pointer text-left text-[0.92rem] text-cream/70 transition-colors duration-300 hover:text-cream"
                 >
-                  Why Choose Nakhla
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate("home")}
-                  className="cursor-pointer text-left text-[0.92rem] text-cream/70 transition-colors duration-300 hover:text-cream"
-                >
-                  Visual Showcase
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate("contact")}
-                  className="cursor-pointer text-left text-[0.92rem] text-cream/70 transition-colors duration-300 hover:text-cream"
-                >
-                  Book a Site Visit
+                  The Journal
                 </button>
               </li>
             </ul>

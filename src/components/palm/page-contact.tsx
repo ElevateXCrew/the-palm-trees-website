@@ -26,7 +26,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { IMAGES, SITE, SUBJECT_OPTIONS } from "@/lib/site";
+import { IMAGES, SITE, SUBJECT_OPTIONS, type View } from "@/lib/site";
 import { EASE } from "@/lib/motion";
 import { LuxuryButton } from "./luxury-button";
 import { Reveal, SectionHeading } from "./reveal";
@@ -84,7 +84,7 @@ const infoCards = [
 ] as const;
 
 interface PageContactProps {
-  onNavigate?: (view: "home" | "product" | "contact") => void;
+  onNavigate?: (view: View) => void;
 }
 
 export function PageContact({ onNavigate }: PageContactProps) {
@@ -194,7 +194,7 @@ export function PageContact({ onNavigate }: PageContactProps) {
                       </LuxuryButton>
                       {onNavigate && (
                         <LuxuryButton
-                          onClick={() => onNavigate("product")}
+                          onClick={() => onNavigate("products")}
                           icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                         >
                           Explore the Product

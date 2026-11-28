@@ -3,7 +3,15 @@
 /*  details live here so the client can replace them in one place.     */
 /* ------------------------------------------------------------------ */
 
-export type View = "home" | "product" | "contact";
+export type View =
+  | "home"
+  | "products"
+  | "product-detail"
+  | "gallery"
+  | "about"
+  | "blog"
+  | "blog-detail"
+  | "contact";
 
 export const SITE = {
   name: "Nakhla",
@@ -22,7 +30,10 @@ export const SITE = {
 
 export const NAV_LINKS: Array<{ id: View; label: string }> = [
   { id: "home", label: "Home" },
-  { id: "product", label: "Product" },
+  { id: "products", label: "Products" },
+  { id: "gallery", label: "Gallery" },
+  { id: "about", label: "About" },
+  { id: "blog", label: "Blog" },
   { id: "contact", label: "Contact" },
 ];
 
