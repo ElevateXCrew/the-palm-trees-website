@@ -65,12 +65,12 @@ export function routeToHash(view: View, slug?: string | null): string {
 
 /** Browser tab titles per route — slugs are resolved by the caller. */
 export const VIEW_TITLES: Record<View, string> = {
-  home: "Nakhla — Dubai's Finest Date Palms",
-  products: "The Collection — Nakhla Date Palm House",
-  "product-detail": "Variety — Nakhla Date Palm House",
-  gallery: "Gallery — Nakhla Date Palm House",
-  about: "About Us — Nakhla Date Palm House",
-  blog: "Journal — Nakhla Date Palm House",
-  "blog-detail": "Journal — Nakhla Date Palm House",
-  contact: "Contact — Nakhla Date Palm House",
+  home: "The Palm Trees — Dubai’s Finest Date Palms",
+  products: "The Collection — The Palm Trees",
+  "product-detail": "Variety — The Palm Trees",
+  gallery: "Gallery — The Palm Trees",
+  about: "About Us — The Palm Trees",
+  blog: "Journal — The Palm Trees",
+  "blog-detail": "Journal — The Palm Trees",
+  contact: "Contact — The Palm Trees",
 };

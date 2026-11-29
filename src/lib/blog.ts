@@ -34,7 +34,7 @@ export const POSTS: Post[] = [
       src: "/images/blog-varieties.png",
       alt: "Assortment of premium date varieties arranged on marble with palm leaves",
     },
-    author: { name: "The Nakhla Editorial Desk", role: "Palm Specialists" },
+    author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
     featured: true,
     blocks: [
       {
@@ -68,7 +68,7 @@ export const POSTS: Post[] = [
       {
         type: "quote",
         text: "Choosing a variety is choosing a character. The right palm should feel inevitable in its setting — as if the garden had been waiting for it.",
-        cite: "A Nakhla field note",
+        cite: "A field note from The Palm Trees",
       },
       {
         type: "p",
@@ -88,7 +88,7 @@ export const POSTS: Post[] = [
       src: "/images/blog-care.png",
       alt: "Gardener mulching the base of a young date palm in golden morning light",
     },
-    author: { name: "The Nakhla Editorial Desk", role: "Palm Specialists" },
+    author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
     blocks: [
       {
         type: "p",
@@ -125,7 +125,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "Every Nakhla purchase includes a tailored care plan, and our after-care team remains available long after planting — from seasonal feeding schedules to crown maintenance.",
+        text: "Every purchase from The Palm Trees includes a tailored care plan, and our after-care team remains available long after planting — from seasonal feeding schedules to crown maintenance.",
       },
     ],
   },
@@ -141,7 +141,7 @@ export const POSTS: Post[] = [
       src: "/images/blog-landscaping.png",
       alt: "Modern Dubai villa landscape with rows of date palms and geometric paving",
     },
-    author: { name: "The Nakhla Editorial Desk", role: "Palm Specialists" },
+    author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
     blocks: [
       {
         type: "p",
@@ -184,7 +184,7 @@ export const POSTS: Post[] = [
       src: "/images/blog-life-cycle.png",
       alt: "Date palm blossom strands and young green fruit setting beneath the fronds",
     },
-    author: { name: "The Nakhla Editorial Desk", role: "Palm Specialists" },
+    author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
     blocks: [
       {
         type: "p",
@@ -236,7 +236,7 @@ export const POSTS: Post[] = [
       src: "/images/blog-resilience.png",
       alt: "Date palm trees standing among desert sand dunes under a vast blue sky",
     },
-    author: { name: "The Nakhla Editorial Desk", role: "Palm Specialists" },
+    author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
     blocks: [
       {
         type: "p",
@@ -279,7 +279,7 @@ export const POSTS: Post[] = [
       src: "/images/blog-garden-transform.png",
       alt: "Luxury garden pathway lined with tall date palms leading to an elegant residence",
     },
-    author: { name: "The Nakhla Editorial Desk", role: "Palm Specialists" },
+    author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
     featured: false,
     blocks: [
       {

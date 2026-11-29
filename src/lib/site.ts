@@ -14,16 +14,15 @@ export type View =
   | "contact";
 
 export const SITE = {
-  name: "Nakhla",
-  suffix: "Date Palm House",
+  name: "The Palm Trees",
   tagline: "Dubai’s Finest Date Palms",
   description:
-    "Nakhla cultivates and curates exceptional date palm trees for Dubai’s most discerning gardens, estates and landscapes — from hand-selected nursery specimens to white-glove delivery and planting.",
+    "The Palm Trees cultivates and curates exceptional date palm trees for Dubai’s most discerning gardens, estates and landscapes — from hand-selected nursery specimens to white-glove delivery and planting.",
   /* Placeholder contact details — replace with the client’s real data */
   phone: "+971 50 000 0000",
   phoneHref: "tel:+971500000000",
-  email: "hello@nakhla.example",
-  emailHref: "mailto:hello@nakhla.example",
+  email: "hello@thepalmtrees.example",
+  emailHref: "mailto:hello@thepalmtrees.example",
   address: "Palm District, Al Khawaneej, Dubai, United Arab Emirates",
   hours: "Saturday – Thursday · 9:00 AM – 6:00 PM",
 } as const;
@@ -165,7 +164,7 @@ export const PRODUCT = {
   bandTitle: "The Signature Date Palm",
   intro: [
     "Few trees carry the presence of a date palm. Rising from a single sculptural trunk, its crown of arching feather-shaped fronds moves with the desert breeze — casting soft, shifting shade and bearing clusters of golden fruit each season.",
-    "At Nakhla, every date palm is nursery-cultivated in the UAE climate and hand-selected at maturity for form, health and character, then delivered and planted with complete white-glove care.",
+          "At The Palm Trees, every date palm is nursery-cultivated in the UAE climate and hand-selected at maturity for form, health and character, then delivered and planted with complete white-glove care.",
   ],
   quickFacts: [
     { label: "Light", value: "Full sun" },

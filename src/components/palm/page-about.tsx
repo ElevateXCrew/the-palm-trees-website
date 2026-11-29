@@ -46,7 +46,7 @@ const STORY_CHAPTERS = [
   {
     chapter: "Chapter III",
     title: "The House",
-    text: "Today Nakhla serves Dubai's most discerning gardens, estates and landscapes — from the first consultation through white-glove delivery, expert planting and long after-care. One tree or a full avenue, the standard never changes.",
+    text: "Today The Palm Trees serves Dubai's most discerning gardens, estates and landscapes — from the first consultation through white-glove delivery, expert planting and long after-care. One tree or a full avenue, the standard never changes.",
     image: IMAGES.heroGrove,
   },
 ] as const;
@@ -98,7 +98,7 @@ export function PageAbout() {
             className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-sand"
           >
             <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
-            About Nakhla
+            About The Palm Trees
           </motion.span>
           <motion.h1
             variants={fadeUp}
@@ -129,7 +129,7 @@ export function PageAbout() {
                   <span className="italic text-moss">not a warehouse</span>.
                 </>
               }
-              description="Nakhla Date Palm House exists for one tree — and for the people who want it grown well."
+              description="The Palm Trees exists for one tree — and for the people who want it grown well."
             />
             <Reveal delay={0.15}>
               <p className="mt-6 leading-[1.85] text-ink/80">
@@ -195,7 +195,7 @@ export function PageAbout() {
                 <span className="italic text-moss">one standard</span>.
               </>
             }
-            description="The story of Nakhla is the story of a single tree, taken seriously."
+            description="The story of The Palm Trees is the story of a single tree, taken seriously."
           />
 
           <div className="mt-16 space-y-16 lg:space-y-20">
@@ -268,7 +268,7 @@ export function PageAbout() {
 
       {/* ================= WHY CHOOSE US ================= */}
       <section
-        aria-label="Why choose Nakhla"
+        aria-label="Why choose The Palm Trees"
         className="bg-mist/60 bg-[radial-gradient(ellipse_at_bottom,rgba(112,169,130,0.12),transparent_60%)]"
       >
         <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-8 lg:py-28">
@@ -276,7 +276,7 @@ export function PageAbout() {
             eyebrow="Why Choose Us"
             title={
               <>
-                The Nakhla{" "}
+                The Palm Trees{" "}
                 <span className="italic text-moss">difference</span>.
               </>
             }
@@ -336,7 +336,7 @@ export function PageAbout() {
                 own garden.
               </blockquote>
               <p className="mt-6 text-[0.8rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-                The Nakhla Promise
+                The Palm Trees Promise
               </p>
             </Reveal>
           </div>
@@ -377,7 +377,7 @@ export function PageAbout() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-              The best way to understand Nakhla is to stand among the palms.
+              The best way to understand The Palm Trees is to stand among the palms.
               Arrange a nursery visit, or simply tell us about the space you
               are dreaming of.
             </p>

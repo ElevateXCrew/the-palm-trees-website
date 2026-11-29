@@ -64,7 +64,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
       {/* ================= HERO ================= */}
       <section
         ref={heroRef}
-        aria-label="Welcome to Nakhla"
+        aria-label="Welcome to The Palm Trees"
         className="relative min-h-[100svh] overflow-hidden bg-forest-deep"
       >
         {/* Parallax background */}
@@ -349,12 +349,12 @@ export function PageHome({ onNavigate }: PageHomeProps) {
 
       {/* ================= WHY CHOOSE US ================= */}
       <section
-        aria-label="Why choose Nakhla"
+        aria-label="Why choose The Palm Trees"
         className="bg-mist/60 bg-[radial-gradient(ellipse_at_top,rgba(112,169,130,0.12),transparent_60%)]"
       >
         <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-8 lg:py-32">
           <SectionHeading
-            eyebrow="Why Nakhla"
+            eyebrow="Why The Palm Trees"
             title={
               <>
                 Chosen by those who accept{" "}
@@ -405,7 +405,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
                 <div className="relative mt-6 flex items-center gap-3">
                   <Award className="h-4 w-4 text-date-gold" aria-hidden="true" />
                   <span className="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-cream/60">
-                    The Nakhla Promise
+                    The Palm Trees Promise
                   </span>
                 </div>
               </div>

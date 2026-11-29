@@ -55,7 +55,7 @@ export function PageProducts() {
             variants={fadeUp}
             className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75"
           >
-            From the regal Medjool to the noble Ajwa — every Nakhla palm is
+            From the regal Medjool to the noble Ajwa — every palm we offer is
             nursery-cultivated in the UAE and selected by hand. Explore the
             collection and find the character your space is waiting for.
           </motion.p>

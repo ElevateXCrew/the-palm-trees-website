@@ -74,9 +74,9 @@ export function PageBlog() {
             variants={heroChild}
             className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75"
           >
-            Field notes, care guides and design essays from the Nakhla nursery
-            rows — written for the gardeners, architects and date-lovers of
-            Dubai.
+            Field notes, care guides and design essays from The Palm Trees
+            nursery rows — written for the gardeners, architects and
+            date-lovers of Dubai.
           </motion.p>
         </motion.div>
       </section>

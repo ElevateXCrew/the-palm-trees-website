@@ -52,7 +52,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
       >
         <button
           onClick={() => go("home")}
-          aria-label="Nakhla — go to home page"
+          aria-label="The Palm Trees — go to home page"
           className="cursor-pointer transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
         >
           <Logo
@@ -63,7 +63,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
         </button>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-5 lg:gap-7 md:flex">
+        <div className="hidden items-center gap-5 lg:flex lg:gap-7">
           {NAV_LINKS.map((link) => (
             <button
               key={link.id}
@@ -112,8 +112,8 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
             <SheetTrigger asChild>
               <button
                 aria-label="Open navigation menu"
-                className={cn(
-                  "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 md:hidden",
+                  className={cn(
+                    "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 lg:hidden",
                   scrolled
                     ? "border-forest/20 text-forest hover:bg-mist"
                     : "border-white/30 text-white hover:bg-white/10"
@@ -133,7 +133,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
                   </div>
                 </SheetTitle>
                 <SheetDescription className="sr-only">
-                  Nakhla site navigation menu
+                  The Palm Trees site navigation menu
                 </SheetDescription>
               </SheetHeader>
               <div className="flex flex-col px-6 py-8">

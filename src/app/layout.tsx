@@ -19,7 +19,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Nakhla — Dubai’s Finest Date Palms",
+  title: "The Palm Trees — Dubai’s Finest Date Palms",
   description:
     "Premium date palm trees cultivated, curated and delivered across Dubai and the UAE. Hand-selected Phoenix dactylifera specimens for private villas, estates, resorts and public landscapes.",
   keywords: [
@@ -30,21 +30,21 @@ export const metadata: Metadata = {
     "luxury landscaping UAE",
     "Medjool palms",
   ],
-  authors: [{ name: "Nakhla Date Palm House" }],
+  authors: [{ name: "The Palm Trees" }],
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Nakhla — Dubai’s Finest Date Palms",
+    title: "The Palm Trees — Dubai’s Finest Date Palms",
     description:
       "Premium date palm trees cultivated, curated and delivered across Dubai and the UAE.",
     type: "website",
     locale: "en_AE",
-    siteName: "Nakhla Date Palm House",
+    siteName: "The Palm Trees",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nakhla — Dubai’s Finest Date Palms",
+    title: "The Palm Trees — Dubai’s Finest Date Palms",
     description:
       "Premium date palm trees cultivated, curated and delivered across Dubai and the UAE.",
   },

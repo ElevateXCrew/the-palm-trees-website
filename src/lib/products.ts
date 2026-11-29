@@ -111,7 +111,7 @@ export const PRODUCTS: Product[] = [
       "A majestic specimen with a bold trunk and a fountain of deep-green fronds — famed for large, soft, caramel-sweet dates.",
     intro: [
       "Few palms carry the presence of the Medjool. Its broad, sculptural trunk rises into a generous crown of arching fronds, casting deep, cooling shade — while each season the crown hangs with some of the largest and most prized dates grown anywhere in the oasis world.",
-      "At Nakhla, Medjool specimens are nursery-cultivated in the UAE climate and selected by hand for crown balance, trunk character and vitality before they are offered to clients.",
+      "At The Palm Trees, Medjool specimens are nursery-cultivated in the UAE climate and selected by hand for crown balance, trunk character and vitality before they are offered to clients.",
     ],
     quickFacts: [
       { label: "Light", value: "Full sun" },

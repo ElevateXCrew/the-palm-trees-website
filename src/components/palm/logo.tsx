@@ -45,14 +45,14 @@ export function Logo({
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              "font-serif text-[1.65rem] font-semibold tracking-[0.18em] uppercase",
+              "font-serif text-[1.3rem] font-semibold uppercase tracking-[0.14em] xl:text-[1.5rem] xl:tracking-[0.18em]",
               wordClassName
             )}
           >
-            Nakhla
+            The Palm Trees
           </span>
-          <span className="mt-1 text-[0.6rem] font-medium uppercase tracking-[0.32em] opacity-70">
-            Date Palm House
+          <span className="mt-1 text-[0.58rem] font-medium uppercase tracking-[0.3em] opacity-70 xl:text-[0.6rem] xl:tracking-[0.32em]">
+            Dubai · UAE
           </span>
         </span>
       )}

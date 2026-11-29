@@ -34,9 +34,9 @@ export function Footer({ onNavigate }: FooterProps) {
       {/* Giant watermark */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none font-serif text-[16vw] font-semibold leading-none tracking-[0.08em] text-white/[0.04]"
+        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none font-serif text-[8vw] font-semibold leading-none tracking-[0.08em] text-white/[0.04]"
       >
-        NAKHLA
+        THE PALM TREES
       </span>
 
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-10 pt-16 md:px-8 md:pt-20">
@@ -164,7 +164,7 @@ export function Footer({ onNavigate }: FooterProps) {
           )}
         >
           <p>
-            © {new Date().getFullYear()} {SITE.name} {SITE.suffix}. All rights
+            © {new Date().getFullYear()} {SITE.name}. All rights
             reserved.
           </p>
           <p className="text-center sm:text-right">
