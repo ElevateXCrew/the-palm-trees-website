@@ -38,11 +38,11 @@ export const NAV_LINKS: Array<{ id: View; label: string }> = [
 
 export const IMAGES = {
   heroGrove: {
-    src: "/images/palm-grove-wide.png",
+    src: "/images/palm-grove-wide.webp",
     alt: "Date palm grove at golden sunrise with warm light filtering through tall trunks",
   },
   productSpecimen: {
-    src: "/images/palm-product.png",
+    src: "/images/palm-product.webp",
     alt: "Young date palm tree with feather-shaped green fronds in a manicured nursery",
   },
   plantation: {

@@ -31,7 +31,7 @@ export const POSTS: Post[] = [
     excerpt:
       "Medjool, Deglet Noor, Barhi, Khalas, Sukkari, Ajwa — six celebrated varieties, six distinct characters. Learn how to tell them apart and which belongs in your landscape.",
     image: {
-      src: "/images/blog-varieties.png",
+      src: "/images/blog-varieties.webp",
       alt: "Assortment of premium date varieties arranged on marble with palm leaves",
     },
     author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
@@ -85,7 +85,7 @@ export const POSTS: Post[] = [
     excerpt:
       "Deep watering, seasonal feeding and a clean crown: the simple rituals that keep date palms thriving through the UAE's toughest months.",
     image: {
-      src: "/images/blog-care.png",
+      src: "/images/blog-care.webp",
       alt: "Gardener mulching the base of a young date palm in golden morning light",
     },
     author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
@@ -138,7 +138,7 @@ export const POSTS: Post[] = [
     excerpt:
       "Rhythm, silhouette and shadow — how the date palm became the defining vertical of Dubai's gardens, and how to use it with intention.",
     image: {
-      src: "/images/blog-landscaping.png",
+      src: "/images/blog-landscaping.webp",
       alt: "Modern Dubai villa landscape with rows of date palms and geometric paving",
     },
     author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
@@ -181,7 +181,7 @@ export const POSTS: Post[] = [
     excerpt:
       "A season in the crown: how a date forms, ripens and reaches the table — and why each stage has its own name and its own devotees.",
     image: {
-      src: "/images/blog-life-cycle.png",
+      src: "/images/blog-life-cycle.webp",
       alt: "Date palm blossom strands and young green fruit setting beneath the fronds",
     },
     author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
@@ -233,7 +233,7 @@ export const POSTS: Post[] = [
     excerpt:
       "Fronds that feather the wind, roots that seek deep water, a body built of sun — the quiet engineering behind the desert's most elegant survivor.",
     image: {
-      src: "/images/blog-resilience.png",
+      src: "/images/blog-resilience.webp",
       alt: "Date palm trees standing among desert sand dunes under a vast blue sky",
     },
     author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },
@@ -276,7 +276,7 @@ export const POSTS: Post[] = [
     excerpt:
       "Instant scale, moving shade, evening silhouette, a sense of place and a season of golden fruit — five returns on a single planting decision.",
     image: {
-      src: "/images/blog-garden-transform.png",
+      src: "/images/blog-garden-transform.webp",
       alt: "Luxury garden pathway lined with tall date palms leading to an elegant residence",
     },
     author: { name: "The Palm Trees Editorial Desk", role: "Palm Specialists" },

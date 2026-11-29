@@ -78,7 +78,7 @@ export function PageAbout() {
       >
         <div className="absolute inset-0">
           <Image
-            src="/images/about-aerial-grove.png"
+            src="/images/about-aerial-grove.webp"
             alt="Aerial view of neat rows of date palm trees in a desert plantation"
             fill
             priority
@@ -174,7 +174,7 @@ export function PageAbout() {
           </div>
 
           <RevealImage
-            src="/images/about-horticulturist.png"
+            src="/images/about-horticulturist.webp"
             alt="Horticulturist inspecting date palm fronds in sunlit nursery rows"
             className="relative mx-auto aspect-[4/5] w-full max-w-[34rem] rounded-b-[2.5rem] rounded-t-[16rem] shadow-2xl shadow-forest/20"
             sizes="(max-width: 1024px) 100vw, 40vw"

@@ -36,7 +36,7 @@ export function PageBlog() {
       >
         <div className="absolute inset-0">
           <Image
-            src="/images/blog-garden-transform.png"
+            src="/images/blog-garden-transform.webp"
             alt="Luxury garden pathway lined with tall date palms"
             fill
             priority

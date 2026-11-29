@@ -82,10 +82,10 @@ export default function Page() {
       <AnimatePresence mode="wait">
         <motion.main
           key={`${route.view}-${route.slug ?? ""}`}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 26 }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
           animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -18 }}
-          transition={{ duration: 0.5, ease: EASE }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          transition={{ duration: 0.32, ease: EASE }}
           className="flex-1"
         >
           <React.Suspense fallback={<RouteFallback />}>

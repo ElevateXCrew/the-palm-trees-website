@@ -222,7 +222,7 @@ export function PageGallery() {
       >
         <div className="absolute inset-0">
           <Image
-            src="/images/palm-canopy-lookup.png"
+            src="/images/palm-canopy-lookup.webp"
             alt="Looking up through the crown of a date palm at a bright sky"
             fill
             priority

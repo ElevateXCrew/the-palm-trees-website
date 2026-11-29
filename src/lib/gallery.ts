@@ -28,7 +28,7 @@ export const GALLERY_CATEGORIES: Array<GalleryCategory | "All"> = [
 
 export const GALLERY: GalleryItem[] = [
   {
-    src: "/images/palm-grove-wide.png",
+    src: "/images/palm-grove-wide.webp",
     alt: "Date palm grove at golden sunrise with warm light filtering through tall trunks",
     title: "Golden Hour Grove",
     caption: "Sunrise light through the tall trunks of the home grove",
@@ -36,7 +36,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "wide",
   },
   {
-    src: "/images/medjool-palm.png",
+    src: "/images/medjool-palm.webp",
     alt: "Majestic Medjool date palm with a thick trunk and deep-green crown",
     title: "The Medjool Presence",
     caption: "A royal specimen at rest in the evening garden",
@@ -52,7 +52,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "square",
   },
   {
-    src: "/images/palm-trunk-texture.png",
+    src: "/images/palm-trunk-texture.webp",
     alt: "Close-up of date palm trunk bark with diamond-patterned frond bases",
     title: "Diamond Grain",
     caption: "The signature texture of a retired frond base",
@@ -68,7 +68,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "square",
   },
   {
-    src: "/images/desert-oasis.png",
+    src: "/images/desert-oasis.webp",
     alt: "Desert oasis with date palm grove reflected in still water at dusk",
     title: "Still Water Grove",
     caption: "An oasis at dusk — the palm's oldest portrait",
@@ -84,7 +84,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "wide",
   },
   {
-    src: "/images/date-harvest-hands.png",
+    src: "/images/date-harvest-hands.webp",
     alt: "Cupped hands holding freshly harvested golden dates above a woven basket",
     title: "First of the Season",
     caption: "The harvest, gathered by hand",
@@ -100,7 +100,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "wide",
   },
   {
-    src: "/images/palm-silhouette-sunset.png",
+    src: "/images/palm-silhouette-sunset.webp",
     alt: "Date palm silhouettes against a glowing orange and gold sunset sky",
     title: "Evening Calligraphy",
     caption: "Crowns drawn against the sunset",
@@ -124,7 +124,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "square",
   },
   {
-    src: "/images/deglet-noor-palm.png",
+    src: "/images/deglet-noor-palm.webp",
     alt: "Elegant slender Deglet Noor date palm with golden date clusters",
     title: "Light in the Fruit",
     caption: "The famed translucence of the Queen of Dates",
@@ -140,7 +140,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "square",
   },
   {
-    src: "/images/seedling-pots.png",
+    src: "/images/seedling-pots.webp",
     alt: "Young date palm seedlings in nursery pots arranged in rows",
     title: "First Light",
     caption: "Seedlings at the very beginning of the story",

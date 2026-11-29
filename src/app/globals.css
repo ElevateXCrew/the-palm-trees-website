@@ -1,5 +1,13 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "tw-animate-css";
+
+/* Scan only the files that actually ship — unused shadcn components
+   (sidebar, chart, calendar…) no longer inflate the stylesheet. */
+@source "./**/*.{ts,tsx}";
+@source "../components/palm/**/*.{ts,tsx}";
+@source "../lib/**/*.{ts,tsx}";
+@source "../hooks/**/*.{ts,tsx}";
+@source "../components/ui/{button,dialog,input,label,select,separator,sheet,skeleton,textarea,toast,toaster,toggle,tooltip}.tsx";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -104,7 +104,7 @@ export const PRODUCTS: Product[] = [
     latin: "Phoenix dactylifera 'Medjool'",
     epithet: "The King of Dates",
     card: {
-      src: "/images/medjool-palm.png",
+      src: "/images/medjool-palm.webp",
       alt: "Majestic Medjool date palm with a thick trunk and deep-green crown in a luxury Dubai garden",
     },
     short:
@@ -121,7 +121,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       {
-        src: "/images/medjool-palm.png",
+        src: "/images/medjool-palm.webp",
         alt: "Majestic Medjool date palm with a thick trunk and deep-green crown",
         title: "The Specimen",
         note: "Bold trunk, balanced crown",
@@ -227,7 +227,7 @@ export const PRODUCTS: Product[] = [
     latin: "Phoenix dactylifera 'Deglet Noor'",
     epithet: "The Queen of Dates",
     card: {
-      src: "/images/deglet-noor-palm.png",
+      src: "/images/deglet-noor-palm.webp",
       alt: "Elegant slender Deglet Noor date palm with translucent golden date clusters",
     },
     short:
@@ -244,7 +244,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       {
-        src: "/images/deglet-noor-palm.png",
+        src: "/images/deglet-noor-palm.webp",
         alt: "Elegant slender Deglet Noor date palm with golden date clusters",
         title: "The Specimen",
         note: "Poised and luminous",
@@ -350,7 +350,7 @@ export const PRODUCTS: Product[] = [
     latin: "Phoenix dactylifera 'Barhi'",
     epithet: "Golden Syrup, Fresh from the Crown",
     card: {
-      src: "/images/barhi-palm.png",
+      src: "/images/barhi-palm.webp",
       alt: "Date palm with heavy clusters of round golden-yellow Barhi dates",
     },
     short:
@@ -367,7 +367,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       {
-        src: "/images/barhi-palm.png",
+        src: "/images/barhi-palm.webp",
         alt: "Date palm with heavy clusters of round golden-yellow Barhi dates",
         title: "The Specimen",
         note: "Heavy with golden fruit",
@@ -473,7 +473,7 @@ export const PRODUCTS: Product[] = [
     latin: "Phoenix dactylifera 'Khalas'",
     epithet: "The Balanced Classic",
     card: {
-      src: "/images/khalas-palm.png",
+      src: "/images/khalas-palm.webp",
       alt: "Date palm with dense clusters of glossy amber-brown Khalas dates",
     },
     short:
@@ -490,7 +490,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       {
-        src: "/images/khalas-palm.png",
+        src: "/images/khalas-palm.webp",
         alt: "Date palm with dense clusters of glossy amber-brown Khalas dates",
         title: "The Specimen",
         note: "Composed and dependable",
@@ -596,7 +596,7 @@ export const PRODUCTS: Product[] = [
     latin: "Phoenix dactylifera 'Sukkari'",
     epithet: "The Sweet One",
     card: {
-      src: "/images/sukkari-palm.png",
+      src: "/images/sukkari-palm.webp",
       alt: "Date palm with generous clusters of soft golden Sukkari dates in a palace garden",
     },
     short:
@@ -613,7 +613,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       {
-        src: "/images/sukkari-palm.png",
+        src: "/images/sukkari-palm.webp",
         alt: "Date palm with generous clusters of soft golden Sukkari dates",
         title: "The Specimen",
         note: "Bright crown, golden fruit",
@@ -719,7 +719,7 @@ export const PRODUCTS: Product[] = [
     latin: "Phoenix dactylifera 'Ajwa'",
     epithet: "The Noble One",
     card: {
-      src: "/images/ajwa-palm.png",
+      src: "/images/ajwa-palm.webp",
       alt: "Stately dark-trunked Ajwa date palm with deep brown-black date clusters",
     },
     short:
@@ -736,7 +736,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       {
-        src: "/images/ajwa-palm.png",
+        src: "/images/ajwa-palm.webp",
         alt: "Stately dark-trunked Ajwa date palm with deep brown-black date clusters",
         title: "The Specimen",
         note: "Dignified presence",
