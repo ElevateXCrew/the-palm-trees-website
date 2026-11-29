@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Menu, Phone } from "lucide-react";
+import { Menu, Phone, ArrowRight } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -14,7 +14,6 @@ import { cn } from "@/lib/utils";
 import { NAV_LINKS, SITE, type View } from "@/lib/site";
 import { Logo } from "./logo";
 import { LuxuryButton } from "./luxury-button";
-import { ArrowRight } from "lucide-react";
 
 interface NavbarProps {
   view: View;
@@ -43,12 +42,15 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         scrolled
           ? "border-b border-forest/10 bg-white/90 shadow-[0_8px_30px_rgba(18,61,42,0.08)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+          : "border-b border-transparent bg-gradient-to-b from-black/35 via-black/10 to-transparent"
       )}
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-[4.5rem] w-full max-w-7xl items-center justify-between px-6 md:px-8"
+        className={cn(
+          "mx-auto flex w-full items-center justify-between py-0 pl-3 pr-6 transition-all duration-500 md:pl-5 md:pr-8",
+          scrolled ? "h-16" : "h-[4.5rem]"
+        )}
       >
         <button
           onClick={() => go("home")}
@@ -56,7 +58,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
           className="cursor-pointer transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
         >
           <Logo
-            markClassName={scrolled ? "" : ""}
+            priority
             wordClassName={scrolled ? "text-forest" : "text-white"}
             className={scrolled ? "text-forest" : "text-white"}
           />
@@ -69,8 +71,9 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
               key={link.id}
               onClick={() => go(link.id)}
               data-active={view === link.id}
+              aria-current={view === link.id ? "page" : undefined}
               className={cn(
-                "nav-link cursor-pointer text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 xl:text-[0.83rem] xl:tracking-[0.16em]",
+                "nav-link cursor-pointer rounded-sm px-0.5 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 xl:text-[0.83rem] xl:tracking-[0.16em]",
                 scrolled
                   ? view === link.id
                     ? "text-forest"
@@ -85,12 +88,14 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 lg:gap-4">
           <a
             href={SITE.phoneHref}
             className={cn(
-              "hidden items-center gap-2 text-[0.8rem] font-semibold tracking-wide transition-colors duration-300 xl:flex",
-              scrolled ? "text-forest hover:text-moss" : "text-white/85 hover:text-white"
+              "hidden items-center gap-2 rounded-full border px-4 py-2 text-[0.8rem] font-semibold tracking-wide transition-all duration-300 xl:flex",
+              scrolled
+                ? "border-forest/15 text-forest hover:border-forest/40 hover:bg-mist"
+                : "border-white/25 text-white/90 hover:border-white/60 hover:bg-white/10"
             )}
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -112,8 +117,8 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
             <SheetTrigger asChild>
               <button
                 aria-label="Open navigation menu"
-                  className={cn(
-                    "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 lg:hidden",
+                className={cn(
+                  "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 lg:hidden",
                   scrolled
                     ? "border-forest/20 text-forest hover:bg-mist"
                     : "border-white/30 text-white hover:bg-white/10"
@@ -145,6 +150,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
                     <button
                       key={link.id}
                       onClick={() => go(link.id)}
+                      aria-current={view === link.id ? "page" : undefined}
                       className={cn(
                         "group flex cursor-pointer items-center justify-between border-b border-forest/8 py-4 text-left font-serif text-2xl font-medium transition-colors",
                         view === link.id

@@ -31,23 +31,15 @@ interface FooterProps {
 export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="relative mt-auto overflow-hidden bg-forest text-cream/80">
-      {/* Giant watermark */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none font-serif text-[8vw] font-semibold leading-none tracking-[0.08em] text-white/[0.04]"
-      >
-        THE PALM TREES
-      </span>
-
-      <div className="relative mx-auto w-full max-w-7xl px-6 pb-10 pt-16 md:px-8 md:pt-20">
-        <div className="grid gap-12 md:grid-cols-12">
+      <div className="relative mx-auto w-full max-w-7xl px-6 pb-4 pt-6 md:px-8 md:pt-8">
+        <div className="grid gap-6 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5">
             <Logo className="text-cream" wordClassName="text-cream" />
-            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-cream/65">
+            <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-cream/65">
               {SITE.description}
             </p>
-            <div className="mt-7 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3">
               {SOCIALS.map((s) => {
                 const Icon = socialIcons[s.key];
                 return (
@@ -69,7 +61,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sand">
               Explore
             </h3>
-            <ul className="mt-5 space-y-3.5">
+            <ul className="mt-4 space-y-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.id}>
                   <button
@@ -92,7 +84,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sand">
               Collection
             </h3>
-            <ul className="mt-5 space-y-3.5">
+            <ul className="mt-4 space-y-2.5">
               <li>
                 <button
                   onClick={() => onNavigate("products")}
@@ -127,7 +119,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-sand">
               Contact
             </h3>
-            <ul className="mt-5 space-y-4 text-[0.92rem]">
+            <ul className="mt-4 space-y-2.5 text-[0.92rem]">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-date-gold" aria-hidden="true" />
                 <span className="text-cream/70">{SITE.address}</span>
@@ -160,7 +152,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div
           className={cn(
-            "mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-[0.8rem] text-cream/45 sm:flex-row"
+            "mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-4 text-[0.8rem] text-cream/45 sm:flex-row"
           )}
         >
           <p>

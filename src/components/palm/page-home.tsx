@@ -10,20 +10,19 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
-  Award,
   Gem,
   HeartHandshake,
   Leaf,
   MapPin,
   Phone,
   ShieldCheck,
-  Sparkles,
   Sun,
+  Truck,
   Check,
   ChevronDown,
 } from "lucide-react";
 import { IMAGES, PRODUCT, PROMISE_STRIP, SHOWCASE, WHY_CHOOSE_US, type View } from "@/lib/site";
-import { EASE, fadeUp, heroStagger } from "@/lib/motion";
+import { fadeUp, heroStagger } from "@/lib/motion";
 import { LuxuryButton } from "./luxury-button";
 import { Reveal, RevealImage, SectionHeading } from "./reveal";
 
@@ -33,6 +32,7 @@ const whyIcons = {
   beauty: Sun,
   service: ShieldCheck,
   satisfaction: HeartHandshake,
+  delivery: Truck,
 } as const;
 
 interface PageHomeProps {
@@ -118,7 +118,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
 
             <motion.h1
               variants={fadeUp}
-              className="mt-7 font-serif text-[2.9rem] font-medium leading-[1.04] text-white sm:text-6xl lg:text-[4.9rem]"
+              className="mt-7 font-display text-[2.9rem] font-normal leading-[1.04] text-white sm:text-6xl lg:text-[4.9rem]"
             >
               Nature’s Elegance.
               <span className="mt-2 block italic text-sand">
@@ -157,66 +157,8 @@ export function PageHome({ onNavigate }: PageHomeProps) {
                 Contact Us
               </LuxuryButton>
             </motion.div>
-
-            {/* Value stats */}
-            <motion.dl
-              variants={fadeUp}
-              className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-6"
-            >
-              {[
-                ["Hand-selected", "every specimen"],
-                ["Nursery-cultivated", "in the UAE"],
-                ["White-glove", "delivery & planting"],
-              ].map(([a, b]) => (
-                <div key={a} className="flex items-baseline gap-2.5">
-                  <dt className="sr-only">{a}</dt>
-                  <dd className="font-serif text-2xl font-semibold text-white">
-                    {a}
-                  </dd>
-                  <dd className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-white/55">
-                    {b}
-                  </dd>
-                </div>
-              ))}
-            </motion.dl>
           </motion.div>
         </motion.div>
-
-        {/* Floating glass badges */}
-        <div className="absolute bottom-28 right-10 z-10 hidden flex-col items-end gap-4 lg:flex">
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1.1, duration: 0.8, ease: EASE }}
-            className="animate-floaty"
-          >
-            <div className="flex items-center gap-3.5 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 shadow-2xl shadow-black/20 backdrop-blur-xl">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-date-gold/90 text-forest-deep">
-                <Sparkles className="h-4.5 w-4.5" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-white">Premium Quality</p>
-                <p className="text-xs text-white/60">Graded at the nursery</p>
-              </div>
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1.3, duration: 0.8, ease: EASE }}
-            className="animate-floaty-slow"
-          >
-            <div className="flex items-center gap-3.5 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 shadow-2xl shadow-black/20 backdrop-blur-xl">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sage/90 text-forest-deep">
-                <Leaf className="h-4.5 w-4.5" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-white">Living Shade</p>
-                <p className="text-xs text-white/60">Architecture grown, not built</p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
 
         {/* Scroll cue */}
         <motion.button
@@ -270,32 +212,6 @@ export function PageHome({ onNavigate }: PageHomeProps) {
               className="relative aspect-[4/5] rounded-b-[2.5rem] rounded-t-[16rem] shadow-2xl shadow-forest/20"
               sizes="(max-width: 1024px) 100vw, 40vw"
             />
-            {/* Floating harvest card */}
-            <Reveal
-              delay={0.5}
-              y={20}
-              className="absolute -bottom-8 -right-3 sm:right-[-2.5rem]"
-            >
-              <div className="animate-floaty flex items-center gap-4 rounded-2xl border border-forest/8 bg-white/90 p-4 pr-6 shadow-xl shadow-forest/15 backdrop-blur-md">
-                <span className="relative h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-xl">
-                  <Image
-                    src={IMAGES.datesYellow.src}
-                    alt={IMAGES.datesYellow.alt}
-                    fill
-                    sizes="72px"
-                    className="object-cover"
-                  />
-                </span>
-                <div>
-                  <p className="font-serif text-lg font-semibold leading-tight text-forest">
-                    Golden Harvest
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    Fruit clusters ripening beneath the crown
-                  </p>
-                </div>
-              </div>
-            </Reveal>
           </Reveal>
 
           {/* Copy */}
@@ -361,7 +277,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
                 <span className="italic text-moss">nothing ordinary</span>.
               </>
             }
-            description="Five promises that shape everything we grow, deliver and plant across the Emirates."
+            description="Six promises that shape everything we grow, deliver and plant across the Emirates."
           />
 
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -369,7 +285,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
               const Icon = whyIcons[item.key];
               return (
                 <Reveal key={item.key} delay={i * 0.08} className="h-full">
-                  <article className="group relative h-full overflow-hidden rounded-[1.75rem] border border-forest/8 bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:border-forest/15 hover:shadow-[0_28px_60px_-18px_rgba(18,61,42,0.28)]">
+                  <article className="group relative h-full overflow-hidden rounded-[1px] border border-forest/8 bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:border-forest/15 hover:shadow-[0_28px_60px_-18px_rgba(18,61,42,0.28)]">
                     <span
                       aria-hidden="true"
                       className="absolute right-7 top-6 font-serif text-4xl font-semibold text-mist transition-colors duration-500 group-hover:text-sage/40"
@@ -390,30 +306,64 @@ export function PageHome({ onNavigate }: PageHomeProps) {
               );
             })}
 
-            {/* Brand quote card */}
-            <Reveal delay={0.42} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] bg-forest p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_28px_60px_-18px_rgba(11,42,29,0.5)]">
-                <div
-                  aria-hidden="true"
-                  className="absolute -right-14 -top-14 h-44 w-44 rounded-full bg-sage/25 blur-2xl transition-transform duration-700 group-hover:scale-125"
-                />
-                <blockquote className="relative font-serif text-[1.6rem] font-medium italic leading-snug text-cream">
-                  “Rooted in tradition.
-                  <br />
-                  Grown for tomorrow.”
-                </blockquote>
-                <div className="relative mt-6 flex items-center gap-3">
-                  <Award className="h-4 w-4 text-date-gold" aria-hidden="true" />
-                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-cream/60">
-                    The Palm Trees Promise
-                  </span>
-                </div>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
 
+      {/* ================= PREMIUM CTA ================= */}
+      <section aria-label="Get in touch" className="relative overflow-hidden bg-forest-deep">
+        <div className="absolute inset-0">
+          <Image
+            src={IMAGES.plantation.src}
+            alt={IMAGES.plantation.alt}
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-forest-deep/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/60 via-transparent to-forest-deep/70" />
+          <div className="grain absolute inset-0 opacity-[0.06] mix-blend-overlay" aria-hidden="true" />
+        </div>
+
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-8 text-center md:py-10">
+          <Reveal>
+            <span className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-sand">
+              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
+              Begin Your Landscape
+              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
+            </span>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.1] text-white text-balance sm:text-5xl lg:text-6xl">
+              Bring Timeless Natural Beauty{" "}
+              <span className="italic text-sand">to Your Space.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-white/75">
+              Tell us about your garden, estate or project — our specialists
+              will help you choose the palm, and handle everything else.
+            </p>
+          </Reveal>
+          <Reveal delay={0.3} className="mt-6 flex flex-wrap justify-center gap-4">
+            <LuxuryButton
+              size="lg"
+              variant="white"
+              onClick={() => onNavigate("contact")}
+              icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
+              Get in Touch
+            </LuxuryButton>
+            <LuxuryButton
+              size="lg"
+              variant="light"
+              onClick={() => onNavigate("products")}
+            >
+              Explore the Products
+            </LuxuryButton>
+          </Reveal>
+        </div>
+      </section>
       {/* ================= VISUAL SHOWCASE ================= */}
       <section aria-label="Visual showcase" className="bg-white">
         <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-8 lg:py-32">
@@ -475,61 +425,6 @@ export function PageHome({ onNavigate }: PageHomeProps) {
         </div>
       </section>
 
-      {/* ================= PREMIUM CTA ================= */}
-      <section aria-label="Get in touch" className="relative overflow-hidden bg-forest-deep">
-        <div className="absolute inset-0">
-          <Image
-            src={IMAGES.plantation.src}
-            alt={IMAGES.plantation.alt}
-            fill
-            loading="eager"
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-forest-deep/80" />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/60 via-transparent to-forest-deep/70" />
-          <div className="grain absolute inset-0 opacity-[0.06] mix-blend-overlay" aria-hidden="true" />
-        </div>
-
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-28 text-center md:py-36">
-          <Reveal>
-            <span className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-sand">
-              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
-              Begin Your Landscape
-              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.1] text-white text-balance sm:text-5xl lg:text-6xl">
-              Bring Timeless Natural Beauty{" "}
-              <span className="italic text-sand">to Your Space.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-              Tell us about your garden, estate or project — our specialists
-              will help you choose the palm, and handle everything else.
-            </p>
-          </Reveal>
-          <Reveal delay={0.3} className="mt-10 flex flex-wrap justify-center gap-4">
-            <LuxuryButton
-              size="lg"
-              variant="white"
-              onClick={() => onNavigate("contact")}
-              icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            >
-              Get in Touch
-            </LuxuryButton>
-            <LuxuryButton
-              size="lg"
-              variant="light"
-              onClick={() => onNavigate("products")}
-            >
-              Explore the Products
-            </LuxuryButton>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

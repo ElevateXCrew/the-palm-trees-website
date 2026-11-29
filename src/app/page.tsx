@@ -10,13 +10,29 @@ import type { View } from "@/lib/site";
 import { Navbar } from "@/components/palm/navbar";
 import { Footer } from "@/components/palm/footer";
 import { PageHome } from "@/components/palm/page-home";
-import { PageProducts } from "@/components/palm/page-products";
-import { PageProduct } from "@/components/palm/page-product";
-import { PageGallery } from "@/components/palm/page-gallery";
-import { PageAbout } from "@/components/palm/page-about";
-import { PageBlog } from "@/components/palm/page-blog";
-import { PageBlogDetail } from "@/components/palm/page-blog-detail";
-import { PageContact } from "@/components/palm/page-contact";
+
+/* Non-home pages are code-split so the first paint only downloads Home. */
+const PageProducts = React.lazy(() =>
+  import("@/components/palm/page-products").then((m) => ({ default: m.PageProducts }))
+);
+const PageProduct = React.lazy(() =>
+  import("@/components/palm/page-product").then((m) => ({ default: m.PageProduct }))
+);
+const PageGallery = React.lazy(() =>
+  import("@/components/palm/page-gallery").then((m) => ({ default: m.PageGallery }))
+);
+const PageAbout = React.lazy(() =>
+  import("@/components/palm/page-about").then((m) => ({ default: m.PageAbout }))
+);
+const PageBlog = React.lazy(() =>
+  import("@/components/palm/page-blog").then((m) => ({ default: m.PageBlog }))
+);
+const PageBlogDetail = React.lazy(() =>
+  import("@/components/palm/page-blog-detail").then((m) => ({ default: m.PageBlogDetail }))
+);
+const PageContact = React.lazy(() =>
+  import("@/components/palm/page-contact").then((m) => ({ default: m.PageContact }))
+);
 
 export default function Page() {
   const reduce = useReducedMotion();
@@ -72,28 +88,43 @@ export default function Page() {
           transition={{ duration: 0.5, ease: EASE }}
           className="flex-1"
         >
-          {route.view === "home" && <PageHome onNavigate={navigate} />}
-          {route.view === "products" && <PageProducts />}
-          {route.view === "product-detail" &&
-            (product ? (
-              <PageProduct product={product} onNavigate={navigate} />
-            ) : (
-              <NotFound onNavigate={navigate} label="This palm variety" />
-            ))}
-          {route.view === "gallery" && <PageGallery />}
-          {route.view === "about" && <PageAbout />}
-          {route.view === "blog" && <PageBlog />}
-          {route.view === "blog-detail" &&
-            (post ? (
-              <PageBlogDetail post={post} onNavigate={navigate} />
-            ) : (
-              <NotFound onNavigate={navigate} label="This journal article" />
-            ))}
-          {route.view === "contact" && <PageContact onNavigate={navigate} />}
+          <React.Suspense fallback={<RouteFallback />}>
+            {route.view === "home" && <PageHome onNavigate={navigate} />}
+            {route.view === "products" && <PageProducts />}
+            {route.view === "product-detail" &&
+              (product ? (
+                <PageProduct product={product} onNavigate={navigate} />
+              ) : (
+                <NotFound onNavigate={navigate} label="This palm variety" />
+              ))}
+            {route.view === "gallery" && <PageGallery />}
+            {route.view === "about" && <PageAbout />}
+            {route.view === "blog" && <PageBlog />}
+            {route.view === "blog-detail" &&
+              (post ? (
+                <PageBlogDetail post={post} onNavigate={navigate} />
+              ) : (
+                <NotFound onNavigate={navigate} label="This journal article" />
+              ))}
+            {route.view === "contact" && <PageContact onNavigate={navigate} />}
+          </React.Suspense>
         </motion.main>
       </AnimatePresence>
 
       <Footer onNavigate={navigate} />
+    </div>
+  );
+}
+
+/* Brief placeholder while a lazily-loaded page chunk arrives. */
+function RouteFallback() {
+  return (
+    <div
+      role="status"
+      aria-label="Loading"
+      className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-cream"
+    >
+      <span className="h-9 w-9 animate-spin rounded-full border-2 border-forest/20 border-t-forest" />
     </div>
   );
 }

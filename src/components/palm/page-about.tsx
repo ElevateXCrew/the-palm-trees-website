@@ -14,6 +14,7 @@ import {
   Sprout,
   Target,
   ThumbsUp,
+  Truck,
   UserCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -28,6 +29,7 @@ const whyIcons: Record<string, LucideIcon> = {
   beauty: Flower2,
   service: UserCheck,
   satisfaction: ThumbsUp,
+  delivery: Truck,
 };
 
 const STORY_CHAPTERS = [
@@ -280,7 +282,7 @@ export function PageAbout() {
                 <span className="italic text-moss">difference</span>.
               </>
             }
-            description="Five commitments that shape every specimen, every delivery and every relationship."
+            description="Six commitments that shape every specimen, every delivery and every relationship."
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {WHY_CHOOSE_US.map((item, i) => {

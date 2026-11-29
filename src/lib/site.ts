@@ -109,6 +109,11 @@ export const WHY_CHOOSE_US = [
     title: "Customer Satisfaction",
     text: "Long after the palm is planted, our after-care team remains on hand to keep it thriving.",
   },
+  {
+    key: "delivery",
+    title: "Delivery & Planting",
+    text: "White-glove transport and expert planting handled by our own team, from gate to ground.",
+  },
 ] as const;
 
 export const PROMISE_STRIP = [
