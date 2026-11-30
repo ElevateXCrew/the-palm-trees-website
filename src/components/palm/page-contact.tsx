@@ -351,11 +351,7 @@ export function PageContact({ onNavigate }: PageContactProps) {
                         )}
                       </div>
 
-                      <div className="flex flex-col items-start justify-between gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-                        <p className="text-xs leading-relaxed text-muted-foreground">
-                          By submitting, you agree to be contacted about your
-                          inquiry. (Demo — nothing is sent.)
-                        </p>
+                      <div className="flex flex-col items-start justify-between gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-end">
                         <LuxuryButton
                           type="submit"
                           size="lg"
@@ -392,7 +388,7 @@ export function PageContact({ onNavigate }: PageContactProps) {
                     <p className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-moss">
                       {card.label}
                     </p>
-                    <p className="mt-1.5 text-[0.95rem] font-semibold leading-snug text-forest">
+                    <p className="mt-1.5 text-[0.95rem] font-semibold leading-snug text-forest break-words [overflow-wrap:anywhere]">
                       {card.value}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">{card.hint}</p>
@@ -416,17 +412,6 @@ export function PageContact({ onNavigate }: PageContactProps) {
                 );
               })}
             </div>
-
-            {/* Placeholder note */}
-            <Reveal delay={0.3}>
-              <div className="rounded-2xl border border-dashed border-date-gold/60 bg-sand/10 p-5">
-                <p className="text-[0.82rem] leading-relaxed text-ink/75">
-                  <span className="font-semibold text-forest">Placeholder details.</span>{" "}
-                  Phone, email and address above will be replaced with the
-                  client’s real contact information before launch.
-                </p>
-              </div>
-            </Reveal>
 
             {/* Image card */}
             <Reveal delay={0.38} className="flex-1">

@@ -25,7 +25,7 @@ export function Logo({
         )}
       >
         <Image
-          src="/logo.png"
+          src="/logo.webp"
           alt=""
           width={40}
           height={40}

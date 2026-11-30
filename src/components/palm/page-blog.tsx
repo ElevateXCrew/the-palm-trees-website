@@ -196,60 +196,6 @@ export function PageBlog() {
           </div>
         </div>
       </section>
-
-      {/* ================= CTA ================= */}
-      <section
-        aria-label="Visit the nursery"
-        className="relative overflow-hidden bg-forest"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-sage/15 blur-[120px]"
-        />
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-24 text-center md:py-28">
-          <Reveal>
-            <h2 className="font-serif text-4xl font-medium leading-[1.12] text-cream text-balance sm:text-5xl">
-              Curious to see the palms{" "}
-              <span className="italic text-sand">behind the stories?</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-cream/70">
-              Every story in this journal was written among the nursery rows.
-              Come walk them with us — the collection reads best in person.
-            </p>
-          </Reveal>
-          <Reveal
-            delay={0.22}
-            className="mt-9 flex flex-wrap justify-center gap-4"
-          >
-            <a
-              href="#/products"
-              className={cn(
-                ctaBase,
-                "bg-white text-forest hover:bg-mist hover:shadow-xl hover:shadow-black/25"
-              )}
-            >
-              Explore the Collection
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </a>
-            <a
-              href="#/contact"
-              className={cn(
-                ctaBase,
-                "border border-white/45 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-forest hover:shadow-xl hover:shadow-black/25"
-              )}
-            >
-              <span className="transition-transform duration-300 group-hover:-translate-x-1">
-                <Phone className="h-4 w-4" aria-hidden="true" />
-              </span>
-              Talk to a Specialist
-            </a>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

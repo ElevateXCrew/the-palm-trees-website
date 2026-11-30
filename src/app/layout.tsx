@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "The Palm Trees" }],
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/logo.webp", type: "image/webp" }],
   },
   openGraph: {
     title: "The Palm Trees — Dubai’s Finest Date Palms",

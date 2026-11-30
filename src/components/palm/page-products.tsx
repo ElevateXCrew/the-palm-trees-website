@@ -198,55 +198,6 @@ export function PageProducts() {
           </Reveal>
         </div>
       </section>
-
-      {/* ================= CTA ================= */}
-      <section
-        aria-label="Find your variety"
-        className="relative overflow-hidden bg-forest"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-sage/15 blur-[120px]"
-        />
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-24 text-center md:py-28">
-          <Reveal>
-            <h2 className="font-serif text-4xl font-medium leading-[1.12] text-cream text-balance sm:text-5xl">
-              Not sure which variety{" "}
-              <span className="italic text-sand">suits your space?</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-cream/70">
-              Our specialists will walk you through the collection — by phone,
-              by email, or in person among the nursery rows.
-            </p>
-          </Reveal>
-          <Reveal delay={0.22} className="mt-9 flex flex-wrap justify-center gap-4">
-            <LuxuryButton
-              size="lg"
-              variant="white"
-              onClick={() => {
-                window.location.hash = "#/contact";
-              }}
-              icon={<Phone className="h-4 w-4" aria-hidden="true" />}
-              iconSide="left"
-            >
-              Talk to a Specialist
-            </LuxuryButton>
-            <LuxuryButton
-              size="lg"
-              variant="light"
-              onClick={() => {
-                window.location.hash = "#/gallery";
-              }}
-              icon={<Images className="h-4 w-4" aria-hidden="true" />}
-              iconSide="left"
-            >
-              Visit the Gallery
-            </LuxuryButton>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

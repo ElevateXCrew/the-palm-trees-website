@@ -14,7 +14,6 @@ import {
   Sprout,
   Target,
   ThumbsUp,
-  Truck,
   UserCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -29,7 +28,6 @@ const whyIcons: Record<string, LucideIcon> = {
   beauty: Flower2,
   service: UserCheck,
   satisfaction: ThumbsUp,
-  delivery: Truck,
 };
 
 const STORY_CHAPTERS = [
@@ -282,10 +280,11 @@ export function PageAbout() {
                 <span className="italic text-moss">difference</span>.
               </>
             }
-            description="Six commitments that shape every specimen, every delivery and every relationship."
+            description="Five commitments that shape every specimen, every delivery and every relationship."
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {WHY_CHOOSE_US.map((item, i) => {
+            {WHY_CHOOSE_US.filter((item) => item.key !== "delivery").map(
+              (item, i) => {
               const Icon = whyIcons[item.key] ?? Flower2;
               return (
                 <Reveal key={item.key} delay={i * 0.08} className="h-full">
@@ -304,6 +303,72 @@ export function PageAbout() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* ================= CTA ================= */}
+      <section
+        aria-label="Get in touch"
+        className="relative overflow-hidden bg-forest-deep"
+      >
+        <div className="absolute inset-0">
+          <Image
+            src={IMAGES.heroGrove.src}
+            alt={IMAGES.heroGrove.alt}
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-forest-deep/85" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/70 via-transparent to-forest-deep/80" />
+          <div className="grain absolute inset-0 opacity-[0.06] mix-blend-overlay" aria-hidden="true" />
+        </div>
+
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-10 text-center md:py-12">
+          <Reveal>
+            <span className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-sand">
+              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
+              Begin the Conversation
+              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
+            </span>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.12] text-white text-balance sm:text-5xl">
+              Come walk the rows{" "}
+              <span className="italic text-sand">with us</span>.
+            </h2>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-white/75">
+              The best way to understand The Palm Trees is to stand among the palms.
+              Arrange a nursery visit, or simply tell us about the space you
+              are dreaming of.
+            </p>
+          </Reveal>
+          <Reveal delay={0.3} className="mt-6 flex flex-wrap justify-center gap-4">
+            <LuxuryButton
+              size="lg"
+              variant="white"
+              onClick={() => {
+                window.location.hash = "#/contact";
+              }}
+              icon={<Phone className="h-4 w-4" aria-hidden="true" />}
+              iconSide="left"
+            >
+              Get in Touch
+            </LuxuryButton>
+            <LuxuryButton
+              size="lg"
+              variant="light"
+              onClick={() => {
+                window.location.hash = "#/gallery";
+              }}
+              icon={<Images className="h-4 w-4" aria-hidden="true" />}
+              iconSide="left"
+            >
+              See the Gallery
+            </LuxuryButton>
+          </Reveal>
         </div>
       </section>
 
@@ -345,71 +410,6 @@ export function PageAbout() {
         </div>
       </section>
 
-      {/* ================= CTA ================= */}
-      <section
-        aria-label="Get in touch"
-        className="relative overflow-hidden bg-forest-deep"
-      >
-        <div className="absolute inset-0">
-          <Image
-            src={IMAGES.heroGrove.src}
-            alt={IMAGES.heroGrove.alt}
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-forest-deep/85" />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/70 via-transparent to-forest-deep/80" />
-          <div className="grain absolute inset-0 opacity-[0.06] mix-blend-overlay" aria-hidden="true" />
-        </div>
-
-        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-28 text-center md:py-32">
-          <Reveal>
-            <span className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-sand">
-              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
-              Begin the Conversation
-              <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.12] text-white text-balance sm:text-5xl">
-              Come walk the rows{" "}
-              <span className="italic text-sand">with us</span>.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-              The best way to understand The Palm Trees is to stand among the palms.
-              Arrange a nursery visit, or simply tell us about the space you
-              are dreaming of.
-            </p>
-          </Reveal>
-          <Reveal delay={0.3} className="mt-10 flex flex-wrap justify-center gap-4">
-            <LuxuryButton
-              size="lg"
-              variant="white"
-              onClick={() => {
-                window.location.hash = "#/contact";
-              }}
-              icon={<Phone className="h-4 w-4" aria-hidden="true" />}
-              iconSide="left"
-            >
-              Get in Touch
-            </LuxuryButton>
-            <LuxuryButton
-              size="lg"
-              variant="light"
-              onClick={() => {
-                window.location.hash = "#/gallery";
-              }}
-              icon={<Images className="h-4 w-4" aria-hidden="true" />}
-              iconSide="left"
-            >
-              See the Gallery
-            </LuxuryButton>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }
