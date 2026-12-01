@@ -4,12 +4,9 @@ import * as React from "react";
 import {
   Instagram,
   Facebook,
-  Linkedin,
-  Twitter,
   Phone,
   Mail,
   MapPin,
-  Clock,
   ArrowUpRight,
 } from "lucide-react";
 import { NAV_LINKS, SITE, SOCIALS, type View } from "@/lib/site";
@@ -20,8 +17,6 @@ import { cn } from "@/lib/utils";
 const socialIcons = {
   instagram: Instagram,
   facebook: Facebook,
-  linkedin: Linkedin,
-  twitter: Twitter,
 } as const;
 
 interface FooterProps {
@@ -46,6 +41,8 @@ export function Footer({ onNavigate }: FooterProps) {
                   <a
                     key={s.key}
                     href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={s.label}
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-cream/70 transition-all duration-300 hover:-translate-y-1 hover:border-date-gold hover:bg-white/10 hover:text-date-gold"
                   >
@@ -141,10 +138,6 @@ export function Footer({ onNavigate }: FooterProps) {
                 >
                   {SITE.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-date-gold" aria-hidden="true" />
-                <span className="text-cream/70">{SITE.hours}</span>
               </li>
             </ul>
           </div>

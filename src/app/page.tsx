@@ -5,8 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EASE } from "@/lib/motion";
 import { parseHash, routeToHash, VIEW_TITLES, type Route } from "@/lib/router";
 import { getProduct } from "@/lib/products";
+import { getProductDetail } from "@/lib/product-details";
 import { getPost } from "@/lib/blog";
-import type { View } from "@/lib/site";
+import { SITE, type View } from "@/lib/site";
 import { Navbar } from "@/components/palm/navbar";
 import { Footer } from "@/components/palm/footer";
 import { PageHome } from "@/components/palm/page-home";
@@ -14,6 +15,9 @@ import { PageHome } from "@/components/palm/page-home";
 /* Non-home pages are code-split so the first paint only downloads Home. */
 const PageProducts = React.lazy(() =>
   import("@/components/palm/page-products").then((m) => ({ default: m.PageProducts }))
+);
+const PageProductDetail = React.lazy(() =>
+  import("@/components/palm/page-product-detail").then((m) => ({ default: m.PageProductDetail }))
 );
 const PageProduct = React.lazy(() =>
   import("@/components/palm/page-product").then((m) => ({ default: m.PageProduct }))
@@ -45,6 +49,16 @@ export default function Page() {
     setRoute(next);
     window.scrollTo(0, 0);
     document.title = VIEW_TITLES[next.view];
+    /* Self-referencing canonical for the active view (hash SPA). */
+    const hash = routeToHash(next.view, next.slug);
+    const canonical = hash === "#/" ? `${SITE.url}/` : `${SITE.url}/${hash}`;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = canonical;
   }, []);
 
   /* Hash router — deep links like #/products/medjool work on first load. */
@@ -72,8 +86,20 @@ export default function Page() {
       ? getProduct(route.slug)
       : undefined;
 
+  const detail =
+    route.view === "product-detail" && route.slug
+      ? getProductDetail(route.slug)
+      : undefined;
+
   const post =
     route.view === "blog-detail" && route.slug ? getPost(route.slug) : undefined;
+
+  /* Specific browser title for product detail pages. */
+  React.useEffect(() => {
+    if (route.view !== "product-detail") return;
+    const name = product?.name ?? detail?.name;
+    if (name) document.title = `${name} — The Palm Trees`;
+  }, [route.view, product, detail]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -94,6 +120,8 @@ export default function Page() {
             {route.view === "product-detail" &&
               (product ? (
                 <PageProduct product={product} onNavigate={navigate} />
+              ) : detail ? (
+                <PageProductDetail detail={detail} />
               ) : (
                 <NotFound onNavigate={navigate} label="This palm variety" />
               ))}

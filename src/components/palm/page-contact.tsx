@@ -210,11 +210,6 @@ export function PageContact({ onNavigate }: PageContactProps) {
                     <h2 className="mt-3 font-serif text-3xl font-semibold text-forest">
                       Tell us about your space
                     </h2>
-                    <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                      Fields marked with an asterisk are required. This
-                      demonstration form validates your input locally and does
-                      not send or store any data.
-                    </p>
 
                     <form
                       onSubmit={handleSubmit(onSubmit)}

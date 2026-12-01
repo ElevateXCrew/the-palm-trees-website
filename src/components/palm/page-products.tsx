@@ -2,13 +2,26 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Images, Phone, Leaf, Sprout } from "lucide-react";
+import { ArrowRight, Images, Leaf, Sprout } from "lucide-react";
 import { IMAGES } from "@/lib/site";
-import { PRODUCTS } from "@/lib/products";
 import { fadeUp, heroStagger } from "@/lib/motion";
 import { LuxuryButton } from "./luxury-button";
 import { Reveal, SectionHeading } from "./reveal";
-import { cn } from "@/lib/utils";
+
+/* Products currently offered — each links to a data-driven detail page. */
+const COLLECTION_CARDS = [
+  {
+    slug: "pakistani-washington",
+    name: "Pakistani Washington Palm",
+    epithet: "Strength & Beauty",
+    latin: "Washingtonia (Pakistani selection)",
+    short:
+      "Tall, fast-growing statement palm with a sturdy trunk and fan-shaped leaves — from 450 AED (1 m trunk height) to 3,600 AED.",
+    image: IMAGES.plantation,
+    tag: "From 450 AED",
+    go: "#/products/pakistani-washington",
+  },
+];
 
 export function PageProducts() {
   return (
@@ -48,33 +61,94 @@ export function PageProducts() {
             variants={fadeUp}
             className="mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] text-white text-balance sm:text-6xl lg:text-7xl"
           >
-            Six varieties.{" "}
+            The Collection.{" "}
             <span className="italic text-sand">One standard.</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
             className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75"
           >
-            From the regal Medjool to the noble Ajwa — every palm we offer is
-            nursery-cultivated in the UAE and selected by hand. Explore the
-            collection and find the character your space is waiting for.
+            Every tree we supply is sourced, delivered and installed to one
+            standard. Talk to our team for current stock, heights and
+            quotations.
           </motion.p>
         </motion.div>
       </section>
 
+      {/* ================= PRODUCT GRID ================= */}
+      <section aria-label="Available products" className="bg-white">
+        <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-8 lg:py-24">
+          <SectionHeading
+            eyebrow="Now Offering"
+            title={
+              <>
+                The Pakistani Washington{" "}
+                <span className="italic text-moss">palm.</span>
+              </>
+            }
+            description="Bold silhouettes with rapid growth and easy maintenance — trunk height customisation available."
+          />
+          <div className="mt-14 flex flex-wrap gap-7">
+            {COLLECTION_CARDS.map((card) => (
+              <Reveal key={card.slug} className="w-full max-w-sm">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-forest/10 bg-cream/60 transition-all duration-400 hover:-translate-y-1 hover:border-forest/25 hover:shadow-[0_22px_48px_-20px_rgba(18,61,42,0.3)]">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={card.image.src}
+                      alt={card.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 24rem, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-forest">
+                      {card.tag}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="font-serif text-2xl font-semibold text-forest">
+                      {card.name}
+                    </h3>
+                    <p className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-moss/80">
+                      {card.epithet}
+                    </p>
+                    <p className="mt-1 font-serif text-sm italic text-muted-foreground">
+                      {card.latin}
+                    </p>
+                    <p className="mt-3 flex-1 text-[0.92rem] leading-relaxed text-muted-foreground">
+                      {card.short}
+                    </p>
+                    <LuxuryButton
+                      variant="outline"
+                      size="sm"
+                      className="mt-6 self-start"
+                      icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                      onClick={() => {
+                        window.location.hash = card.go;
+                      }}
+                    >
+                      View Details
+                    </LuxuryButton>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ================= INTRO STRIP ================= */}
-      <section aria-label="Collection introduction" className="border-b border-forest/8 bg-white">
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-12 md:grid-cols-3 md:px-8">
+      <section aria-label="Collection introduction" className="bg-white">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-14 md:grid-cols-3 md:px-8">
           {[
             {
               icon: Leaf,
-              title: "Six Distinct Characters",
-              text: "Each variety carries its own trunk, crown and fruit — matched to your landscape, not forced into it.",
+              title: "Nursery Grown",
+              text: "Every specimen is grown on under UAE sun and inspected row by row before it carries our name.",
             },
             {
               icon: Sprout,
-              title: "Nursery Cultivated",
-              text: "Every specimen is grown on under UAE sun and inspected row by row before it carries our name.",
+              title: "Site-Matched Advice",
+              text: "We advise on species, size, planting methods and aftercare for each landscape.",
             },
             {
               icon: Images,
@@ -98,104 +172,6 @@ export function PageProducts() {
               </div>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* ================= PRODUCT GRID ================= */}
-      <section aria-label="The six date palm varieties" className="bg-cream">
-        <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-8 lg:py-28">
-          <SectionHeading
-            eyebrow="The Collection"
-            title={
-              <>
-                Choose your{" "}
-                <span className="italic text-moss">character</span>.
-              </>
-            }
-            description="Six celebrated date palm varieties — each with its own detail page, photography and specifications."
-          />
-
-          <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {PRODUCTS.map((product, i) => (
-              <Reveal key={product.slug} delay={(i % 3) * 0.09} className="h-full">
-                <a
-                  href={`#/products/${product.slug}`}
-                  aria-label={`View details: ${product.name}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-forest/10 bg-white transition-all duration-500 hover:-translate-y-2 hover:border-forest/25 hover:shadow-[0_30px_60px_-18px_rgba(18,61,42,0.35)]"
-                >
-                  {/* Watermark number */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-6 top-5 z-10 font-serif text-4xl font-semibold text-white/50 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] transition-colors duration-500 group-hover:text-white/80"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-
-                  {/* Image */}
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <Image
-                      src={product.card.src}
-                      alt={product.card.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-[1.3s] ease-out group-hover:scale-[1.08]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-forest/45 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-6">
-                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-sand">
-                        {product.epithet}
-                      </p>
-                      <p className="mt-1.5 font-serif text-[0.95rem] italic text-white/75">
-                        {product.latin}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Body */}
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-serif text-[1.55rem] font-semibold text-forest transition-colors duration-300 group-hover:text-moss">
-                      {product.name}
-                    </h3>
-                    <p className="mt-2.5 flex-1 text-[0.92rem] leading-relaxed text-muted-foreground">
-                      {product.short}
-                    </p>
-                    <div className="mt-6 flex items-center justify-between border-t border-forest/10 pt-5">
-                      <span className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold tracking-wide text-forest">
-                        View Details
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5"
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-moss/70">
-                        {product.quickFacts[3].value.split(",")[0]}
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Placeholder note */}
-          <Reveal delay={0.2} className="mt-12">
-            <p
-              className={cn(
-                "mx-auto flex max-w-2xl items-start justify-center gap-2.5 text-center text-[0.85rem] leading-relaxed text-muted-foreground"
-              )}
-            >
-              <span
-                className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-date-gold"
-                aria-hidden="true"
-              />
-              Demonstration catalogue — fruit and habit descriptions are
-              general variety knowledge; specimen-specific details are shared
-              at enquiry.
-            </p>
-          </Reveal>
         </div>
       </section>
     </>

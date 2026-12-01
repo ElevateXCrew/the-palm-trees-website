@@ -14,16 +14,17 @@ export type View =
   | "contact";
 
 export const SITE = {
+  url: "https://thepalmtrees.ae",
   name: "The Palm Trees",
   tagline: "Dubai’s Finest Date Palms",
   description:
     "The Palm Trees cultivates and curates exceptional date palm trees for Dubai’s most discerning gardens, estates and landscapes — from hand-selected nursery specimens to white-glove delivery and planting.",
   /* Placeholder contact details — replace with the client’s real data */
-  phone: "+971 50 000 0000",
-  phoneHref: "tel:+971500000000",
+  phone: "+971 54 410 5298",
+  phoneHref: "https://wa.me/971544105298",
   email: "hello@thepalmtrees.example",
   emailHref: "mailto:hello@thepalmtrees.example",
-  address: "Palm District, Al Khawaneej, Dubai, United Arab Emirates",
+  address: "UAE Dubai 25314 Dubai, United Arab Emirates",
   hours: "Saturday – Thursday · 9:00 AM – 6:00 PM",
 } as const;
 
@@ -301,8 +302,6 @@ export const SUBJECT_OPTIONS = [
 ] as const;
 
 export const SOCIALS = [
-  { label: "Instagram", href: "#", key: "instagram" },
-  { label: "Facebook", href: "#", key: "facebook" },
-  { label: "LinkedIn", href: "#", key: "linkedin" },
-  { label: "X", href: "#", key: "twitter" },
+  { label: "Instagram", href: "https://www.instagram.com/thepalmtrees_uae/", key: "instagram" },
+  { label: "Facebook", href: "https://www.facebook.com/thepalmtreesuae/", key: "facebook" },
 ] as const;

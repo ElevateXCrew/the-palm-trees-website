@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Libre_Baskerville, Manrope } from "next/font/google";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -28,6 +29,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  alternates: {
+    canonical: "/",
+  },
   title: "The Palm Trees — Dubai’s Finest Date Palms",
   description:
     "Premium date palm trees cultivated, curated and delivered across Dubai and the UAE. Hand-selected Phoenix dactylifera specimens for private villas, estates, resorts and public landscapes.",
@@ -44,9 +49,10 @@ export const metadata: Metadata = {
     icon: [{ url: "/logo.webp", type: "image/webp" }],
   },
   openGraph: {
-    title: "The Palm Trees — Dubai’s Finest Date Palms",
+    title: "The Palm Trees – Dubai’s Finest Date Palms",
     description:
       "Premium date palm trees cultivated, curated and delivered across Dubai and the UAE.",
+    url: SITE.url,
     type: "website",
     locale: "en_AE",
     siteName: "The Palm Trees",
