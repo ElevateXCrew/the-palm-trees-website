@@ -17,9 +17,64 @@ const COLLECTION_CARDS = [
     latin: "Washingtonia (Pakistani selection)",
     short:
       "Tall, fast-growing statement palm with a sturdy trunk and fan-shaped leaves — from 450 AED (1 m trunk height) to 3,600 AED.",
-    image: IMAGES.plantation,
+    image: { src: "/Pakistani-Washington-Palm.png", alt: "Pakistani Washington palm trees" },
     tag: "From 450 AED",
     go: "#/products/pakistani-washington",
+  },
+  {
+    slug: "coconut-palm",
+    name: "Coconut Palm Tree",
+    epithet: "Tropical Shade",
+    latin: "Cocos nucifera",
+    short:
+      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
+    image: { src: "/Coconut-Palm-Tree.png", alt: "Coconut palm tree" },
+    tag: "From 1,600 AED",
+    go: "#/products/coconut-palm",
+  },
+  {
+    slug: "olive-tree",
+    name: "Olive Tree",
+    epithet: "Mediterranean Heritage",
+    latin: "Olea europaea",
+    short:
+      "A Mediterranean classic with silvery foliage and a sculptural trunk — a long-lived feature tree for courtyards and entrances.",
+    image: { src: "/Olive-Tree.png", alt: "Olive tree" },
+    tag: "9,500 AED",
+    go: "#/products/olive-tree",
+  },
+  {
+    slug: "date-palm",
+    name: "Phoenix Dactylifera “Date Palm”",
+    epithet: "Timeless Abundance",
+    latin: "Phoenix dactylifera",
+    short:
+      "The classic date palm of the region — feathery blue-green fronds, a diamond-scarred trunk and sweet, edible dates. From 650 AED (1 m trunk height) to 2,200 AED.",
+    image: { src: "/Phoenix-Dactylifera.png", alt: "Phoenix dactylifera date palm tree" },
+    tag: "From 650 AED",
+    go: "#/products/date-palm",
+  },
+  {
+    slug: "spanish-washington",
+    name: "Spanish Washington Palm Trees",
+    epithet: "Elegant Height",
+    latin: "Washingtonia (Spanish selection)",
+    short:
+      "Fast-growing palm with a tall, slender trunk and lush fan-shaped leaves — from 750 AED (1 m trunk height) to 6,000 AED.",
+    image: { src: "/Spanish-Washington-Palm-Trees.png", alt: "Spanish Washington palm trees" },
+    tag: "From 750 AED",
+    go: "#/products/spanish-washington",
+  },
+  {
+    slug: "wax-palm",
+    name: "Wax Palm Tree",
+    epithet: "Architectural Calm",
+    latin: "Wax palm selection",
+    short:
+      "A clean, architectural palm supplied at 1 M – 5 M trunk heights — from 600 AED (1 M trunk height) to 3,000 AED.",
+    image: { src: "/Wax-Palm-Tree.png", alt: "Wax palm tree" },
+    tag: "From 600 AED",
+    go: "#/products/wax-palm",
   },
 ];
 
@@ -82,11 +137,11 @@ export function PageProducts() {
             eyebrow="Now Offering"
             title={
               <>
-                The Pakistani Washington{" "}
-                <span className="italic text-moss">palm.</span>
+                Palms ready for{" "}
+                <span className="italic text-moss">delivery.</span>
               </>
             }
-            description="Bold silhouettes with rapid growth and easy maintenance — trunk height customisation available."
+            description="Statement palms with trunk height customisation — every tree sourced, delivered and installed to one standard."
           />
           <div className="mt-14 flex flex-wrap gap-7">
             {COLLECTION_CARDS.map((card) => (

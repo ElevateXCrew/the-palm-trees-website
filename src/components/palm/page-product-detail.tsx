@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -130,7 +130,12 @@ export function PageProductDetail({ detail }: PageProductDetailProps) {
 
       {/* ================= SECTIONS ================= */}
       {detail.sections.map((section, i) => (
-        <SectionBlock key={`${detail.slug}-${i}`} section={section} index={i} />
+        <SectionBlock
+          key={`${detail.slug}-${i}`}
+          section={section}
+          index={i}
+          productName={detail.name}
+        />
       ))}
     </>
   );
@@ -139,10 +144,13 @@ export function PageProductDetail({ detail }: PageProductDetailProps) {
 function SectionBlock({
   section,
   index,
+  productName,
 }: {
   section: ProductDetailSection;
   index: number;
+  productName: string;
 }) {
+  const [selectedHeight, setSelectedHeight] = useState(0);
   const bg = index % 2 === 0 ? "bg-white" : "bg-cream";
   const wrap = "mx-auto w-full max-w-7xl px-6 py-20 md:px-8 lg:py-24";
   const narrow = "mx-auto w-full max-w-3xl px-6 md:px-8";
@@ -160,6 +168,123 @@ function SectionBlock({
             {section.text}
           </p>
         </Reveal>
+      </section>
+    );
+  }
+
+  if (section.kind === "pricing") {
+    const selected = Math.min(selectedHeight, section.rows.length - 1);
+    const row = section.rows[selected] ?? section.rows[0];
+    const whatsappPriceHref = whatsappHref(
+      `Hello The Palm Trees, I would like a quotation for ${productName}. Trunk height: ${row.height} (price ${row.price}). My quantity and project location are:`
+    );
+    const gridStyle = {
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    };
+
+    return (
+      <section aria-label={section.eyebrow} className={bg}>
+        <div className={cn(narrow, "py-20 lg:py-24")}>
+          <SectionHeading
+            eyebrow={section.eyebrow}
+            title={<Title title={section.title} accent={section.accent} />}
+            description={section.description}
+          />
+
+          {/* Interactive height filter */}
+          <Reveal delay={0.1}>
+            <div className="mt-12 rounded-[1.75rem] border border-forest/10 bg-white p-7 md:p-9">
+              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-moss">
+                Select Trunk Height
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {section.rows.map((r, i) => (
+                  <button
+                    key={r.height}
+                    type="button"
+                    onClick={() => setSelectedHeight(i)}
+                    aria-pressed={i === selected}
+                    className={cn(
+                      "rounded-full border px-4.5 py-2.5 text-sm font-semibold transition-all duration-200",
+                      i === selected
+                        ? "border-forest bg-forest text-cream shadow-[0_10px_24px_-12px_rgba(18,61,42,0.6)]"
+                        : "border-forest/20 bg-white text-forest hover:border-forest/50 hover:bg-mist/50"
+                    )}
+                  >
+                    {r.height}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-end justify-between gap-5 border-t border-forest/10 pt-6">
+                <div>
+                  <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-moss/80">
+                    {row.height} trunk height
+                  </p>
+                  <p className="mt-2 font-serif text-4xl font-semibold text-forest sm:text-5xl">
+                    {row.price}
+                  </p>
+                </div>
+                <LuxuryButton
+                  variant="outline"
+                  icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+                  iconSide="left"
+                  onClick={() =>
+                    window.open(whatsappPriceHref, "_blank", "noopener,noreferrer")
+                  }
+                >
+                  Request {row.height} on WhatsApp
+                </LuxuryButton>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Full price table */}
+          <Reveal delay={0.16}>
+            <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-forest/10 bg-white">
+              <div
+                style={gridStyle}
+                className="grid gap-x-6 border-b border-forest/10 bg-mist/50 px-6 py-4 sm:px-8"
+              >
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-forest">
+                  Trunk Height
+                </p>
+                <p className="text-right text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-forest">
+                  Price
+                </p>
+              </div>
+              <div className="divide-y divide-forest/8 px-6 sm:px-8">
+                {section.rows.map((r, i) => (
+                  <button
+                    key={r.height}
+                    type="button"
+                    onClick={() => setSelectedHeight(i)}
+                    aria-pressed={i === selected}
+                    style={gridStyle}
+                    className={cn(
+                      "grid w-full gap-x-6 py-3.5 text-left transition-colors duration-150",
+                      i === selected ? "bg-mist/40" : "hover:bg-mist/25"
+                    )}
+                  >
+                    <span className="text-[0.95rem] leading-snug text-forest">
+                      {r.height}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-right text-[0.95rem] leading-snug",
+                        i === selected
+                          ? "font-semibold text-forest"
+                          : "text-forest/90"
+                      )}
+                    >
+                      {r.price}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </section>
     );
   }
@@ -248,6 +373,33 @@ function SectionBlock({
               </div>
             </Reveal>
           )}
+        </div>
+      </section>
+    );
+  }
+
+  if (section.kind === "image") {
+    return (
+      <section aria-label={section.alt} className={bg}>
+        <div className={cn(narrow, "py-16 lg:py-20")}>
+          <Reveal>
+            <figure className="overflow-hidden rounded-[1.75rem] border border-forest/10 bg-white p-3">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.35rem]">
+                <Image
+                  src={section.src}
+                  alt={section.alt}
+                  fill
+                  sizes="(min-width: 1024px) 48rem, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              {section.caption && (
+                <figcaption className="px-4 pb-2 pt-4 text-center text-[0.8rem] font-medium tracking-wide text-muted-foreground">
+                  {section.caption}
+                </figcaption>
+              )}
+            </figure>
+          </Reveal>
         </div>
       </section>
     );

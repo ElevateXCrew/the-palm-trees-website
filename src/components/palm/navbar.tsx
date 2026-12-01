@@ -41,8 +41,8 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         scrolled
-          ? "border-b border-forest/10 bg-white/90 shadow-[0_8px_30px_rgba(18,61,42,0.08)] backdrop-blur-xl"
-          : "border-b border-transparent bg-gradient-to-b from-black/35 via-black/10 to-transparent"
+          ? "border-b border-forest/10 bg-white/70 shadow-[0_8px_30px_rgba(18,61,42,0.08)] backdrop-blur-2xl"
+          : "border-b border-white/15 bg-white/8 bg-gradient-to-b from-black/30 to-transparent backdrop-blur-xl"
       )}
     >
       <nav

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import emailjs from "@emailjs/browser";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -90,6 +91,7 @@ interface PageContactProps {
 export function PageContact({ onNavigate }: PageContactProps) {
   const reduce = useReducedMotion();
   const [submitted, setSubmitted] = React.useState(false);
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
 
   const {
     register,
@@ -105,10 +107,44 @@ export function PageContact({ onNavigate }: PageContactProps) {
 
   const subject = watch("subject");
 
-  const onSubmit = async (_values: ContactValues) => {
-    /* Front-end demo only — nothing is actually sent anywhere. */
-    await new Promise((r) => setTimeout(r, 900));
-    setSubmitted(true);
+  const onSubmit = async (values: ContactValues) => {
+    setSubmitError(null);
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setSubmitError(
+        "The email form is not configured yet. Please call or WhatsApp us instead."
+      );
+      return;
+    }
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: values.name,
+          from_email: values.email,
+          reply_to: values.email,
+          phone: values.phone || "Not provided",
+          subject: values.subject,
+          message: values.message,
+          submitted_at: new Date().toLocaleString("en-AE", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }),
+        },
+        { publicKey }
+      );
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        "We could not send your message right now. Please try again or contact us on WhatsApp."
+      );
+    }
   };
 
   return (
@@ -171,14 +207,11 @@ export function PageContact({ onNavigate }: PageContactProps) {
                       <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                     </span>
                     <h2 className="mt-6 font-serif text-3xl font-semibold text-forest">
-                      Your inquiry has been prepared
+                      Your inquiry has been sent
                     </h2>
                     <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-                      <strong className="font-semibold text-forest">
-                        This is a design demonstration
-                      </strong>{" "}
-                      — no message was actually delivered. On the live site,
-                      our palm specialists would reply within one business day.
+                      Thank you — our palm specialists will review your project
+                      and reply within one business day.
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
                       <LuxuryButton
@@ -347,6 +380,14 @@ export function PageContact({ onNavigate }: PageContactProps) {
                       </div>
 
                       <div className="flex flex-col items-start justify-between gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-end">
+                        {submitError && (
+                          <p
+                            role="alert"
+                            className="mr-auto text-sm font-medium text-destructive sm:text-right"
+                          >
+                            {submitError}
+                          </p>
+                        )}
                         <LuxuryButton
                           type="submit"
                           size="lg"
@@ -360,7 +401,7 @@ export function PageContact({ onNavigate }: PageContactProps) {
                           }
                           className="w-full sm:w-auto"
                         >
-                          {isSubmitting ? "Preparing…" : "Submit Inquiry"}
+                          {isSubmitting ? "Sending…" : "Submit Inquiry"}
                         </LuxuryButton>
                       </div>
                     </form>
