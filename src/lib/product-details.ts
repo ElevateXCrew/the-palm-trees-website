@@ -1295,7 +1295,7 @@ const bismarckPalmDetail: ProductDetail = {
     headline: "Bismarck palms,",
     accent: "silver majesty.",
     description:
-      "The Bismarck palm (Bismarckia nobilis) is a magnificent fan palm known for its striking silver-blue fronds and stately trunk — a bold sculptural feature for large gardens, parks and commercial landscapes. Price on request.",
+      "The Bismarck palm (Bismarckia nobilis) is a magnificent fan palm known for its striking silver-blue fronds and stately trunk — a bold sculptural feature for large gardens, parks and commercial landscapes. Priced at 3,600 AED per meter.",
     image: {
       src: "/Bismarck-Palm.png",
       alt: "Bismarck palm tree",
@@ -1303,10 +1303,10 @@ const bismarckPalmDetail: ProductDetail = {
   },
   buyBox: {
     badge: "Silver Majesty",
-    price: "On Request",
+    price: "3,600 AED",
     specs: [
       { label: "Fronds", value: "Silver-blue fan" },
-      { label: "Price", value: "On request" },
+      { label: "Price", value: "3,600 AED per meter" },
       { label: "Stock", value: "In Stock", highlight: true },
     ],
     gallery: [
@@ -1388,9 +1388,9 @@ const bismarckPalmDetail: ProductDetail = {
       title: "Bismarck palm price.",
       accent: "price",
       description:
-        "Specimens are priced individually by size and quality — contact our team for current stock and a tailored quotation.",
+        "All Bismarck palms are priced at 3,600 AED per meter of trunk height — the final figure depends on the size you choose.",
       items: [
-        { label: "Price", value: "On request" },
+        { label: "Price", value: "3,600 AED per meter" },
         {
           label: "Sizing",
           value: "Available in a range of specimen sizes",

@@ -85,9 +85,9 @@ export const COLLECTION_CARDS = [
     epithet: "Silver Majesty",
     latin: "Bismarckia nobilis",
     short:
-      "A magnificent fan palm with striking silver-blue fronds and a stately trunk — a bold sculptural feature. Price on request.",
+      "A magnificent fan palm with striking silver-blue fronds and a stately trunk — a bold sculptural feature. Priced at 3,600 AED per meter.",
     image: { src: "/Bismarck-Palm.png", alt: "Bismarck palm tree" },
-    tag: "On Request",
+    tag: "3,600 AED / m",
     go: "#/products/bismarck-palm",
   },
 ];
