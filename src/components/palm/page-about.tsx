@@ -172,8 +172,8 @@ export function PageAbout() {
           </div>
 
           <RevealImage
-            src="/images/about-horticulturist.webp"
-            alt="Horticulturist inspecting date palm fronds in sunlit nursery rows"
+            src="/images/deglet-noor-palm.webp"
+            alt="Elegant Deglet Noor date palm with golden date clusters"
             className="relative mx-auto aspect-[4/5] w-full max-w-[34rem] rounded-b-[2.5rem] rounded-t-[16rem] shadow-2xl shadow-forest/20"
             sizes="(max-width: 1024px) 100vw, 40vw"
             delay={0.1}
@@ -378,14 +378,14 @@ export function PageAbout() {
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="grid grid-cols-2 gap-4 lg:col-span-5">
               <RevealImage
-                src={IMAGES.gardenEvent.src}
-                alt={IMAGES.gardenEvent.alt}
+                src="/images/palm-canopy-lookup.webp"
+                alt="Looking up through a canopy of date palm fronds"
                 className="aspect-[3/4] rounded-[1.5rem] shadow-lg shadow-forest/15"
                 sizes="(max-width: 1024px) 45vw, 20vw"
               />
               <RevealImage
-                src={IMAGES.villaGarden.src}
-                alt={IMAGES.villaGarden.alt}
+                src="/images/sukkari-palm.webp"
+                alt="Golden Sukkari date palm laden with fruit"
                 className="mt-8 aspect-[3/4] rounded-[1.5rem] shadow-lg shadow-forest/15"
                 sizes="(max-width: 1024px) 45vw, 20vw"
                 delay={0.15}

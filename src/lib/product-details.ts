@@ -155,8 +155,14 @@ const pakistaniWashingtonDetail: ProductDetail = {
         src: "/Pakistani-Washington-Palm.png",
         alt: "Pakistani Washington palm trees",
       },
-      { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
-      { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
+      {
+        src: "/Pakistani Washington Palm/Pakistani Washington Palm-1.webp",
+        alt: "Pakistani Washington palm tree, nursery specimen",
+      },
+      {
+        src: "/Pakistani Washington Palm/Pakistani Washington Palm-2.webp",
+        alt: "Pakistani Washington palm tree, close view",
+      },
     ],
   },
   sections: [
@@ -174,8 +180,14 @@ const pakistaniWashingtonDetail: ProductDetail = {
       alt: "Pakistani Washington palm trees",
       caption: "Pakistani Washington Palm Trees",
       images: [
-        { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
-        { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
+        {
+          src: "/Pakistani Washington Palm/Pakistani Washington Palm-1.webp",
+          alt: "Pakistani Washington palm tree, nursery specimen",
+        },
+        {
+          src: "/Pakistani Washington Palm/Pakistani Washington Palm-2.webp",
+          alt: "Pakistani Washington palm tree, close view",
+        },
       ],
     },
     {
@@ -343,8 +355,14 @@ const coconutPalmDetail: ProductDetail = {
     ],
     gallery: [
       { src: "/Coconut-Palm-Tree.png", alt: "Coconut palm tree" },
-      { src: IMAGES.villaPool.src, alt: IMAGES.villaPool.alt },
-      { src: IMAGES.gardenEvent.src, alt: IMAGES.gardenEvent.alt },
+      {
+        src: "/Coconut Palm Tree/Coconut palm tree-1.webp",
+        alt: "Coconut palm tree, full view",
+      },
+      {
+        src: "/Coconut Palm Tree/Coconut palm tree-2.webp",
+        alt: "Coconut palm tree, fronds detail",
+      },
     ],
   },
   sections: [
@@ -362,8 +380,14 @@ const coconutPalmDetail: ProductDetail = {
       alt: "Coconut palm tree",
       caption: "Coconut Palm Tree",
       images: [
-        { src: IMAGES.villaPool.src, alt: IMAGES.villaPool.alt },
-        { src: IMAGES.gardenEvent.src, alt: IMAGES.gardenEvent.alt },
+        {
+          src: "/Coconut Palm Tree/Coconut palm tree-1.webp",
+          alt: "Coconut palm tree, full view",
+        },
+        {
+          src: "/Coconut Palm Tree/Coconut palm tree-2.webp",
+          alt: "Coconut palm tree, fronds detail",
+        },
       ],
     },
     {
@@ -530,8 +554,14 @@ const oliveTreeDetail: ProductDetail = {
     ],
     gallery: [
       { src: "/Olive-Tree.png", alt: "Olive tree" },
-      { src: IMAGES.villaGarden.src, alt: IMAGES.villaGarden.alt },
-      { src: IMAGES.villaEntrance.src, alt: IMAGES.villaEntrance.alt },
+      {
+        src: "/Olive trees/olive trees-1.webp",
+        alt: "Olive tree, full view",
+      },
+      {
+        src: "/Olive trees/olive trees-2.webp",
+        alt: "Olive tree, silvery canopy",
+      },
     ],
   },
   sections: [
@@ -549,8 +579,14 @@ const oliveTreeDetail: ProductDetail = {
       alt: "Olive tree",
       caption: "Olive Tree",
       images: [
-        { src: IMAGES.villaGarden.src, alt: IMAGES.villaGarden.alt },
-        { src: IMAGES.villaEntrance.src, alt: IMAGES.villaEntrance.alt },
+        {
+          src: "/Olive trees/olive trees-1.webp",
+          alt: "Olive tree, full view",
+        },
+        {
+          src: "/Olive trees/olive trees-2.webp",
+          alt: "Olive tree, silvery canopy",
+        },
       ],
     },
     {
@@ -725,8 +761,14 @@ const datePalmDetail: ProductDetail = {
         src: "/Phoenix-Dactylifera.png",
         alt: "Phoenix dactylifera date palm tree",
       },
-      { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
-      { src: IMAGES.datesYellow.src, alt: IMAGES.datesYellow.alt },
+      {
+        src: "/Phoenix Dactylifera/Phoenix Dactylifera-1.webp",
+        alt: "Phoenix dactylifera date palm, full view",
+      },
+      {
+        src: "/Phoenix Dactylifera/Phoenix Dactylifera-2.webp",
+        alt: "Phoenix dactylifera date palm, trunk detail",
+      },
     ],
   },
   sections: [
@@ -744,8 +786,14 @@ const datePalmDetail: ProductDetail = {
       alt: "Phoenix dactylifera date palm tree",
       caption: "Phoenix Dactylifera “Date Palm”",
       images: [
-        { src: IMAGES.datesYellow.src, alt: IMAGES.datesYellow.alt },
-        { src: IMAGES.datesRed.src, alt: IMAGES.datesRed.alt },
+        {
+          src: "/Phoenix Dactylifera/Phoenix Dactylifera-1.webp",
+          alt: "Phoenix dactylifera date palm, full view",
+        },
+        {
+          src: "/Phoenix Dactylifera/Phoenix Dactylifera-2.webp",
+          alt: "Phoenix dactylifera date palm, trunk detail",
+        },
       ],
     },
     {
@@ -911,8 +959,14 @@ const spanishWashingtonDetail: ProductDetail = {
         src: "/Spanish-Washington-Palm-Trees.png",
         alt: "Spanish Washington palm trees",
       },
-      { src: IMAGES.parkWalk.src, alt: IMAGES.parkWalk.alt },
-      { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
+      {
+        src: "/Spanish Washington Palm Tree/Spanish Washington Palm Trees-1.webp",
+        alt: "Spanish Washington palm tree, full view",
+      },
+      {
+        src: "/Spanish Washington Palm Tree/Spanish Washington Palm Trees-2.webp",
+        alt: "Spanish Washington palm tree, fronds detail",
+      },
     ],
   },
   sections: [
@@ -930,8 +984,14 @@ const spanishWashingtonDetail: ProductDetail = {
       alt: "Spanish Washington palm trees",
       caption: "Spanish Washington Palm Trees",
       images: [
-        { src: IMAGES.parkWalk.src, alt: IMAGES.parkWalk.alt },
-        { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
+        {
+          src: "/Spanish Washington Palm Tree/Spanish Washington Palm Trees-1.webp",
+          alt: "Spanish Washington palm tree, full view",
+        },
+        {
+          src: "/Spanish Washington Palm Tree/Spanish Washington Palm Trees-2.webp",
+          alt: "Spanish Washington palm tree, fronds detail",
+        },
       ],
     },
     {
@@ -1090,8 +1150,11 @@ const waxPalmDetail: ProductDetail = {
     ],
     gallery: [
       { src: "/Wax-Palm-Tree.png", alt: "Wax palm tree" },
-      { src: IMAGES.gardenEvent.src, alt: IMAGES.gardenEvent.alt },
-      { src: IMAGES.heroGrove.src, alt: IMAGES.heroGrove.alt },
+      { src: "/Wax Palm Tree/waz palm-1.webp", alt: "Wax palm tree, full view" },
+      {
+        src: "/Wax Palm Tree/wax palm-2.webp",
+        alt: "Wax palm tree, fronds detail",
+      },
     ],
   },
   sections: [
@@ -1109,8 +1172,14 @@ const waxPalmDetail: ProductDetail = {
       alt: "Wax palm tree",
       caption: "Wax Palm Tree",
       images: [
-        { src: IMAGES.heroGrove.src, alt: IMAGES.heroGrove.alt },
-        { src: IMAGES.productSpecimen.src, alt: IMAGES.productSpecimen.alt },
+        {
+          src: "/Wax Palm Tree/waz palm-1.webp",
+          alt: "Wax palm tree, full view",
+        },
+        {
+          src: "/Wax Palm Tree/wax palm-2.webp",
+          alt: "Wax palm tree, fronds detail",
+        },
       ],
     },
     {
@@ -1242,8 +1311,14 @@ const bismarckPalmDetail: ProductDetail = {
     ],
     gallery: [
       { src: "/Bismarck-Palm.png", alt: "Bismarck palm tree" },
-      { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
-      { src: IMAGES.productSpecimen.src, alt: IMAGES.productSpecimen.alt },
+      {
+        src: "/Bismarck Palm/Bismarck Palm-1.webp",
+        alt: "Bismarck palm tree, full view",
+      },
+      {
+        src: "/Bismarck Palm/Bismarck Palm-2.webp",
+        alt: "Bismarck palm tree, silver-blue fronds",
+      },
     ],
   },
   sections: [
@@ -1261,8 +1336,14 @@ const bismarckPalmDetail: ProductDetail = {
       alt: "Bismarck palm tree",
       caption: "Bismarck Palm",
       images: [
-        { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
-        { src: IMAGES.heroGrove.src, alt: IMAGES.heroGrove.alt },
+        {
+          src: "/Bismarck Palm/Bismarck Palm-1.webp",
+          alt: "Bismarck palm tree, full view",
+        },
+        {
+          src: "/Bismarck Palm/Bismarck Palm-2.webp",
+          alt: "Bismarck palm tree, silver-blue fronds",
+        },
       ],
     },
     {
