@@ -10,10 +10,23 @@ import { cn } from "@/lib/utils";
 /* Horizontal product slider — used on the home page below the promise ticker. */
 export function ProductSlider() {
   const scrollerRef = React.useRef<HTMLDivElement>(null);
+  const pausedRef = React.useRef(false);
+  const resumeTimer = React.useRef<number | null>(null);
+
+  const pauseAuto = React.useCallback((ms?: number) => {
+    pausedRef.current = true;
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    if (ms) {
+      resumeTimer.current = window.setTimeout(() => {
+        pausedRef.current = false;
+      }, ms);
+    }
+  }, []);
 
   const scrollBy = (dir: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
+    pauseAuto(5000);
     el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
@@ -22,12 +35,11 @@ export function ProductSlider() {
     const el = scrollerRef.current;
     if (!el) return;
 
-    let paused = false;
     let raf = 0;
     const speed = 0.5; // px per frame — slow steady glide
 
     const tick = () => {
-      if (!paused) {
+      if (!pausedRef.current) {
         const max = el.scrollWidth - el.clientWidth;
         if (el.scrollLeft >= max - 1) {
           el.scrollLeft = 0;
@@ -40,20 +52,27 @@ export function ProductSlider() {
     raf = requestAnimationFrame(tick);
 
     const onEnter = () => {
-      paused = true;
+      pausedRef.current = true;
     };
     const onLeave = () => {
-      paused = false;
+      pausedRef.current = false;
     };
+    const onUserScroll = () => pauseAuto(4000);
+
     el.addEventListener("pointerenter", onEnter);
     el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("wheel", onUserScroll, { passive: true });
+    el.addEventListener("touchstart", onUserScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("wheel", onUserScroll);
+      el.removeEventListener("touchstart", onUserScroll);
+      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
     };
-  }, []);
+  }, [pauseAuto]);
 
   return (
     <section

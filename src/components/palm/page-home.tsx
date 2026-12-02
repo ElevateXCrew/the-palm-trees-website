@@ -13,7 +13,6 @@ import {
   Gem,
   HeartHandshake,
   Leaf,
-  MapPin,
   Phone,
   ShieldCheck,
   Sun,
@@ -66,7 +65,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
       <section
         ref={heroRef}
         aria-label="Welcome to The Palm Trees"
-        className="relative min-h-[60svh] overflow-hidden bg-forest-deep"
+        className="relative min-h-[42svh] overflow-hidden bg-forest-deep"
       >
         {/* Parallax background */}
         <motion.div
@@ -101,7 +100,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
         {/* Content */}
         <motion.div
           style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-          className="relative z-10 mx-auto flex min-h-[60svh] w-full max-w-7xl flex-col justify-center px-6 pb-16 pt-24 md:px-8"
+          className="relative z-10 mx-auto flex min-h-[42svh] w-full max-w-7xl flex-col justify-center px-6 pb-10 pt-16 md:px-8"
         >
           <motion.div
             variants={reduce ? undefined : heroStagger}
@@ -109,14 +108,6 @@ export function PageHome({ onNavigate }: PageHomeProps) {
             animate="show"
             className="max-w-3xl"
           >
-            <motion.div
-              variants={fadeUp}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-white/85 backdrop-blur-md"
-            >
-              <MapPin className="h-3.5 w-3.5 text-date-gold" aria-hidden="true" />
-              Dubai · United Arab Emirates
-            </motion.div>
-
             <motion.h1
               variants={fadeUp}
               className="mt-7 font-display text-[2.9rem] font-normal leading-[1.04] text-white sm:text-6xl lg:text-[4.9rem]"
