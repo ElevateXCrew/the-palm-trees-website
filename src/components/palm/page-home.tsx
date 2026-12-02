@@ -25,6 +25,7 @@ import { IMAGES, PRODUCT, PROMISE_STRIP, SHOWCASE, WHY_CHOOSE_US, type View } fr
 import { fadeUp, heroStagger } from "@/lib/motion";
 import { LuxuryButton } from "./luxury-button";
 import { Reveal, RevealImage, SectionHeading } from "./reveal";
+import { ProductSlider } from "./product-slider";
 
 const whyIcons = {
   quality: Gem,
@@ -65,7 +66,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
       <section
         ref={heroRef}
         aria-label="Welcome to The Palm Trees"
-        className="relative min-h-[100svh] overflow-hidden bg-forest-deep"
+        className="relative min-h-[60svh] overflow-hidden bg-forest-deep"
       >
         {/* Parallax background */}
         <motion.div
@@ -100,7 +101,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
         {/* Content */}
         <motion.div
           style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-          className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center px-6 pb-28 pt-32 md:px-8"
+          className="relative z-10 mx-auto flex min-h-[60svh] w-full max-w-7xl flex-col justify-center px-6 pb-16 pt-24 md:px-8"
         >
           <motion.div
             variants={reduce ? undefined : heroStagger}
@@ -196,6 +197,9 @@ export function PageHome({ onNavigate }: PageHomeProps) {
           ))}
         </div>
       </section>
+
+      {/* ================= PRODUCT SLIDER ================= */}
+      <ProductSlider />
 
       {/* ================= PRODUCT INTRODUCTION ================= */}
       <section id="signature" aria-label="The Signature Date Palm introduction" className="bg-white">

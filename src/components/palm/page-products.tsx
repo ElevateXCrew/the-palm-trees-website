@@ -1,15 +1,18 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Images, Leaf, Sprout } from "lucide-react";
-import { IMAGES } from "@/lib/site";
+import { ArrowRight, Images, Leaf, MessageCircle, Search, Sprout } from "lucide-react";
+import { IMAGES, SITE } from "@/lib/site";
+import { PRODUCT_DETAILS } from "@/lib/product-details";
 import { fadeUp, heroStagger } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { LuxuryButton } from "./luxury-button";
 import { Reveal, SectionHeading } from "./reveal";
 
 /* Products currently offered — each links to a data-driven detail page. */
-const COLLECTION_CARDS = [
+export const COLLECTION_CARDS = [
   {
     slug: "pakistani-washington",
     name: "Pakistani Washington Palm",
@@ -20,28 +23,6 @@ const COLLECTION_CARDS = [
     image: { src: "/Pakistani-Washington-Palm.png", alt: "Pakistani Washington palm trees" },
     tag: "From 450 AED",
     go: "#/products/pakistani-washington",
-  },
-  {
-    slug: "coconut-palm",
-    name: "Coconut Palm Tree",
-    epithet: "Tropical Shade",
-    latin: "Cocos nucifera",
-    short:
-      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
-    image: { src: "/Coconut-Palm-Tree.png", alt: "Coconut palm tree" },
-    tag: "From 1,600 AED",
-    go: "#/products/coconut-palm",
-  },
-  {
-    slug: "olive-tree",
-    name: "Olive Tree",
-    epithet: "Mediterranean Heritage",
-    latin: "Olea europaea",
-    short:
-      "A Mediterranean classic with silvery foliage and a sculptural trunk — a long-lived feature tree for courtyards and entrances.",
-    image: { src: "/Olive-Tree.png", alt: "Olive tree" },
-    tag: "9,500 AED",
-    go: "#/products/olive-tree",
   },
   {
     slug: "date-palm",
@@ -76,15 +57,160 @@ const COLLECTION_CARDS = [
     tag: "From 600 AED",
     go: "#/products/wax-palm",
   },
+  {
+    slug: "coconut-palm",
+    name: "Coconut Palm Tree",
+    epithet: "Tropical Shade",
+    latin: "Cocos nucifera",
+    short:
+      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
+    image: { src: "/Coconut-Palm-Tree.png", alt: "Coconut palm tree" },
+    tag: "From 1,600 AED",
+    go: "#/products/coconut-palm",
+  },
+  {
+    slug: "olive-tree",
+    name: "Olive Tree",
+    epithet: "Mediterranean Heritage",
+    latin: "Olea europaea",
+    short:
+      "A Mediterranean classic with silvery foliage and a sculptural trunk — a long-lived feature tree for courtyards and entrances.",
+    image: { src: "/Olive-Tree.png", alt: "Olive tree" },
+    tag: "9,500 AED",
+    go: "#/products/olive-tree",
+  },
+  {
+    slug: "bismarck-palm",
+    name: "Bismarck Palm",
+    epithet: "Silver Majesty",
+    latin: "Bismarckia nobilis",
+    short:
+      "A magnificent fan palm with striking silver-blue fronds and a stately trunk — a bold sculptural feature. Price on request.",
+    image: { src: "/Bismarck-Palm.png", alt: "Bismarck palm tree" },
+    tag: "On Request",
+    go: "#/products/bismarck-palm",
+  },
 ];
 
+type CollectionCard = (typeof COLLECTION_CARDS)[number];
+
+/* Card with the trunk-height price filter (same as the detail page). */
+function ProductCard({ card }: { card: CollectionCard }) {
+  const section = PRODUCT_DETAILS.find((d) => d.slug === card.slug)?.sections.find(
+    (s) => s.kind === "pricing"
+  );
+  const rows = section?.kind === "pricing" ? section.rows : [];
+  const [size, setSize] = useState(0);
+  const active = rows.length > 0 ? Math.min(size, rows.length - 1) : 0;
+
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-forest/10 bg-cream/60 transition-all duration-400 hover:-translate-y-1 hover:border-forest/25 hover:shadow-[0_22px_48px_-20px_rgba(18,61,42,0.3)]">
+      <div className="relative aspect-[4/5] overflow-hidden">
+        <Image
+          src={card.image.src}
+          alt={card.image.alt}
+          fill
+          sizes="(min-width: 1024px) 24rem, 100vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-forest">
+          {card.tag}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col p-4.5">
+        <h3 className="font-serif text-xl font-semibold leading-snug text-forest sm:text-2xl">
+          {card.name}
+        </h3>
+        <p className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-moss/80">
+          {card.epithet}
+        </p>
+
+        {/* Size filter + price */}
+        {rows.length > 0 ? (
+          <div className="mt-3.5">
+            <p className="text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Trunk Height
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {rows.map((r, i) => (
+                <button
+                  key={r.height}
+                  type="button"
+                  onClick={() => setSize(i)}
+                  aria-pressed={i === active}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-200",
+                    i === active
+                      ? "border-forest bg-forest text-cream"
+                      : "border-forest/20 bg-white text-forest hover:border-forest/50 hover:bg-mist/50"
+                  )}
+                >
+                  {r.height}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 font-serif text-2xl font-semibold text-forest">
+              {rows[active].price}
+            </p>
+          </div>
+        ) : (
+          <p className="mt-3.5 font-serif text-2xl font-semibold text-forest">
+            {card.tag}
+          </p>
+        )}
+
+        <div className="mt-4 flex flex-wrap gap-3">
+          <LuxuryButton
+            variant="outline"
+            size="sm"
+            icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            onClick={() => {
+              window.location.hash = card.go;
+            }}
+          >
+            View Details
+          </LuxuryButton>
+          <LuxuryButton
+            size="sm"
+            icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+            iconSide="left"
+            onClick={() =>
+              window.open(
+                `${SITE.phoneHref}?text=${encodeURIComponent(
+                  `Hello The Palm Trees, I would like to order ${card.name}. My required trunk height, quantity and project location are:`
+                )}`,
+                "_blank",
+                "noopener,noreferrer"
+              )
+            }
+          >
+            Order Now
+          </LuxuryButton>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function PageProducts() {
+  const [query, setQuery] = useState("");
+
+  const q = query.trim().toLowerCase();
+  const filtered = q
+    ? COLLECTION_CARDS.filter((card) =>
+        [card.name, card.epithet, card.latin, card.short, card.slug]
+          .join(" ")
+          .toLowerCase()
+          .includes(q)
+      )
+    : COLLECTION_CARDS;
+
   return (
     <>
       {/* ================= HERO BAND ================= */}
       <section
         aria-label="Products hero"
-        className="relative flex min-h-[58vh] items-end overflow-hidden bg-forest-deep"
+        className="relative flex min-h-[40vh] items-end overflow-hidden bg-forest-deep"
       >
         <div className="absolute inset-0">
           <Image
@@ -103,7 +229,7 @@ export function PageProducts() {
           variants={heroStagger}
           initial="hidden"
           animate="show"
-          className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 pt-36 md:px-8"
+          className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-10 pt-28 md:px-8"
         >
           <motion.span
             variants={fadeUp}
@@ -114,14 +240,14 @@ export function PageProducts() {
           </motion.span>
           <motion.h1
             variants={fadeUp}
-            className="mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] text-white text-balance sm:text-6xl lg:text-7xl"
+            className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-[1.05] text-white text-balance sm:text-5xl lg:text-6xl"
           >
             The Collection.{" "}
             <span className="italic text-sand">One standard.</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75"
+            className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg"
           >
             Every tree we supply is sourced, delivered and installed to one
             standard. Talk to our team for current stock, heights and
@@ -132,62 +258,49 @@ export function PageProducts() {
 
       {/* ================= PRODUCT GRID ================= */}
       <section aria-label="Available products" className="bg-white">
-        <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-8 lg:py-24">
-          <SectionHeading
-            eyebrow="Now Offering"
-            title={
-              <>
-                Palms ready for{" "}
-                <span className="italic text-moss">delivery.</span>
-              </>
-            }
-            description="Statement palms with trunk height customisation — every tree sourced, delivered and installed to one standard."
-          />
-          <div className="mt-14 flex flex-wrap gap-7">
-            {COLLECTION_CARDS.map((card) => (
-              <Reveal key={card.slug} className="w-full max-w-sm">
-                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-forest/10 bg-cream/60 transition-all duration-400 hover:-translate-y-1 hover:border-forest/25 hover:shadow-[0_22px_48px_-20px_rgba(18,61,42,0.3)]">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image
-                      src={card.image.src}
-                      alt={card.image.alt}
-                      fill
-                      sizes="(min-width: 1024px) 24rem, 100vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-forest">
-                      {card.tag}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="font-serif text-2xl font-semibold text-forest">
-                      {card.name}
-                    </h3>
-                    <p className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-moss/80">
-                      {card.epithet}
-                    </p>
-                    <p className="mt-1 font-serif text-sm italic text-muted-foreground">
-                      {card.latin}
-                    </p>
-                    <p className="mt-3 flex-1 text-[0.92rem] leading-relaxed text-muted-foreground">
-                      {card.short}
-                    </p>
-                    <LuxuryButton
-                      variant="outline"
-                      size="sm"
-                      className="mt-6 self-start"
-                      icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-                      onClick={() => {
-                        window.location.hash = card.go;
-                      }}
-                    >
-                      View Details
-                    </LuxuryButton>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+        <div className="mx-auto w-full max-w-7xl px-6 py-10 md:px-8 lg:py-12">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              align="left"
+              eyebrow="Now Offering"
+              title={
+                <>
+                  Palms ready for{" "}
+                  <span className="italic text-moss">delivery.</span>
+                </>
+              }
+            />
+
+            {/* Search bar */}
+            <div className="relative w-full sm:max-w-xs lg:max-w-sm">
+              <Search
+                className="pointer-events-none absolute left-5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search palms — coconut, date, wax…"
+                aria-label="Search products"
+                className="h-13 w-full rounded-full border border-forest/15 bg-cream/60 pl-12 pr-5 text-[0.95rem] text-forest transition-all duration-300 placeholder:text-muted-foreground/70 focus:border-forest/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-mist"
+              />
+            </div>
           </div>
+          {filtered.length === 0 ? (
+            <p className="mt-14 rounded-2xl border border-forest/10 bg-cream/60 px-6 py-10 text-center text-muted-foreground">
+              No products found for “{query.trim()}” — try coconut, date, wax
+              or washington.
+            </p>
+          ) : (
+            <div className="mt-8 flex flex-wrap gap-5">
+              {filtered.map((card) => (
+                <Reveal key={card.slug} className="w-full max-w-sm">
+                  <ProductCard card={card} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

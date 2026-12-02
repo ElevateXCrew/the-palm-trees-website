@@ -4,6 +4,8 @@
 /*  Entries are keyed by slug and deep-link at #/products/<slug>.      */
 /* ------------------------------------------------------------------ */
 
+import { IMAGES } from "./site";
+
 export type DetailIcon =
   | "house"
   | "building"
@@ -51,6 +53,7 @@ export type ProductDetailSection =
       src: string;
       alt: string;
       caption?: string;
+      images?: { src: string; alt: string }[];
     }
   | {
       kind: "pairs";
@@ -116,6 +119,12 @@ export interface ProductDetail {
     description: string;
     image: { src: string; alt: string };
   };
+  buyBox: {
+    badge: string;
+    price: string;
+    specs: { label: string; value: string; highlight?: boolean }[];
+    gallery: { src: string; alt: string }[];
+  };
   sections: ProductDetailSection[];
 }
 
@@ -133,6 +142,23 @@ const pakistaniWashingtonDetail: ProductDetail = {
       alt: "Pakistani Washington palm trees",
     },
   },
+  buyBox: {
+    badge: "Strength & Beauty",
+    price: "From 450 AED",
+    specs: [
+      { label: "Trunk Height", value: "1 m – 8 m" },
+      { label: "Price Range", value: "450 – 3,600 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      {
+        src: "/Pakistani-Washington-Palm.png",
+        alt: "Pakistani Washington palm trees",
+      },
+      { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
+      { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
+    ],
+  },
   sections: [
     {
       kind: "prose",
@@ -147,6 +173,10 @@ const pakistaniWashingtonDetail: ProductDetail = {
       src: "/Pakistani-Washington-Palm.png",
       alt: "Pakistani Washington palm trees",
       caption: "Pakistani Washington Palm Trees",
+      images: [
+        { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
+        { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
+      ],
     },
     {
       kind: "pairs",
@@ -303,6 +333,20 @@ const coconutPalmDetail: ProductDetail = {
       alt: "Coconut palm tree",
     },
   },
+  buyBox: {
+    badge: "Tropical Shade",
+    price: "From 1,600 AED",
+    specs: [
+      { label: "Trunk Height", value: "1 M – 4 M" },
+      { label: "Price Range", value: "1,600 – 6,400 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      { src: "/Coconut-Palm-Tree.png", alt: "Coconut palm tree" },
+      { src: IMAGES.villaPool.src, alt: IMAGES.villaPool.alt },
+      { src: IMAGES.gardenEvent.src, alt: IMAGES.gardenEvent.alt },
+    ],
+  },
   sections: [
     {
       kind: "prose",
@@ -317,6 +361,10 @@ const coconutPalmDetail: ProductDetail = {
       src: "/Coconut-Palm-Tree.png",
       alt: "Coconut palm tree",
       caption: "Coconut Palm Tree",
+      images: [
+        { src: IMAGES.villaPool.src, alt: IMAGES.villaPool.alt },
+        { src: IMAGES.gardenEvent.src, alt: IMAGES.gardenEvent.alt },
+      ],
     },
     {
       kind: "pairs",
@@ -472,6 +520,20 @@ const oliveTreeDetail: ProductDetail = {
       alt: "Olive tree",
     },
   },
+  buyBox: {
+    badge: "Mediterranean Heritage",
+    price: "9,500 AED",
+    specs: [
+      { label: "Type", value: "Feature Tree" },
+      { label: "Price", value: "9,500 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      { src: "/Olive-Tree.png", alt: "Olive tree" },
+      { src: IMAGES.villaGarden.src, alt: IMAGES.villaGarden.alt },
+      { src: IMAGES.villaEntrance.src, alt: IMAGES.villaEntrance.alt },
+    ],
+  },
   sections: [
     {
       kind: "prose",
@@ -486,6 +548,10 @@ const oliveTreeDetail: ProductDetail = {
       src: "/Olive-Tree.png",
       alt: "Olive tree",
       caption: "Olive Tree",
+      images: [
+        { src: IMAGES.villaGarden.src, alt: IMAGES.villaGarden.alt },
+        { src: IMAGES.villaEntrance.src, alt: IMAGES.villaEntrance.alt },
+      ],
     },
     {
       kind: "pairs",
@@ -646,6 +712,23 @@ const datePalmDetail: ProductDetail = {
       alt: "Phoenix dactylifera date palm tree",
     },
   },
+  buyBox: {
+    badge: "Timeless Abundance",
+    price: "From 650 AED",
+    specs: [
+      { label: "Trunk Height", value: "1 m – 8 m" },
+      { label: "Price Range", value: "650 – 2,200 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      {
+        src: "/Phoenix-Dactylifera.png",
+        alt: "Phoenix dactylifera date palm tree",
+      },
+      { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
+      { src: IMAGES.datesYellow.src, alt: IMAGES.datesYellow.alt },
+    ],
+  },
   sections: [
     {
       kind: "prose",
@@ -660,6 +743,10 @@ const datePalmDetail: ProductDetail = {
       src: "/Phoenix-Dactylifera.png",
       alt: "Phoenix dactylifera date palm tree",
       caption: "Phoenix Dactylifera “Date Palm”",
+      images: [
+        { src: IMAGES.datesYellow.src, alt: IMAGES.datesYellow.alt },
+        { src: IMAGES.datesRed.src, alt: IMAGES.datesRed.alt },
+      ],
     },
     {
       kind: "pairs",
@@ -811,6 +898,23 @@ const spanishWashingtonDetail: ProductDetail = {
       alt: "Spanish Washington palm trees",
     },
   },
+  buyBox: {
+    badge: "Elegant Height",
+    price: "From 750 AED",
+    specs: [
+      { label: "Trunk Height", value: "1 m – 8 m" },
+      { label: "Price Range", value: "750 – 6,000 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      {
+        src: "/Spanish-Washington-Palm-Trees.png",
+        alt: "Spanish Washington palm trees",
+      },
+      { src: IMAGES.parkWalk.src, alt: IMAGES.parkWalk.alt },
+      { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
+    ],
+  },
   sections: [
     {
       kind: "prose",
@@ -825,6 +929,10 @@ const spanishWashingtonDetail: ProductDetail = {
       src: "/Spanish-Washington-Palm-Trees.png",
       alt: "Spanish Washington palm trees",
       caption: "Spanish Washington Palm Trees",
+      images: [
+        { src: IMAGES.parkWalk.src, alt: IMAGES.parkWalk.alt },
+        { src: IMAGES.plantation.src, alt: IMAGES.plantation.alt },
+      ],
     },
     {
       kind: "pairs",
@@ -972,6 +1080,20 @@ const waxPalmDetail: ProductDetail = {
       alt: "Wax palm tree",
     },
   },
+  buyBox: {
+    badge: "Architectural Calm",
+    price: "From 600 AED",
+    specs: [
+      { label: "Trunk Height", value: "1 M – 5 M" },
+      { label: "Price Range", value: "600 – 3,000 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      { src: "/Wax-Palm-Tree.png", alt: "Wax palm tree" },
+      { src: IMAGES.gardenEvent.src, alt: IMAGES.gardenEvent.alt },
+      { src: IMAGES.heroGrove.src, alt: IMAGES.heroGrove.alt },
+    ],
+  },
   sections: [
     {
       kind: "prose",
@@ -986,6 +1108,10 @@ const waxPalmDetail: ProductDetail = {
       src: "/Wax-Palm-Tree.png",
       alt: "Wax palm tree",
       caption: "Wax Palm Tree",
+      images: [
+        { src: IMAGES.heroGrove.src, alt: IMAGES.heroGrove.alt },
+        { src: IMAGES.productSpecimen.src, alt: IMAGES.productSpecimen.alt },
+      ],
     },
     {
       kind: "pricing",
@@ -1092,6 +1218,198 @@ const waxPalmDetail: ProductDetail = {
   ],
 };
 
+const bismarckPalmDetail: ProductDetail = {
+  slug: "bismarck-palm",
+  name: "Bismarck Palm",
+  hero: {
+    eyebrow: "Bismarckia Nobilis",
+    headline: "Bismarck palms,",
+    accent: "silver majesty.",
+    description:
+      "The Bismarck palm (Bismarckia nobilis) is a magnificent fan palm known for its striking silver-blue fronds and stately trunk — a bold sculptural feature for large gardens, parks and commercial landscapes. Price on request.",
+    image: {
+      src: "/Bismarck-Palm.png",
+      alt: "Bismarck palm tree",
+    },
+  },
+  buyBox: {
+    badge: "Silver Majesty",
+    price: "On Request",
+    specs: [
+      { label: "Fronds", value: "Silver-blue fan" },
+      { label: "Price", value: "On request" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      { src: "/Bismarck-Palm.png", alt: "Bismarck palm tree" },
+      { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
+      { src: IMAGES.productSpecimen.src, alt: IMAGES.productSpecimen.alt },
+    ],
+  },
+  sections: [
+    {
+      kind: "prose",
+      eyebrow: "About This Palm",
+      title: "A sculptural icon with silver-blue fronds.",
+      accent: "silver-blue fronds",
+      description:
+        "The Bismarck palm is one of the most striking fan palms in cultivation — broad, stiff fronds in a distinctive silver-blue hue sit atop a stout, solitary trunk. Slow to establish and then commanding in presence, it becomes the focal point of any landscape it anchors.",
+    },
+    {
+      kind: "image",
+      src: "/Bismarck-Palm.png",
+      alt: "Bismarck palm tree",
+      caption: "Bismarck Palm",
+      images: [
+        { src: IMAGES.nurseryAvenue.src, alt: IMAGES.nurseryAvenue.alt },
+        { src: IMAGES.heroGrove.src, alt: IMAGES.heroGrove.alt },
+      ],
+    },
+    {
+      kind: "pairs",
+      eyebrow: "Key Points",
+      title: "What defines the Bismarck palm.",
+      accent: "Bismarck palm",
+      items: [
+        {
+          label: "Fronds",
+          value: "Large, fan-shaped, silver-blue foliage",
+        },
+        {
+          label: "Trunk",
+          value: "Stout, solitary trunk with a stately presence",
+        },
+        {
+          label: "Height",
+          value: "Can reach up to 60 feet in ideal conditions",
+        },
+        {
+          label: "Climate",
+          value: "Thrives in hot, tropical and subtropical regions",
+        },
+        {
+          label: "Drought Resistance",
+          value: "High once established — low water needs",
+        },
+        {
+          label: "Growth",
+          value: "Moderate, settling into a bold architectural form",
+        },
+        {
+          label: "Best Placement",
+          value: "Large gardens, entrances, parks and commercial sites",
+        },
+      ],
+    },
+    {
+      kind: "pairs",
+      eyebrow: "Price",
+      title: "Bismarck palm price.",
+      accent: "price",
+      description:
+        "Specimens are priced individually by size and quality — contact our team for current stock and a tailored quotation.",
+      items: [
+        { label: "Price", value: "On request" },
+        {
+          label: "Sizing",
+          value: "Available in a range of specimen sizes",
+        },
+        {
+          label: "Includes",
+          value: "Sourcing, delivery and professional planting",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      eyebrow: "Best For",
+      title: "Where it works best.",
+      accent: "works best",
+      description:
+        "A statement palm that rewards space — ideal where a single bold specimen can breathe.",
+      items: [
+        {
+          icon: "house",
+          title: "Home Gardens & Villas",
+          text: "A silver-blue centerpiece for large gardens and villas.",
+        },
+        {
+          icon: "landmark",
+          title: "Parks & Public Realm",
+          text: "Sculptural presence along promenades and open spaces.",
+        },
+        {
+          icon: "building",
+          title: "Commercial Landscapes",
+          text: "Memorable entrances and courtyards for projects.",
+        },
+        {
+          icon: "trees",
+          title: "Resorts & Hotels",
+          text: "Bold tropical character around pools and terraces.",
+        },
+        {
+          icon: "flower",
+          title: "Events & Hospitality",
+          text: "A photogenic backdrop for venues and outdoor events.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      eyebrow: "Maintenance Tips",
+      title: "Care that keeps it thriving.",
+      accent: "keeps it thriving",
+      description:
+        "Straightforward care for healthy fronds and strong establishment.",
+      items: [
+        {
+          icon: "droplets",
+          title: "Watering",
+          text: "Deep, infrequent watering once established — avoid soggy roots.",
+        },
+        {
+          icon: "leaf",
+          title: "Full Sun",
+          text: "Full sun for the best silver-blue colour and strong growth.",
+        },
+        {
+          icon: "shovel",
+          title: "Soil",
+          text: "Well-draining soil to prevent water retention and root rot.",
+        },
+        {
+          icon: "scissors",
+          title: "Pruning",
+          text: "Remove only old or damaged fronds — let the crown fill out.",
+        },
+        {
+          icon: "bug",
+          title: "Protection",
+          text: "Shelter young specimens from cold snaps during winter.",
+        },
+        {
+          icon: "sprout",
+          title: "Fertilising",
+          text: "Seasonal palm fertiliser to support steady, healthy growth.",
+        },
+      ],
+    },
+    {
+      kind: "quote",
+      title: "Request a WhatsApp quotation.",
+      accent: "quotation",
+      text: "Send your required size, quantity and project location — Bismarck palm specimens are priced on request and our team will reply with current stock and quotation.",
+      whatsappText:
+        "Hello The Palm Trees, I would like a quotation for Bismarck palm trees. My required size, quantity and project location are:",
+    },
+    {
+      kind: "closing",
+      text: "Every Bismarck palm is sourced, delivered and installed to one standard — contact our team to confirm current stock, size, delivery and planting.",
+    },
+  ],
+};
+
 export const PRODUCT_DETAILS: ProductDetail[] = [
   pakistaniWashingtonDetail,
   coconutPalmDetail,
@@ -1099,6 +1417,7 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
   datePalmDetail,
   spanishWashingtonDetail,
   waxPalmDetail,
+  bismarckPalmDetail,
 ];
 
 export function getProductDetail(slug: string): ProductDetail | undefined {

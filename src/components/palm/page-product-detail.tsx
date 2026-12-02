@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   Bug,
   Building2,
+  ChevronLeft,
+  ChevronRight,
   Droplets,
   Flower2,
   Hammer,
@@ -14,6 +16,8 @@ import {
   Landmark,
   MapPin,
   MessageCircle,
+  Minus,
+  Plus,
   Scissors,
   Shovel,
   Sprout,
@@ -71,6 +75,223 @@ function whatsappHref(text: string) {
   return `${SITE.phoneHref}?text=${encodeURIComponent(text)}`;
 }
 
+const BUY_BOX_TIPS = [
+  "Free project consultation across the UAE",
+  "Trunk height customisation available",
+  "Delivery & professional planting by our team",
+];
+
+/* ============ BUY BOX — gallery + specs + price + WhatsApp CTA ============ */
+
+function BuyBox({ detail }: { detail: ProductDetail }) {
+  const gallery = detail.buyBox.gallery;
+  const [imageIndex, setImageIndex] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [tip, setTip] = useState(0);
+  const [size, setSize] = useState(0);
+
+  const pricingSection = detail.sections.find((s) => s.kind === "pricing");
+  const rows = pricingSection?.kind === "pricing" ? pricingSection.rows : [];
+  const sizeActive = rows.length > 0 ? Math.min(size, rows.length - 1) : 0;
+  const selectedRow = rows[sizeActive];
+
+  useEffect(() => {
+    const id = setInterval(
+      () => setTip((t) => (t + 1) % BUY_BOX_TIPS.length),
+      3800
+    );
+    return () => clearInterval(id);
+  }, []);
+
+  const active = Math.min(imageIndex, gallery.length - 1);
+  const image = gallery[active];
+  const hasMany = gallery.length > 1;
+  const go = (dir: -1 | 1) =>
+    setImageIndex((i) => (i + dir + gallery.length) % gallery.length);
+
+  const heightNote = selectedRow
+    ? ` Trunk height: ${selectedRow.height} (price ${selectedRow.price}).`
+    : "";
+  const waHref = whatsappHref(
+    `Hello The Palm Trees, I would like a quotation for ${detail.name}.${heightNote} Quantity: ${qty}. My project location and required trunk height are:`
+  );
+
+  return (
+    <section aria-label="Product overview" className="border-b border-forest/10 bg-white">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-14 md:px-8 lg:grid-cols-12 lg:gap-14 lg:py-16">
+        {/* ---------- Gallery ---------- */}
+        <div className="flex flex-col lg:col-span-7">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[1.75rem] border border-forest/10 bg-cream lg:aspect-auto lg:min-h-[30rem] lg:flex-1">
+            <Image
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="object-cover lg:object-contain"
+            />
+            {hasMany && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={() => go(-1)}
+                  className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-forest shadow-[0_8px_24px_-10px_rgba(18,61,42,0.4)] transition-all duration-300 hover:scale-105 hover:bg-white"
+                >
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={() => go(1)}
+                  className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-forest shadow-[0_8px_24px_-10px_rgba(18,61,42,0.4)] transition-all duration-300 hover:scale-105 hover:bg-white"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {hasMany && (
+            <div className="mt-4 flex gap-3">
+              {gallery.map((item, i) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  aria-label={`Show image ${i + 1}`}
+                  onClick={() => setImageIndex(i)}
+                  className={cn(
+                    "relative h-20 w-20 overflow-hidden rounded-xl border-2 transition-all duration-300",
+                    i === active
+                      ? "border-forest shadow-[0_8px_20px_-12px_rgba(18,61,42,0.5)]"
+                      : "border-forest/15 opacity-75 hover:opacity-100"
+                  )}
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="5rem"
+                    className="object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* ---------- Info ---------- */}
+        <div className="flex flex-col lg:col-span-5">
+          <span className="inline-flex w-fit items-center rounded-full bg-mist px-4 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-moss">
+            {detail.buyBox.badge}
+          </span>
+
+          <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight text-forest sm:text-4xl">
+            {detail.name}
+          </h2>
+
+          <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
+            {detail.hero.description}
+          </p>
+
+          <div className="mt-7 border-t border-forest/10 pt-7" />
+
+          {/* Trunk-height price filter */}
+          {rows.length > 0 ? (
+            <div className="mt-6">
+              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-moss">
+                Select Trunk Height
+              </p>
+              <div className="mt-3.5 flex flex-wrap gap-2.5">
+                {rows.map((r, i) => (
+                  <button
+                    key={r.height}
+                    type="button"
+                    onClick={() => setSize(i)}
+                    aria-pressed={i === sizeActive}
+                    className={cn(
+                      "rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200",
+                      i === sizeActive
+                        ? "border-forest bg-forest text-cream"
+                        : "border-forest/20 bg-white text-forest hover:border-forest/50 hover:bg-mist/50"
+                    )}
+                  >
+                    {r.height}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-5 font-serif text-3xl font-semibold text-forest sm:text-4xl">
+                {selectedRow.price}
+              </p>
+            </div>
+          ) : (
+            <p className="mt-6 font-serif text-3xl font-semibold text-forest sm:text-4xl">
+              {detail.buyBox.price}
+            </p>
+          )}
+          {/* Quantity + WhatsApp CTA */}
+          <div className="mt-6 flex flex-wrap items-stretch gap-3">
+            <div className="flex items-center rounded-full border border-forest/15 bg-white">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+                className="flex h-12 w-11 cursor-pointer items-center justify-center rounded-l-full text-forest transition-colors hover:bg-mist"
+              >
+                <Minus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="w-10 text-center text-sm font-semibold text-forest">
+                {qty}
+              </span>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                onClick={() => setQty((q) => q + 1)}
+                className="flex h-12 w-11 cursor-pointer items-center justify-center rounded-r-full text-forest transition-colors hover:bg-mist"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <LuxuryButton
+              size="lg"
+              className="flex-1"
+              icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+              iconSide="left"
+              onClick={() =>
+                window.open(waHref, "_blank", "noopener,noreferrer")
+              }
+            >
+              Request on WhatsApp
+            </LuxuryButton>
+          </div>
+
+          {/* Rotating info strip */}
+          <div className="mt-7 rounded-2xl bg-forest-deep px-6 py-5 text-center">
+            <p
+              key={tip}
+              className="text-sm leading-relaxed text-white/80 transition-opacity duration-500"
+            >
+              {BUY_BOX_TIPS[tip]}
+            </p>
+            <div className="mt-4 flex justify-center gap-2" aria-hidden="true">
+              {BUY_BOX_TIPS.map((_, i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-400",
+                    i === tip ? "w-6 bg-sand" : "w-1.5 bg-white/30"
+                  )}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 interface PageProductDetailProps {
   detail: ProductDetail;
 }
@@ -81,7 +302,7 @@ export function PageProductDetail({ detail }: PageProductDetailProps) {
       {/* ================= HERO BAND ================= */}
       <section
         aria-label={`${detail.name} hero`}
-        className="relative flex min-h-[58vh] items-end overflow-hidden bg-forest-deep"
+        className="relative flex min-h-[40vh] items-end overflow-hidden bg-forest-deep"
       >
         <div className="absolute inset-0">
           <Image
@@ -103,7 +324,7 @@ export function PageProductDetail({ detail }: PageProductDetailProps) {
           variants={heroStagger}
           initial="hidden"
           animate="show"
-          className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 pt-36 md:px-8"
+          className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-10 pt-28 md:px-8"
         >
           <motion.span
             variants={fadeUp}
@@ -114,19 +335,22 @@ export function PageProductDetail({ detail }: PageProductDetailProps) {
           </motion.span>
           <motion.h1
             variants={fadeUp}
-            className="mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] text-white text-balance sm:text-6xl lg:text-7xl"
+            className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-[1.05] text-white text-balance sm:text-5xl lg:text-6xl"
           >
             {detail.hero.headline}{" "}
             <span className="italic text-sand">{detail.hero.accent}</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75"
+            className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg"
           >
             {detail.hero.description}
           </motion.p>
         </motion.div>
       </section>
+
+      {/* ================= BUY BOX ================= */}
+      <BuyBox detail={detail} />
 
       {/* ================= SECTIONS ================= */}
       {detail.sections.map((section, i) => (
@@ -379,26 +603,58 @@ function SectionBlock({
   }
 
   if (section.kind === "image") {
+    const images = [
+      { src: section.src, alt: section.alt },
+      ...(section.images ?? []),
+    ];
+    const multiple = images.length > 1;
+
     return (
       <section aria-label={section.alt} className={bg}>
-        <div className={cn(narrow, "py-16 lg:py-20")}>
+        <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-8 lg:py-20">
           <Reveal>
-            <figure className="overflow-hidden rounded-[1.75rem] border border-forest/10 bg-white p-3">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.35rem]">
-                <Image
-                  src={section.src}
-                  alt={section.alt}
-                  fill
-                  sizes="(min-width: 1024px) 48rem, 100vw"
-                  className="object-cover"
-                />
+            {multiple ? (
+              <div>
+                <div className="grid grid-cols-3 gap-3">
+                  {images.map((item) => (
+                    <div
+                      key={item.src}
+                      className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-forest/10 bg-cream"
+                    >
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        fill
+                        sizes="(min-width: 768px) 24rem, 33vw"
+                        className="object-cover transition-transform duration-700 hover:scale-105"
+                      />
+                    </div>
+                  ))}
+                </div>
+                {section.caption && (
+                  <p className="mt-4 text-center text-[0.8rem] font-medium tracking-wide text-muted-foreground">
+                    {section.caption}
+                  </p>
+                )}
               </div>
-              {section.caption && (
-                <figcaption className="px-4 pb-2 pt-4 text-center text-[0.8rem] font-medium tracking-wide text-muted-foreground">
-                  {section.caption}
-                </figcaption>
-              )}
-            </figure>
+            ) : (
+              <figure className="mx-auto max-w-[22rem] overflow-hidden rounded-[1.75rem] border border-forest/10 bg-white p-3">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-[1.35rem]">
+                  <Image
+                    src={section.src}
+                    alt={section.alt}
+                    fill
+                    sizes="(min-width: 1024px) 48rem, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                {section.caption && (
+                  <figcaption className="px-4 pb-2 pt-4 text-center text-[0.8rem] font-medium tracking-wide text-muted-foreground">
+                    {section.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
           </Reveal>
         </div>
       </section>
