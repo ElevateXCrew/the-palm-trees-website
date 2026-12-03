@@ -22,8 +22,8 @@ export const SITE = {
   /* Placeholder contact details — replace with the client’s real data */
   phone: "+971 54 410 5298",
   phoneHref: "https://wa.me/971544105298",
-  email: "hello@thepalmtrees.example",
-  emailHref: "mailto:hello@thepalmtrees.example",
+  email: "thepalmtrees26@gmail.com",
+  emailHref: "mailto:thepalmtrees26@gmail.com",
   address: "UAE Dubai 25314 Dubai, United Arab Emirates",
   hours: "Saturday – Thursday · 9:00 AM – 6:00 PM",
 } as const;
