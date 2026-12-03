@@ -61,39 +61,39 @@ export interface Product {
 }
 
 const villaGarden = {
-  src: "/images/villa-garden.jpg",
+  src: "/images/villa-garden.webp",
   alt: "Mature date palm beside a private villa pool",
 };
 const villaPool = {
-  src: "/images/villa-pool.jpg",
+  src: "/images/villa-pool.webp",
   alt: "Resort-style pool terrace framed by date palms",
 };
 const villaEntrance = {
-  src: "/images/villa-entrance.jpg",
+  src: "/images/villa-entrance.webp",
   alt: "Symmetrical villa entrance landscaped with date palms",
 };
 const parkWalk = {
-  src: "/images/park-walk.jpg",
+  src: "/images/park-walk.webp",
   alt: "Landscaped park walkway lined with date palms",
 };
 const gardenEvent = {
-  src: "/images/garden-event.jpg",
+  src: "/images/garden-event.webp",
   alt: "Elegant garden gathering beneath date palm canopies",
 };
 const plantation = {
-  src: "/images/plantation-rows.jpg",
+  src: "/images/plantation-rows.webp",
   alt: "Rows of cultivated date palm trees at a plantation",
 };
 const nurseryAvenue = {
-  src: "/images/nursery-avenue.jpg",
+  src: "/images/nursery-avenue.webp",
   alt: "Potted young palms lining a bright nursery avenue",
 };
 const datesYellow = {
-  src: "/images/dates-yellow.jpg",
+  src: "/images/dates-yellow.webp",
   alt: "Clusters of golden dates hanging beneath palm fronds",
 };
 const datesRed = {
-  src: "/images/dates-red.jpg",
+  src: "/images/dates-red.webp",
   alt: "Vivid red date clusters glowing against the sky",
 };
 

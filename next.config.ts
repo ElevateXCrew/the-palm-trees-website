@@ -8,10 +8,9 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 365,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [96, 128, 256, 384],
+    // Vercel free plan limits image transformations — serve files as-is
+    // (sources are already optimized WebP).
+    unoptimized: true,
   },
 };
 

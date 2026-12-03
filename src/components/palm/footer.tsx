@@ -152,10 +152,18 @@ export function Footer({ onNavigate }: FooterProps) {
             © {new Date().getFullYear()} {SITE.name}. All rights
             reserved.
           </p>
-          <p className="text-center sm:text-right">
-            Dubai · United Arab Emirates — Demonstration site; imagery & details
-            are placeholders.
-          </p>
+          <div className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-4 sm:text-right">
+            <p>
+              Dubai · United Arab Emirates — Demonstration site; imagery &
+              details are placeholders.
+            </p>
+            <button
+              onClick={() => onNavigate("privacy")}
+              className="cursor-pointer text-[0.8rem] text-cream/60 underline decoration-cream/25 underline-offset-4 transition-colors duration-300 hover:text-cream"
+            >
+              Privacy &amp; Terms
+            </button>
+          </div>
         </div>
       </div>
     </footer>

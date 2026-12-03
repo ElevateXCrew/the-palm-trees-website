@@ -138,7 +138,7 @@ const pakistaniWashingtonDetail: ProductDetail = {
     description:
       "The Pakistani Washington palm is a tall, elegant palm known for its rapid growth, sturdy trunk and iconic fan-shaped leaves — a member of the Arecaceae family that thrives in warm climates and adds a majestic touch to any landscape. Price from 450 AED (1 m trunk height) through 3,600 AED.",
     image: {
-      src: "/Pakistani-Washington-Palm.png",
+      src: "/Pakistani-Washington-Palm.webp",
       alt: "Pakistani Washington palm trees",
     },
   },
@@ -152,7 +152,7 @@ const pakistaniWashingtonDetail: ProductDetail = {
     ],
     gallery: [
       {
-        src: "/Pakistani-Washington-Palm.png",
+        src: "/Pakistani-Washington-Palm.webp",
         alt: "Pakistani Washington palm trees",
       },
       {
@@ -176,7 +176,7 @@ const pakistaniWashingtonDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Pakistani-Washington-Palm.png",
+      src: "/Pakistani-Washington-Palm.webp",
       alt: "Pakistani Washington palm trees",
       caption: "Pakistani Washington Palm Trees",
       images: [
@@ -341,7 +341,7 @@ const coconutPalmDetail: ProductDetail = {
     description:
       "The coconut palm is the signature tree of warm coastlines — a slender, arching palm that brings instant tropical character to villas, resorts and gardens. Price from 1,600 AED (1 m trunk height) through 6,400 AED, with 1 M, 2 M, 3 M and 4 M trunk heights available.",
     image: {
-      src: "/Coconut-Palm-Tree.png",
+      src: "/Coconut-Palm-Tree.webp",
       alt: "Coconut palm tree",
     },
   },
@@ -354,7 +354,7 @@ const coconutPalmDetail: ProductDetail = {
       { label: "Stock", value: "In Stock", highlight: true },
     ],
     gallery: [
-      { src: "/Coconut-Palm-Tree.png", alt: "Coconut palm tree" },
+      { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
       {
         src: "/Coconut Palm Tree/Coconut palm tree-1.webp",
         alt: "Coconut palm tree, full view",
@@ -376,7 +376,7 @@ const coconutPalmDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Coconut-Palm-Tree.png",
+      src: "/Coconut-Palm-Tree.webp",
       alt: "Coconut palm tree",
       caption: "Coconut Palm Tree",
       images: [
@@ -540,7 +540,7 @@ const oliveTreeDetail: ProductDetail = {
     description:
       "The olive tree is a Mediterranean classic — silvery foliage, a sculptural trunk and a calm, timeless presence that matures beautifully in UAE landscapes. A single, generous specimen at 9,500 AED, delivered and installed by our team.",
     image: {
-      src: "/Olive-Tree.png",
+      src: "/Olive-Tree.webp",
       alt: "Olive tree",
     },
   },
@@ -553,7 +553,7 @@ const oliveTreeDetail: ProductDetail = {
       { label: "Stock", value: "In Stock", highlight: true },
     ],
     gallery: [
-      { src: "/Olive-Tree.png", alt: "Olive tree" },
+      { src: "/Olive-Tree.webp", alt: "Olive tree" },
       {
         src: "/Olive trees/olive trees-1.webp",
         alt: "Olive tree, full view",
@@ -575,7 +575,7 @@ const oliveTreeDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Olive-Tree.png",
+      src: "/Olive-Tree.webp",
       alt: "Olive tree",
       caption: "Olive Tree",
       images: [
@@ -744,7 +744,7 @@ const datePalmDetail: ProductDetail = {
     description:
       "Phoenix dactylifera, commonly known as the date palm, is a flowering palm of the Arecaceae family grown for its sweet, edible fruit. A timeless symbol of abundance for UAE landscapes — price from 650 AED (1 m trunk height) through 2,200 AED.",
     image: {
-      src: "/Phoenix-Dactylifera.png",
+      src: "/Phoenix-Dactylifera.webp",
       alt: "Phoenix dactylifera date palm tree",
     },
   },
@@ -758,7 +758,7 @@ const datePalmDetail: ProductDetail = {
     ],
     gallery: [
       {
-        src: "/Phoenix-Dactylifera.png",
+        src: "/Phoenix-Dactylifera.webp",
         alt: "Phoenix dactylifera date palm tree",
       },
       {
@@ -782,7 +782,7 @@ const datePalmDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Phoenix-Dactylifera.png",
+      src: "/Phoenix-Dactylifera.webp",
       alt: "Phoenix dactylifera date palm tree",
       caption: "Phoenix Dactylifera “Date Palm”",
       images: [
@@ -942,7 +942,7 @@ const spanishWashingtonDetail: ProductDetail = {
     description:
       "Washingtonia palms, commonly known as the Spanish Washington palm, are fast-growing palms admired for their tall, slender trunks and lush, fan-shaped green leaves — a popular choice for tropical and urban landscapes. Price from 750 AED (1 m trunk height) through 6,000 AED.",
     image: {
-      src: "/Spanish-Washington-Palm-Trees.png",
+      src: "/Spanish-Washington-Palm-Trees.webp",
       alt: "Spanish Washington palm trees",
     },
   },
@@ -956,7 +956,7 @@ const spanishWashingtonDetail: ProductDetail = {
     ],
     gallery: [
       {
-        src: "/Spanish-Washington-Palm-Trees.png",
+        src: "/Spanish-Washington-Palm-Trees.webp",
         alt: "Spanish Washington palm trees",
       },
       {
@@ -980,7 +980,7 @@ const spanishWashingtonDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Spanish-Washington-Palm-Trees.png",
+      src: "/Spanish-Washington-Palm-Trees.webp",
       alt: "Spanish Washington palm trees",
       caption: "Spanish Washington Palm Trees",
       images: [
@@ -1136,7 +1136,7 @@ const waxPalmDetail: ProductDetail = {
     description:
       "The wax palm is a clean, architectural palm supplied at trunk heights from 1 M through 5 M — a composed silhouette for gardens, avenues and commercial landscapes. Price from 600 AED (1 M trunk height) through 3,000 AED.",
     image: {
-      src: "/Wax-Palm-Tree.png",
+      src: "/Wax-Palm-Tree.webp",
       alt: "Wax palm tree",
     },
   },
@@ -1149,7 +1149,7 @@ const waxPalmDetail: ProductDetail = {
       { label: "Stock", value: "In Stock", highlight: true },
     ],
     gallery: [
-      { src: "/Wax-Palm-Tree.png", alt: "Wax palm tree" },
+      { src: "/Wax-Palm-Tree.webp", alt: "Wax palm tree" },
       { src: "/Wax Palm Tree/waz palm-1.webp", alt: "Wax palm tree, full view" },
       {
         src: "/Wax Palm Tree/wax palm-2.webp",
@@ -1168,7 +1168,7 @@ const waxPalmDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Wax-Palm-Tree.png",
+      src: "/Wax-Palm-Tree.webp",
       alt: "Wax palm tree",
       caption: "Wax Palm Tree",
       images: [
@@ -1297,7 +1297,7 @@ const bismarckPalmDetail: ProductDetail = {
     description:
       "The Bismarck palm (Bismarckia nobilis) is a magnificent fan palm known for its striking silver-blue fronds and stately trunk — a bold sculptural feature for large gardens, parks and commercial landscapes. Priced at 3,600 AED per meter.",
     image: {
-      src: "/Bismarck-Palm.png",
+      src: "/Bismarck-Palm.webp",
       alt: "Bismarck palm tree",
     },
   },
@@ -1310,7 +1310,7 @@ const bismarckPalmDetail: ProductDetail = {
       { label: "Stock", value: "In Stock", highlight: true },
     ],
     gallery: [
-      { src: "/Bismarck-Palm.png", alt: "Bismarck palm tree" },
+      { src: "/Bismarck-Palm.webp", alt: "Bismarck palm tree" },
       {
         src: "/Bismarck Palm/Bismarck Palm-1.webp",
         alt: "Bismarck palm tree, full view",
@@ -1332,7 +1332,7 @@ const bismarckPalmDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Bismarck-Palm.png",
+      src: "/Bismarck-Palm.webp",
       alt: "Bismarck palm tree",
       caption: "Bismarck Palm",
       images: [

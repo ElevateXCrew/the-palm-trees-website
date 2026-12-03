@@ -18,7 +18,6 @@ import {
   Sun,
   Truck,
   Check,
-  ChevronDown,
 } from "lucide-react";
 import { IMAGES, PRODUCT, PROMISE_STRIP, SHOWCASE, WHY_CHOOSE_US, type View } from "@/lib/site";
 import { fadeUp, heroStagger } from "@/lib/motion";
@@ -52,12 +51,6 @@ export function PageHome({ onNavigate }: PageHomeProps) {
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-
-  const scrollToProductIntro = () => {
-    document
-      .getElementById("signature")
-      ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  };
 
   return (
     <>
@@ -151,21 +144,6 @@ export function PageHome({ onNavigate }: PageHomeProps) {
             </motion.div>
           </motion.div>
         </motion.div>
-
-        {/* Scroll cue */}
-        <motion.button
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.7, duration: 0.8 }}
-          onClick={scrollToProductIntro}
-          aria-label="Scroll to discover"
-          className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 cursor-pointer flex-col items-center gap-1.5 text-white/60 transition-colors hover:text-white sm:flex"
-        >
-          <span className="text-[0.62rem] font-semibold uppercase tracking-[0.3em]">
-            Discover
-          </span>
-          <ChevronDown className="animate-scroll-cue h-5 w-5" aria-hidden="true" />
-        </motion.button>
       </section>
 
       {/* ================= PROMISE MARQUEE ================= */}

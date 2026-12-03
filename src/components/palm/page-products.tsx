@@ -20,7 +20,7 @@ export const COLLECTION_CARDS = [
     latin: "Washingtonia (Pakistani selection)",
     short:
       "Tall, fast-growing statement palm with a sturdy trunk and fan-shaped leaves — from 450 AED (1 m trunk height) to 3,600 AED.",
-    image: { src: "/Pakistani-Washington-Palm.png", alt: "Pakistani Washington palm trees" },
+    image: { src: "/Pakistani-Washington-Palm.webp", alt: "Pakistani Washington palm trees" },
     tag: "From 450 AED",
     go: "#/products/pakistani-washington",
   },
@@ -31,7 +31,7 @@ export const COLLECTION_CARDS = [
     latin: "Phoenix dactylifera",
     short:
       "The classic date palm of the region — feathery blue-green fronds, a diamond-scarred trunk and sweet, edible dates. From 650 AED (1 m trunk height) to 2,200 AED.",
-    image: { src: "/Phoenix-Dactylifera.png", alt: "Phoenix dactylifera date palm tree" },
+    image: { src: "/Phoenix-Dactylifera.webp", alt: "Phoenix dactylifera date palm tree" },
     tag: "From 650 AED",
     go: "#/products/date-palm",
   },
@@ -42,7 +42,7 @@ export const COLLECTION_CARDS = [
     latin: "Washingtonia (Spanish selection)",
     short:
       "Fast-growing palm with a tall, slender trunk and lush fan-shaped leaves — from 750 AED (1 m trunk height) to 6,000 AED.",
-    image: { src: "/Spanish-Washington-Palm-Trees.png", alt: "Spanish Washington palm trees" },
+    image: { src: "/Spanish-Washington-Palm-Trees.webp", alt: "Spanish Washington palm trees" },
     tag: "From 750 AED",
     go: "#/products/spanish-washington",
   },
@@ -53,7 +53,7 @@ export const COLLECTION_CARDS = [
     latin: "Wax palm selection",
     short:
       "A clean, architectural palm supplied at 1 M – 5 M trunk heights — from 600 AED (1 M trunk height) to 3,000 AED.",
-    image: { src: "/Wax-Palm-Tree.png", alt: "Wax palm tree" },
+    image: { src: "/Wax-Palm-Tree.webp", alt: "Wax palm tree" },
     tag: "From 600 AED",
     go: "#/products/wax-palm",
   },
@@ -64,7 +64,7 @@ export const COLLECTION_CARDS = [
     latin: "Cocos nucifera",
     short:
       "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
-    image: { src: "/Coconut-Palm-Tree.png", alt: "Coconut palm tree" },
+    image: { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
     tag: "From 1,600 AED",
     go: "#/products/coconut-palm",
   },
@@ -75,7 +75,7 @@ export const COLLECTION_CARDS = [
     latin: "Olea europaea",
     short:
       "A Mediterranean classic with silvery foliage and a sculptural trunk — a long-lived feature tree for courtyards and entrances.",
-    image: { src: "/Olive-Tree.png", alt: "Olive tree" },
+    image: { src: "/Olive-Tree.webp", alt: "Olive tree" },
     tag: "9,500 AED",
     go: "#/products/olive-tree",
   },
@@ -86,7 +86,7 @@ export const COLLECTION_CARDS = [
     latin: "Bismarckia nobilis",
     short:
       "A magnificent fan palm with striking silver-blue fronds and a stately trunk — a bold sculptural feature. Priced at 3,600 AED per meter.",
-    image: { src: "/Bismarck-Palm.png", alt: "Bismarck palm tree" },
+    image: { src: "/Bismarck-Palm.webp", alt: "Bismarck palm tree" },
     tag: "3,600 AED / m",
     go: "#/products/bismarck-palm",
   },

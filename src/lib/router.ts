@@ -17,6 +17,7 @@ const TOP_LEVEL_VIEWS: View[] = [
   "about",
   "blog",
   "contact",
+  "privacy",
 ];
 
 /** Parse a location hash (e.g. "#/products/medjool") into a Route. */
@@ -54,6 +55,8 @@ export function routeToHash(view: View, slug?: string | null): string {
       return "#/blog";
     case "contact":
       return "#/contact";
+    case "privacy":
+      return "#/privacy";
     case "product-detail":
       return slug ? `#/products/${slug}` : "#/products";
     case "blog-detail":
@@ -73,4 +76,5 @@ export const VIEW_TITLES: Record<View, string> = {
   blog: "Journal — The Palm Trees",
   "blog-detail": "Journal — The Palm Trees",
   contact: "Contact — The Palm Trees",
+  privacy: "Privacy & Terms — The Palm Trees",
 };

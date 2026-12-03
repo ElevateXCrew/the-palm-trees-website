@@ -37,6 +37,9 @@ const PageBlogDetail = React.lazy(() =>
 const PageContact = React.lazy(() =>
   import("@/components/palm/page-contact").then((m) => ({ default: m.PageContact }))
 );
+const PagePrivacy = React.lazy(() =>
+  import("@/components/palm/page-privacy").then((m) => ({ default: m.PagePrivacy }))
+);
 
 export default function Page() {
   const reduce = useReducedMotion();
@@ -135,6 +138,7 @@ export default function Page() {
                 <NotFound onNavigate={navigate} label="This journal article" />
               ))}
             {route.view === "contact" && <PageContact onNavigate={navigate} />}
+            {route.view === "privacy" && <PagePrivacy />}
           </React.Suspense>
         </motion.main>
       </AnimatePresence>

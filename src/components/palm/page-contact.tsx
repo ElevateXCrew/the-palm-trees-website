@@ -76,12 +76,6 @@ const infoCards = [
     value: SITE.address,
     hint: "Nursery visits by appointment",
   },
-  {
-    icon: Clock,
-    label: "Hours",
-    value: SITE.hours,
-    hint: "Closed on Fridays",
-  },
 ] as const;
 
 interface PageContactProps {

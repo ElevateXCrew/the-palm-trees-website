@@ -11,7 +11,8 @@ export type View =
   | "about"
   | "blog"
   | "blog-detail"
-  | "contact";
+  | "contact"
+  | "privacy";
 
 export const SITE = {
   url: "https://www.thepalmtrees.ae",
@@ -47,39 +48,39 @@ export const IMAGES = {
     alt: "Young date palm tree with feather-shaped green fronds in a manicured nursery",
   },
   plantation: {
-    src: "/images/plantation-rows.jpg",
+    src: "/images/plantation-rows.webp",
     alt: "Rows of cultivated date palm trees at a plantation",
   },
   nurseryAvenue: {
-    src: "/images/nursery-avenue.jpg",
+    src: "/images/nursery-avenue.webp",
     alt: "Potted young palms lining a bright nursery avenue",
   },
   villaGarden: {
-    src: "/images/villa-garden.jpg",
+    src: "/images/villa-garden.webp",
     alt: "Mature date palm beside a private villa pool",
   },
   villaPool: {
-    src: "/images/villa-pool.jpg",
+    src: "/images/villa-pool.webp",
     alt: "Resort-style pool terrace framed by date palms",
   },
   villaEntrance: {
-    src: "/images/villa-entrance.jpg",
+    src: "/images/villa-entrance.webp",
     alt: "Symmetrical villa entrance landscaped with date palms",
   },
   parkWalk: {
-    src: "/images/park-walk.jpg",
+    src: "/images/park-walk.webp",
     alt: "Landscaped park walkway lined with date palms",
   },
   gardenEvent: {
-    src: "/images/garden-event.jpg",
+    src: "/images/garden-event.webp",
     alt: "Elegant garden gathering beneath date palm canopies",
   },
   datesYellow: {
-    src: "/images/dates-yellow.jpg",
+    src: "/images/dates-yellow.webp",
     alt: "Clusters of golden dates hanging beneath palm fronds",
   },
   datesRed: {
-    src: "/images/dates-red.jpg",
+    src: "/images/dates-red.webp",
     alt: "Vivid red date clusters glowing against the sky",
   },
 } as const;
