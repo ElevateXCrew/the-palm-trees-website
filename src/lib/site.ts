@@ -14,7 +14,7 @@ export type View =
   | "contact";
 
 export const SITE = {
-  url: "https://thepalmtrees.ae",
+  url: "https://www.thepalmtrees.ae",
   name: "The Palm Trees",
   tagline: "Dubai’s Finest Date Palms",
   description:

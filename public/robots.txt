@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thepalmtrees.ae/sitemap.xml
+Sitemap: https://www.thepalmtrees.ae/sitemap.xml
