@@ -20,7 +20,6 @@ import {
   ScrollText,
   Check,
   BadgeInfo,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { IMAGES, type View } from "@/lib/site";
@@ -65,57 +64,9 @@ export function PageProduct({ product, onNavigate }: PageProductProps) {
 
   return (
     <>
-      {/* ================= HERO BAND ================= */}
-      <section
-        aria-label={`${product.name} hero`}
-        className="relative flex min-h-[62vh] items-end overflow-hidden bg-forest-deep"
-      >
-        <div className="absolute inset-0">
-          <Image
-            src={product.card.src}
-            alt={product.card.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_55%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/55 to-forest-deep/25" />
-          <div className="grain absolute inset-0 opacity-[0.07] mix-blend-overlay" aria-hidden="true" />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 pt-36 md:px-8">
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 34 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-          >
-            <button
-              onClick={() => onNavigate("products")}
-              className="group mb-6 inline-flex cursor-pointer items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-white/60 transition-colors duration-300 hover:text-white"
-            >
-              <ArrowLeft
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1"
-                aria-hidden="true"
-              />
-              The Collection
-            </button>
-            <h1 className="mt-2 font-serif text-5xl font-medium leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-              {product.name}
-            </h1>
-            <p className="mt-3 font-serif text-xl italic text-white/70">
-              {product.latin}
-            </p>
-            <p className="mt-6 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-cream backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-sand" aria-hidden="true" />
-              {product.epithet}
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ================= PRODUCT HERO SPLIT ================= */}
+      {/* ================= PRODUCT OVERVIEW SPLIT ================= */}
       <section aria-label="Product overview" className="bg-white">
-        <div className="mx-auto grid w-full max-w-7xl gap-14 px-6 py-20 md:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
+        <div className="mx-auto grid w-full max-w-7xl gap-14 px-6 pb-20 pt-28 md:px-8 lg:grid-cols-2 lg:gap-20 lg:pb-28 lg:pt-32">
           {/* Image side */}
           <Reveal className="relative order-2 mx-auto w-full max-w-[34rem] lg:order-1" y={36}>
             <div
@@ -142,6 +93,22 @@ export function PageProduct({ product, onNavigate }: PageProductProps) {
 
           {/* Copy side */}
           <div className="order-1 lg:order-2">
+            <button
+              onClick={() => onNavigate("products")}
+              className="group mb-6 inline-flex cursor-pointer items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-forest/55 transition-colors duration-300 hover:text-forest"
+            >
+              <ArrowLeft
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1"
+                aria-hidden="true"
+              />
+              The Collection
+            </button>
+            <h1 className="font-serif text-4xl font-medium leading-[1.08] text-forest sm:text-5xl">
+              {product.name}
+            </h1>
+            <p className="mt-2 font-serif text-lg italic text-forest/60">
+              {product.latin}
+            </p>
             <SectionHeading
               align="left"
               eyebrow="Product Overview"
@@ -152,7 +119,7 @@ export function PageProduct({ product, onNavigate }: PageProductProps) {
                 </>
               }
               description={product.intro[0]}
-              className="!items-start"
+              className="mt-9 !items-start"
             />
             <Reveal delay={0.15}>
               <p className="mt-5 leading-relaxed text-muted-foreground">

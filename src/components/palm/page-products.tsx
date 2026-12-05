@@ -14,6 +14,64 @@ import { Reveal, SectionHeading } from "./reveal";
 /* Products currently offered — each links to a data-driven detail page. */
 export const COLLECTION_CARDS = [
   {
+    slug: "coconut-palm",
+    name: "Coconut Palm Tree",
+    epithet: "Tropical Shade",
+    latin: "Cocos nucifera",
+    short:
+      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
+    image: { src: "/coconut palm tree/coconut palm tree.webp", alt: "Coconut palm tree" },
+    tag: "From 1,600 AED",
+    go: "#/products/coconut-palm",
+  },
+  {
+    slug: "coconut-palm-2",
+    name: "Coconut Palm Plant",
+    epithet: "Tropical Shade",
+    latin: "Cocos nucifera",
+    short:
+      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 250 AED (1 M trunk height) to 880 AED.",
+    image: { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
+    tag: "From 250 AED",
+    go: "#/products/coconut-palm-2",
+  },
+  {
+    slug: "date-palm",
+    name: "Date Palm",
+    epithet: "Timeless Abundance",
+    latin: "Phoenix dactylifera",
+    short:
+      "The classic date palm of the region — feathery blue-green fronds, a diamond-scarred trunk and sweet, edible dates. From 650 AED (1 m trunk height) to 2,200 AED.",
+    image: { src: "/Phoenix-Dactylifera.webp", alt: "Phoenix dactylifera date palm tree" },
+    tag: "From 650 AED",
+    go: "#/products/date-palm",
+  },
+  {
+    slug: "dry-date-trunk",
+    name: "Dry Date Trunk",
+    epithet: "Raw Character",
+    latin: "Phoenix Dactylifera (cut trunks)",
+    short:
+      "Authentic date palm trunk sections for edging, planters, pillars and sculptural landscape features —4 m sections at450 AED.",
+    image: {
+      src: "/Dry date palm trunks/Dry-date-palm-trunks.webp",
+      alt: "Dry date palm trunk sections",
+    },
+    tag: "450 AED",
+    go: "#/products/dry-date-trunk",
+  },
+  {
+    slug: "olive-tree",
+    name: "Olive Tree",
+    epithet: "Mediterranean Heritage",
+    latin: "Olea europaea",
+    short:
+      "A Mediterranean classic with silvery foliage and a sculptural trunk — a long-lived feature tree for courtyards and entrances.",
+    image: { src: "/Olive-Tree.webp", alt: "Olive tree" },
+    tag: "9,500 AED",
+    go: "#/products/olive-tree",
+  },
+  {
     slug: "pakistani-washington",
     name: "Pakistani Washington Palm",
     epithet: "Strength & Beauty",
@@ -23,17 +81,6 @@ export const COLLECTION_CARDS = [
     image: { src: "/Pakistani-Washington-Palm.webp", alt: "Pakistani Washington palm trees" },
     tag: "From 450 AED",
     go: "#/products/pakistani-washington",
-  },
-  {
-    slug: "date-palm",
-    name: "Phoenix Dactylifera “Date Palm”",
-    epithet: "Timeless Abundance",
-    latin: "Phoenix dactylifera",
-    short:
-      "The classic date palm of the region — feathery blue-green fronds, a diamond-scarred trunk and sweet, edible dates. From 650 AED (1 m trunk height) to 2,200 AED.",
-    image: { src: "/Phoenix-Dactylifera.webp", alt: "Phoenix dactylifera date palm tree" },
-    tag: "From 650 AED",
-    go: "#/products/date-palm",
   },
   {
     slug: "spanish-washington",
@@ -58,28 +105,6 @@ export const COLLECTION_CARDS = [
     go: "#/products/wax-palm",
   },
   {
-    slug: "coconut-palm",
-    name: "Coconut Palm Tree",
-    epithet: "Tropical Shade",
-    latin: "Cocos nucifera",
-    short:
-      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
-    image: { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
-    tag: "From 1,600 AED",
-    go: "#/products/coconut-palm",
-  },
-  {
-    slug: "olive-tree",
-    name: "Olive Tree",
-    epithet: "Mediterranean Heritage",
-    latin: "Olea europaea",
-    short:
-      "A Mediterranean classic with silvery foliage and a sculptural trunk — a long-lived feature tree for courtyards and entrances.",
-    image: { src: "/Olive-Tree.webp", alt: "Olive tree" },
-    tag: "9,500 AED",
-    go: "#/products/olive-tree",
-  },
-  {
     slug: "bismarck-palm",
     name: "Bismarck Palm",
     epithet: "Silver Majesty",
@@ -89,20 +114,6 @@ export const COLLECTION_CARDS = [
     image: { src: "/Bismarck-Palm.webp", alt: "Bismarck palm tree" },
     tag: "3,600 AED / m",
     go: "#/products/bismarck-palm",
-  },
-  {
-    slug: "dry-date-trunk",
-    name: "Dry Date Trunk",
-    epithet: "Raw Character",
-    latin: "Phoenix Dactylifera (cut trunks)",
-    short:
-      "Authentic date palm trunk sections for edging, planters, pillars and sculptural landscape features —4 m sections at450 AED.",
-    image: {
-      src: "/Dry date palm trunks/Dry-date-palm-trunks.webp",
-      alt: "Dry date palm trunk sections",
-    },
-    tag: "450 AED",
-    go: "#/products/dry-date-trunk",
   },
 ];
 
@@ -119,7 +130,14 @@ function ProductCard({ card }: { card: CollectionCard }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-forest/10 bg-cream/60 transition-all duration-400 hover:-translate-y-1 hover:border-forest/25 hover:shadow-[0_22px_48px_-20px_rgba(18,61,42,0.3)]">
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <button
+        type="button"
+        onClick={() => {
+          window.location.hash = card.go;
+        }}
+        aria-label={`View details: ${card.name}`}
+        className="relative block aspect-[4/5] w-full cursor-pointer overflow-hidden"
+      >
         <Image
           src={card.image.src}
           alt={card.image.alt}
@@ -130,7 +148,7 @@ function ProductCard({ card }: { card: CollectionCard }) {
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-forest">
           {card.tag}
         </span>
-      </div>
+      </button>
       <div className="flex flex-1 flex-col p-4.5">
         <h3 className="font-serif text-xl font-semibold leading-snug text-forest sm:text-2xl">
           {card.name}
@@ -173,7 +191,7 @@ function ProductCard({ card }: { card: CollectionCard }) {
           </p>
         )}
 
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-auto flex flex-wrap gap-3 pt-4">
           <LuxuryButton
             variant="outline"
             size="sm"
@@ -309,7 +327,7 @@ export function PageProducts() {
           ) : (
             <div className="mt-8 flex flex-wrap gap-5">
               {filtered.map((card) => (
-                <Reveal key={card.slug} className="w-full max-w-sm">
+                <Reveal key={card.slug} className="w-full max-w-sm self-stretch">
                   <ProductCard card={card} />
                 </Reveal>
               ))}

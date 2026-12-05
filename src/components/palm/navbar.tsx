@@ -18,9 +18,11 @@ import { LuxuryButton } from "./luxury-button";
 interface NavbarProps {
   view: View;
   onNavigate: (view: View) => void;
+  /* Solid (scrolled) style from the start — for pages without a dark hero. */
+  solid?: boolean;
 }
 
-export function Navbar({ view, onNavigate }: NavbarProps) {
+export function Navbar({ view, onNavigate, solid = false }: NavbarProps) {
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
 
@@ -31,6 +33,9 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* Solid style when scrolled OR when the route has no dark hero band. */
+  const active = scrolled || solid;
+
   const go = (v: View) => {
     setOpen(false);
     onNavigate(v);
@@ -40,7 +45,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled
+        active
           ? "border-b border-forest/10 bg-white/70 shadow-[0_8px_30px_rgba(18,61,42,0.08)] backdrop-blur-2xl"
           : "border-b border-white/15 bg-white/8 bg-gradient-to-b from-black/30 to-transparent backdrop-blur-xl"
       )}
@@ -49,7 +54,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
         aria-label="Primary"
         className={cn(
           "mx-auto flex w-full items-center justify-between py-0 pl-3 pr-6 transition-all duration-500 md:pl-5 md:pr-8",
-          scrolled ? "h-16" : "h-[4.5rem]"
+          active ? "h-16" : "h-[4.5rem]"
         )}
       >
         <button
@@ -59,8 +64,8 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
         >
           <Logo
             priority
-            wordClassName={scrolled ? "text-forest" : "text-white"}
-            className={scrolled ? "text-forest" : "text-white"}
+            wordClassName={active ? "text-forest" : "text-white"}
+            className={active ? "text-forest" : "text-white"}
           />
         </button>
 
@@ -74,7 +79,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
               aria-current={view === link.id ? "page" : undefined}
               className={cn(
                 "nav-link cursor-pointer rounded-sm px-0.5 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 xl:text-[0.83rem] xl:tracking-[0.16em]",
-                scrolled
+                active
                   ? view === link.id
                     ? "text-forest"
                     : "text-ink/70 hover:text-forest"
@@ -93,7 +98,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
             href={SITE.phoneHref}
             className={cn(
               "hidden items-center gap-2 rounded-full border px-4 py-2 text-[0.8rem] font-semibold tracking-wide transition-all duration-300 xl:flex",
-              scrolled
+              active
                 ? "border-forest/15 text-forest hover:border-forest/40 hover:bg-mist"
                 : "border-white/25 text-white/90 hover:border-white/60 hover:bg-white/10"
             )}
@@ -105,7 +110,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
           <LuxuryButton
             size="sm"
             onClick={() => go("products")}
-            variant={scrolled ? "primary" : "light"}
+            variant={active ? "primary" : "light"}
             icon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
             className="hidden sm:inline-flex"
           >
@@ -119,7 +124,7 @@ export function Navbar({ view, onNavigate }: NavbarProps) {
                 aria-label="Open navigation menu"
                 className={cn(
                   "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 lg:hidden",
-                  scrolled
+                  active
                     ? "border-forest/20 text-forest hover:bg-mist"
                     : "border-white/30 text-white hover:bg-white/10"
                 )}

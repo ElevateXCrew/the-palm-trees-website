@@ -54,6 +54,8 @@ export type ProductDetailSection =
       alt: string;
       caption?: string;
       images?: { src: string; alt: string }[];
+      wide?: boolean;
+      columns?: number;
     }
   | {
       kind: "pairs";
@@ -341,7 +343,7 @@ const coconutPalmDetail: ProductDetail = {
     description:
       "The coconut palm is the signature tree of warm coastlines — a slender, arching palm that brings instant tropical character to villas, resorts and gardens. Price from 1,600 AED (1 m trunk height) through 6,400 AED, with 1 M, 2 M, 3 M and 4 M trunk heights available.",
     image: {
-      src: "/Coconut-Palm-Tree.webp",
+      src: "/coconut palm tree/coconut palm tree.webp",
       alt: "Coconut palm tree",
     },
   },
@@ -354,13 +356,13 @@ const coconutPalmDetail: ProductDetail = {
       { label: "Stock", value: "In Stock", highlight: true },
     ],
     gallery: [
-      { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
+      { src: "/coconut palm tree/coconut palm tree.webp", alt: "Coconut palm tree" },
       {
-        src: "/Coconut Palm Tree/Coconut palm tree-1.webp",
+        src: "/coconut palm tree/coconut palm tree-1.webp",
         alt: "Coconut palm tree, full view",
       },
       {
-        src: "/Coconut Palm Tree/Coconut palm tree-2.webp",
+        src: "/coconut palm tree/coconut palm tree-2.webp",
         alt: "Coconut palm tree, fronds detail",
       },
     ],
@@ -376,16 +378,16 @@ const coconutPalmDetail: ProductDetail = {
     },
     {
       kind: "image",
-      src: "/Coconut-Palm-Tree.webp",
+      src: "/coconut palm tree/coconut palm tree.webp",
       alt: "Coconut palm tree",
       caption: "Coconut Palm Tree",
       images: [
         {
-          src: "/Coconut Palm Tree/Coconut palm tree-1.webp",
+          src: "/coconut palm tree/coconut palm tree-1.webp",
           alt: "Coconut palm tree, full view",
         },
         {
-          src: "/Coconut Palm Tree/Coconut palm tree-2.webp",
+          src: "/coconut palm tree/coconut palm tree-2.webp",
           alt: "Coconut palm tree, fronds detail",
         },
       ],
@@ -734,11 +736,79 @@ const oliveTreeDetail: ProductDetail = {
   ],
 };
 
+/* Second coconut listing — separate catalogue entry with its own pricing. */
+const coconutPalmDetail2: ProductDetail = {
+  ...coconutPalmDetail,
+  slug: "coconut-palm-2",
+  name: "Coconut Palm Plant",
+  hero: {
+    ...coconutPalmDetail.hero,
+    description:
+      "The coconut palm is the signature tree of warm coastlines — a slender, arching palm that brings instant tropical character to villas, resorts and gardens. Price from 250 AED (1 m trunk height) through 880 AED, with 1 M, 2 M, 3 M and 4 M trunk heights available.",
+  },
+  buyBox: {
+    ...coconutPalmDetail.buyBox,
+    price: "From 250 AED",
+    specs: [
+      { label: "Trunk Height", value: "1 M – 4 M" },
+      { label: "Price Range", value: "250 – 880 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
+      {
+        src: "/Coconut Palm Plant/Coconut palm plant-1.webp",
+        alt: "Coconut palm plant, full view",
+      },
+      {
+        src: "/Coconut Palm Plant/Coconut palm plant-2.webp",
+        alt: "Coconut palm plant, fronds detail",
+      },
+    ],
+  },
+  sections: coconutPalmDetail.sections.map((section) => {
+    if (section.kind === "pricing") {
+      return {
+        ...section,
+        rows: [
+          { height: "1 m", price: "250 AED" },
+          { height: "2 m", price: "399 AED" },
+          { height: "3 m", price: "650 AED" },
+          { height: "4 m", price: "880 AED" },
+        ],
+      };
+    }
+    if (section.kind === "quote") {
+      return {
+        ...section,
+        text: "Send your required trunk height, quantity and project location for a current quotation — prices range from 250 AED to 880 AED depending on size.",
+      };
+    }
+    if (section.kind === "image") {
+      return {
+        ...section,
+        src: "/Coconut-Palm-Tree.webp",
+        images: [
+          {
+            src: "/Coconut Palm Plant/Coconut palm plant-1.webp",
+            alt: "Coconut palm plant, full view",
+          },
+          {
+            src: "/Coconut Palm Plant/Coconut palm plant-2.webp",
+            alt: "Coconut palm plant, fronds detail",
+          },
+        ],
+      };
+    }
+    return section;
+  }),
+};
+
 const datePalmDetail: ProductDetail = {
   slug: "date-palm",
-  name: "Phoenix Dactylifera “Date Palm”",
+  name: "Date Palm",
   hero: {
-    eyebrow: "Phoenix Dactylifera",
+    eyebrow: "Date Palm",
     headline: "Date palms,",
     accent: "timeless abundance.",
     description:
@@ -769,6 +839,10 @@ const datePalmDetail: ProductDetail = {
         src: "/Phoenix Dactylifera/Phoenix Dactylifera-2.webp",
         alt: "Phoenix dactylifera date palm, trunk detail",
       },
+      {
+        src: "/Phoenix Dactylifera/Phoenix Dactylifera-3.webp",
+        alt: "Phoenix dactylifera date palm, additional view",
+      },
     ],
   },
   sections: [
@@ -784,7 +858,9 @@ const datePalmDetail: ProductDetail = {
       kind: "image",
       src: "/Phoenix-Dactylifera.webp",
       alt: "Phoenix dactylifera date palm tree",
-      caption: "Phoenix Dactylifera “Date Palm”",
+      caption: "Date Palm",
+      wide: true,
+      columns: 4,
       images: [
         {
           src: "/Phoenix Dactylifera/Phoenix Dactylifera-1.webp",
@@ -793,6 +869,10 @@ const datePalmDetail: ProductDetail = {
         {
           src: "/Phoenix Dactylifera/Phoenix Dactylifera-2.webp",
           alt: "Phoenix dactylifera date palm, trunk detail",
+        },
+        {
+          src: "/Phoenix Dactylifera/Phoenix Dactylifera-3.webp",
+          alt: "Phoenix dactylifera date palm, additional view",
         },
       ],
     },
@@ -1150,7 +1230,7 @@ const waxPalmDetail: ProductDetail = {
     ],
     gallery: [
       { src: "/Wax-Palm-Tree.webp", alt: "Wax palm tree" },
-      { src: "/Wax Palm Tree/waz palm-1.webp", alt: "Wax palm tree, full view" },
+      { src: "/Wax Palm Tree/wax palm-1.webp", alt: "Wax palm tree, full view" },
       {
         src: "/Wax Palm Tree/wax palm-2.webp",
         alt: "Wax palm tree, fronds detail",
@@ -1173,7 +1253,7 @@ const waxPalmDetail: ProductDetail = {
       caption: "Wax Palm Tree",
       images: [
         {
-          src: "/Wax Palm Tree/waz palm-1.webp",
+          src: "/Wax Palm Tree/wax palm-1.webp",
           alt: "Wax palm tree, full view",
         },
         {
@@ -1684,14 +1764,15 @@ const cutDatePalmTrunksDetail: ProductDetail = {
 };
 
 export const PRODUCT_DETAILS: ProductDetail[] = [
-  pakistaniWashingtonDetail,
   coconutPalmDetail,
-  oliveTreeDetail,
+  coconutPalmDetail2,
   datePalmDetail,
+  cutDatePalmTrunksDetail,
+  oliveTreeDetail,
+  pakistaniWashingtonDetail,
   spanishWashingtonDetail,
   waxPalmDetail,
   bismarckPalmDetail,
-  cutDatePalmTrunksDetail,
 ];
 
 export function getProductDetail(slug: string): ProductDetail | undefined {

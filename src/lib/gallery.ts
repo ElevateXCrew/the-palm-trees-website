@@ -35,7 +35,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "tall",
   },
   {
-    src: "/Coconut Palm Tree/Coconut palm tree-1.webp",
+    src: "/Coconut Palm Plant/Coconut palm plant-1.webp",
     alt: "Coconut palm tree with arching fronds",
     title: "Tropical Presence",
     caption: "A coconut palm bringing movement to the landscape",
@@ -43,7 +43,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "tall",
   },
   {
-    src: "/Coconut Palm Tree/Coconut palm tree-2.webp",
+    src: "/Coconut Palm Plant/Coconut palm plant-2.webp",
     alt: "Close view of coconut palm fronds against the sky",
     title: "Frond Study",
     caption: "Feathered fronds drawn against open sky",
@@ -99,7 +99,7 @@ export const GALLERY: GalleryItem[] = [
     ratio: "tall",
   },
   {
-    src: "/Wax Palm Tree/waz palm-1.webp",
+    src: "/Wax Palm Tree/wax palm-1.webp",
     alt: "Wax palm tree with an upright silhouette",
     title: "Wax Palm Silhouette",
     caption: "Upright and composed — the wax palm's clean line",
@@ -144,14 +144,6 @@ export const GALLERY: GalleryItem[] = [
     title: "Nursery Rows",
     caption: "The next generation, potted and waiting",
     category: "Nursery & Craft",
-    ratio: "tall",
-  },
-  {
-    src: "/gallery/gallery-03.webp",
-    alt: "Freshly planted date palm with a clean trimmed trunk",
-    title: "Freshly Planted",
-    caption: "A young date palm, settled into its new ground",
-    category: "Palms & Groves",
     ratio: "tall",
   },
   {

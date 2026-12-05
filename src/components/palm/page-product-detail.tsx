@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type ComponentType } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   Bug,
@@ -26,7 +25,6 @@ import {
   Leaf,
 } from "lucide-react";
 import { SITE } from "@/lib/site";
-import { fadeUp, heroStagger } from "@/lib/motion";
 import type { DetailIcon, ProductDetail, ProductDetailSection } from "@/lib/product-details";
 import { LuxuryButton } from "./luxury-button";
 import { Reveal, SectionHeading } from "./reveal";
@@ -118,7 +116,7 @@ function BuyBox({ detail }: { detail: ProductDetail }) {
 
   return (
     <section aria-label="Product overview" className="border-b border-forest/10 bg-white">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-14 md:px-8 lg:grid-cols-12 lg:gap-14 lg:py-16">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 pb-14 pt-28 md:px-8 lg:grid-cols-12 lg:gap-14 lg:pb-16 lg:pt-32">
         {/* ---------- Gallery ---------- */}
         <div className="flex flex-col lg:col-span-7">
           <div className="relative aspect-[3/4] overflow-hidden rounded-[1.75rem] border border-forest/10 bg-cream lg:aspect-auto lg:min-h-[30rem] lg:flex-1">
@@ -186,9 +184,9 @@ function BuyBox({ detail }: { detail: ProductDetail }) {
             {detail.buyBox.badge}
           </span>
 
-          <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight text-forest sm:text-4xl">
+          <h1 className="mt-5 font-serif text-3xl font-semibold leading-tight text-forest sm:text-4xl">
             {detail.name}
-          </h2>
+          </h1>
 
           <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
             {detail.hero.description}
@@ -299,56 +297,6 @@ interface PageProductDetailProps {
 export function PageProductDetail({ detail }: PageProductDetailProps) {
   return (
     <>
-      {/* ================= HERO BAND ================= */}
-      <section
-        aria-label={`${detail.name} hero`}
-        className="relative flex min-h-[40vh] items-end overflow-hidden bg-forest-deep"
-      >
-        <div className="absolute inset-0">
-          <Image
-            src={detail.hero.image.src}
-            alt={detail.hero.image.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_55%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/55 to-forest-deep/25" />
-          <div
-            className="grain absolute inset-0 opacity-[0.07] mix-blend-overlay"
-            aria-hidden="true"
-          />
-        </div>
-
-        <motion.div
-          variants={heroStagger}
-          initial="hidden"
-          animate="show"
-          className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-10 pt-28 md:px-8"
-        >
-          <motion.span
-            variants={fadeUp}
-            className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.34em] text-sand"
-          >
-            <span className="h-px w-9 bg-sand/70" aria-hidden="true" />
-            {detail.hero.eyebrow}
-          </motion.span>
-          <motion.h1
-            variants={fadeUp}
-            className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-[1.05] text-white text-balance sm:text-5xl lg:text-6xl"
-          >
-            {detail.hero.headline}{" "}
-            <span className="italic text-sand">{detail.hero.accent}</span>
-          </motion.h1>
-          <motion.p
-            variants={fadeUp}
-            className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg"
-          >
-            {detail.hero.description}
-          </motion.p>
-        </motion.div>
-      </section>
-
       {/* ================= BUY BOX ================= */}
       <BuyBox detail={detail} />
 
@@ -608,14 +556,20 @@ function SectionBlock({
       ...(section.images ?? []),
     ];
     const multiple = images.length > 1;
+    const cols = section.columns ?? 3;
+    const gridClass =
+      cols >= 4 ? "grid grid-cols-2 gap-3 md:grid-cols-4" : "grid grid-cols-3 gap-3";
+    const wrapClass = section.wide
+      ? "mx-auto w-full max-w-7xl px-6 py-16 md:px-8 lg:py-20"
+      : "mx-auto w-full max-w-5xl px-6 py-16 md:px-8 lg:py-20";
 
     return (
       <section aria-label={section.alt} className={bg}>
-        <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-8 lg:py-20">
+        <div className={wrapClass}>
           <Reveal>
             {multiple ? (
               <div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className={gridClass}>
                   {images.map((item) => (
                     <div
                       key={item.src}

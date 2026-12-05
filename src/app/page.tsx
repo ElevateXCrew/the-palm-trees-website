@@ -106,7 +106,11 @@ export default function Page() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <Navbar view={route.view} onNavigate={navigate} />
+      <Navbar
+        view={route.view}
+        onNavigate={navigate}
+        solid={route.view === "product-detail"}
+      />
 
       <AnimatePresence mode="wait">
         <motion.main
