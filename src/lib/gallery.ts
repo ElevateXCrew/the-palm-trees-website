@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/*  Gallery — curated photography with categories for filtering.       */
+/*  Gallery — curated photography; category tags appear on cards.      */
 /*  Items reuse the shared image pool so the client can swap files.    */
 /* ------------------------------------------------------------------ */
 
@@ -16,13 +16,6 @@ export interface GalleryItem {
   category: GalleryCategory;
   ratio: "tall" | "square" | "wide";
 }
-
-export const GALLERY_CATEGORIES: Array<GalleryCategory | "All"> = [
-  "All",
-  "Palms & Groves",
-  "Landscapes & Estates",
-  "Nursery & Craft",
-];
 
 export const GALLERY: GalleryItem[] = [
   {
@@ -135,6 +128,118 @@ export const GALLERY: GalleryItem[] = [
     title: "Fronds in Full Fan",
     caption: "Silver-blue fronds that anchor any focal point",
     category: "Palms & Groves",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-01.webp",
+    alt: "Row of mature fan palms rising above green groundcover",
+    title: "Fan Palm Avenue",
+    caption: "Mature fan palms holding a green line against the sky",
+    category: "Landscapes & Estates",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-02.webp",
+    alt: "Young fan palms lined up in nursery pots on sand",
+    title: "Nursery Rows",
+    caption: "The next generation, potted and waiting",
+    category: "Nursery & Craft",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-03.webp",
+    alt: "Freshly planted date palm with a clean trimmed trunk",
+    title: "Freshly Planted",
+    caption: "A young date palm, settled into its new ground",
+    category: "Palms & Groves",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-04.webp",
+    alt: "Neat rows of date palms in a cultivated grove",
+    title: "Grove Lines",
+    caption: "Rhythm and order in the grove rows",
+    category: "Palms & Groves",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-05.webp",
+    alt: "Date palm crown of fronds against a clear blue sky",
+    title: "Crown Against Blue",
+    caption: "Fronds drawn against the desert sky",
+    category: "Palms & Groves",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-06.webp",
+    alt: "Date palm planted beside a paved garden edge",
+    title: "Garden Ready",
+    caption: "A specimen at home beside the paving",
+    category: "Landscapes & Estates",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-07.webp",
+    alt: "Close view of a Bismarck palm with silver-blue crown",
+    title: "Silver Fan",
+    caption: "The Bismarck's silver-blue crown in full display",
+    category: "Palms & Groves",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-08.webp",
+    alt: "Line of fan palms above a bed of low green planting",
+    title: "The Green Line",
+    caption: "Fan palms over a tapestry of groundcover",
+    category: "Landscapes & Estates",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-09.webp",
+    alt: "Young date palm growing in a nursery bag",
+    title: "Young Date",
+    caption: "A date palm in its earliest nursery days",
+    category: "Nursery & Craft",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-10.webp",
+    alt: "Date palm fronds spreading against blue sky",
+    title: "Frond Canopy",
+    caption: "The crown opening to the light",
+    category: "Palms & Groves",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-11.webp",
+    alt: "Wide view of date palm rows in a working grove",
+    title: "Rows of Abundance",
+    caption: "A grove measured in rows and seasons",
+    category: "Palms & Groves",
+    ratio: "square",
+  },
+  {
+    src: "/gallery/gallery-12.webp",
+    alt: "Date palm being lifted from the ground with an excavator",
+    title: "Lifting Day",
+    caption: "Careful hands and machines — every specimen moved with intent",
+    category: "Nursery & Craft",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-13.webp",
+    alt: "Rows of young date palm seedlings in pots at an exhibition",
+    title: "First Seedlings",
+    caption: "Where every great palm begins — in a small black pot",
+    category: "Nursery & Craft",
+    ratio: "tall",
+  },
+  {
+    src: "/gallery/gallery-14.webp",
+    alt: "Row of palm trunks supported by yellow guide strings",
+    title: "Staked to Grow",
+    caption: "Straight and supported while they establish",
+    category: "Nursery & Craft",
     ratio: "tall",
   },
 ];

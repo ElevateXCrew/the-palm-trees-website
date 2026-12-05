@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Phone, X } from "lucide-react";
-import { GALLERY, GALLERY_CATEGORIES, type GalleryItem } from "@/lib/gallery";
+import { GALLERY, type GalleryItem } from "@/lib/gallery";
 import { EASE, fadeUp, heroStagger } from "@/lib/motion";
 import { Reveal, SectionHeading } from "@/components/palm/reveal";
 import { cn } from "@/lib/utils";
@@ -159,18 +159,9 @@ function Lightbox({ item, position, total, onClose, onNavigate }: LightboxProps)
 
 export function PageGallery() {
   const reduce = useReducedMotion();
-  const [activeCategory, setActiveCategory] = React.useState<
-    GalleryItem["category"] | "All"
-  >("All");
   const [openIndex, setOpenIndex] = React.useState<number | null>(null);
 
-  const filtered = React.useMemo(
-    () =>
-      activeCategory === "All"
-        ? GALLERY
-        : GALLERY.filter((item) => item.category === activeCategory),
-    [activeCategory]
-  );
+  const filtered = GALLERY;
 
   const lightboxItem: GalleryItem | null =
     openIndex !== null ? (filtered[openIndex] ?? null) : null;
@@ -265,41 +256,11 @@ export function PageGallery() {
         </motion.div>
       </section>
 
-      {/* ================= FILTERS + MASONRY GRID ================= */}
+      {/* ================= MASONRY GRID ================= */}
       <section aria-label="Gallery photographs" className="bg-cream">
         <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-14 md:px-8 lg:pb-28">
-          {/* Filter + count bar */}
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div
-              role="group"
-              aria-label="Filter photographs by category"
-              className="-mx-6 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:-mx-8 md:px-8 lg:mx-0 lg:px-0"
-            >
-              <div className="flex w-max items-center gap-3">
-                {GALLERY_CATEGORIES.map((category) => {
-                  const isActive = activeCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => {
-                        setActiveCategory(category);
-                        setOpenIndex(null);
-                      }}
-                      className={cn(
-                        "shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-[0.8rem] font-semibold tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
-                        isActive
-                          ? "border border-transparent bg-forest text-cream shadow-lg shadow-forest/25"
-                          : "border border-forest/15 bg-white text-ink/70 hover:border-forest/40 hover:text-forest"
-                      )}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* Count bar */}
+          <div className="flex items-center justify-end">
             <p
               aria-live="polite"
               className="whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground"
@@ -308,11 +269,8 @@ export function PageGallery() {
             </p>
           </div>
 
-          {/* Masonry grid — re-keyed per category to replay entrance */}
-          <div
-            key={activeCategory}
-            className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3"
-          >
+          {/* Masonry grid */}
+          <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
             {filtered.map((item, i) => (
               <motion.div
                 key={item.src}
@@ -338,25 +296,6 @@ export function PageGallery() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.07]"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/10 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-100"
-                    />
-
-                    {/* Category tag */}
-                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
-                      {item.category}
-                    </span>
-
-                    {/* Caption — slides up on hover */}
-                    <div className="absolute inset-x-0 bottom-0 translate-y-2 p-6 opacity-80 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-                      <span className="block font-serif text-xl font-semibold italic text-white">
-                        {item.title}
-                      </span>
-                      <span className="mt-1 block text-[0.7rem] uppercase tracking-[0.18em] text-white/70">
-                        {item.caption}
-                      </span>
-                    </div>
                   </div>
                 </button>
               </motion.div>

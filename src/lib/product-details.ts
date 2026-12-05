@@ -1491,6 +1491,198 @@ const bismarckPalmDetail: ProductDetail = {
   ],
 };
 
+const cutDatePalmTrunksDetail: ProductDetail = {
+  slug: "dry-date-trunk",
+  name: "Dry Date Trunk",
+  hero: {
+    eyebrow: "Phoenix Dactylifera Trunks",
+    headline: "Dry date palm trunks,",
+    accent: "raw character.",
+    description:
+      "Authentic sections of date palm trunk — the same diamond-grained columns that carry the crowns of our specimens — supplied cut to length for edging, planters, pillars and sculptural landscape features across Dubai and the UAE. A4 m section is450 AED.",
+    image: {
+      src: "/Dry date palm trunks/Dry-date-palm-trunks.webp",
+      alt: "Dry date palm trunk sections",
+    },
+  },
+  buyBox: {
+    badge: "Natural Character",
+    price: "450 AED",
+    specs: [
+      { label: "Form", value: "Dry trunk sections" },
+      { label: "Price", value: "450 AED ·4 m" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      {
+        src: "/Dry date palm trunks/Dry-date-palm-trunks.webp",
+        alt: "Dry date palm trunk sections",
+      },
+      {
+        src: "/Dry date palm trunks/Dry-date-palm-trunks-1.webp",
+        alt: "Dry date palm trunk, close view of the grain",
+      },
+      {
+        src: "/Dry date palm trunks/Dry-date-palm-trunks-2.webp",
+        alt: "Dry date palm trunk sections stacked",
+      },
+    ],
+  },
+  sections: [
+    {
+      kind: "prose",
+      eyebrow: "About This Material",
+      title: "A piece of the palm, repurposed.",
+      accent: "repurposed",
+      description:
+        "When date palms are pruned, renewed or removed, their trunks live a second life. Each section keeps the signature diamond texture written by years of retired fronds — a warm, fibrous column that no manufactured material can imitate. We cut, select and supply these trunks for landscapers, architects and homeowners who want genuine palm character in their projects.",
+    },
+    {
+      kind: "image",
+      src: "/Dry date palm trunks/Dry-date-palm-trunks.webp",
+      alt: "Dry date palm trunk sections",
+      caption: "Dry Date Trunk",
+      images: [
+        {
+          src: "/Dry date palm trunks/Dry-date-palm-trunks-1.webp",
+          alt: "Dry date palm trunk, close view of the grain",
+        },
+        {
+          src: "/Dry date palm trunks/Dry-date-palm-trunks-2.webp",
+          alt: "Dry date palm trunk sections stacked",
+        },
+      ],
+    },
+    {
+      kind: "pairs",
+      eyebrow: "Key Points",
+      title: "What defines these trunks.",
+      accent: "these trunks",
+      items: [
+        {
+          label: "Source",
+          value: "Genuine Phoenix dactylifera trunks from palm stock",
+        },
+        {
+          label: "Texture",
+          value: "Natural diamond-patterned grain, unique on every section",
+        },
+        {
+          label: "Cut",
+          value: "Supplied cut to your required length on request",
+        },
+        {
+          label: "Character",
+          value: "Warm fibrous tone that weathers beautifully outdoors",
+        },
+        {
+          label: "Weight",
+          value: "Dense and stable — ideal for freestanding features",
+        },
+        {
+          label: "Availability",
+          value: "Confirmed per order — stock varies with palm renewals",
+        },
+      ],
+    },
+    {
+      kind: "pricing",
+      eyebrow: "Price",
+      title: "Dry trunk pricing.",
+      accent: "pricing",
+      description:
+        "A4 m cut section of date palm trunk is450 AED. Longer or custom lengths are quoted on request.",
+      rows: [{ height: "4 m", price: "450 AED" }],
+    },
+    {
+      kind: "cards",
+      eyebrow: "Best For",
+      title: "Where they work best.",
+      accent: "works best",
+      description:
+        "A raw material with a refined result — at home in both contemporary and traditional landscapes.",
+      items: [
+        {
+          icon: "house",
+          title: "Villa Landscapes",
+          text: "Natural edging and accents that belong to the garden.",
+        },
+        {
+          icon: "trees",
+          title: "Planters & Beds",
+          text: "Hollowed sections make striking planters for palms and flowers.",
+        },
+        {
+          icon: "landmark",
+          title: "Pillars & Posts",
+          text: "Freestanding columns for gates, shading and boundary marks.",
+        },
+        {
+          icon: "building",
+          title: "Commercial Features",
+          text: "Textured elements for entrances, courtyards and display areas.",
+        },
+        {
+          icon: "flower",
+          title: "Events & Styling",
+          text: "Rustic backdrops and props for gatherings and photo settings.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      eyebrow: "Good To Know",
+      title: "Working with palm trunks.",
+      accent: "palm trunks",
+      description: "Simple guidance for a material that only improves with age.",
+      items: [
+        {
+          icon: "scissors",
+          title: "Cut to Size",
+          text: "Tell us the length and diameter you need — we prepare it before delivery.",
+        },
+        {
+          icon: "droplets",
+          title: "Outdoor Ready",
+          text: "Naturally resilient in the UAE climate; seal only if you want a glossier finish.",
+        },
+        {
+          icon: "shovel",
+          title: "Easy Setting",
+          text: "Stand on a level base or partially bury for stability.",
+        },
+        {
+          icon: "leaf",
+          title: "Living Pairings",
+          text: "Pairs beautifully with palms, succulents and desert planting.",
+        },
+        {
+          icon: "hammer",
+          title: "Workable",
+          text: "Can be drilled, shaped and fixed with standard tools.",
+        },
+        {
+          icon: "bug",
+          title: "Long-Lasting",
+          text: "Dried, inspected sections hold their character for years outdoors.",
+        },
+      ],
+    },
+    {
+      kind: "quote",
+      title: "Request a WhatsApp quotation.",
+      accent: "quotation",
+      text: "Send your required length, diameter, quantity and project location —4 m cut sections are450 AED and our team will reply with current stock, custom lengths and quotation.",
+      whatsappText:
+        "Hello The Palm Trees, I would like a quotation for dry date palm trunks (4 m —450 AED). My required length, diameter, quantity and project location are:",
+    },
+    {
+      kind: "closing",
+      text: "Every dry date palm trunk is selected, prepared and delivered to one standard — contact our team to confirm current stock, sizes, delivery and any on-site setting you need.",
+    },
+  ],
+};
+
 export const PRODUCT_DETAILS: ProductDetail[] = [
   pakistaniWashingtonDetail,
   coconutPalmDetail,
@@ -1499,6 +1691,7 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
   spanishWashingtonDetail,
   waxPalmDetail,
   bismarckPalmDetail,
+  cutDatePalmTrunksDetail,
 ];
 
 export function getProductDetail(slug: string): ProductDetail | undefined {

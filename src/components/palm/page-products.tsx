@@ -90,6 +90,20 @@ export const COLLECTION_CARDS = [
     tag: "3,600 AED / m",
     go: "#/products/bismarck-palm",
   },
+  {
+    slug: "dry-date-trunk",
+    name: "Dry Date Trunk",
+    epithet: "Raw Character",
+    latin: "Phoenix Dactylifera (cut trunks)",
+    short:
+      "Authentic date palm trunk sections for edging, planters, pillars and sculptural landscape features —4 m sections at450 AED.",
+    image: {
+      src: "/Dry date palm trunks/Dry-date-palm-trunks.webp",
+      alt: "Dry date palm trunk sections",
+    },
+    tag: "450 AED",
+    go: "#/products/dry-date-trunk",
+  },
 ];
 
 type CollectionCard = (typeof COLLECTION_CARDS)[number];
