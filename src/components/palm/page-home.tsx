@@ -180,8 +180,8 @@ export function PageHome({ onNavigate }: PageHomeProps) {
               className="absolute -left-5 -top-5 h-full w-full rounded-b-[2.5rem] rounded-t-[16rem] border border-mist"
             />
             <RevealImage
-              src={IMAGES.productSpecimen.src}
-              alt={IMAGES.productSpecimen.alt}
+              src="/Bismarck-Palm.webp"
+              alt="Bismarck palm tree with silver-blue fan fronds"
               className="relative aspect-[4/5] rounded-b-[2.5rem] rounded-t-[16rem] shadow-2xl shadow-forest/20"
               sizes="(max-width: 1024px) 100vw, 40vw"
             />

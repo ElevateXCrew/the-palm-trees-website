@@ -806,7 +806,7 @@ const coconutPalmDetail2: ProductDetail = {
 
 const datePalmDetail: ProductDetail = {
   slug: "date-palm",
-  name: "Date Palm",
+  name: "Date Palm Tree",
   hero: {
     eyebrow: "Date Palm",
     headline: "Date palms,",
@@ -858,7 +858,7 @@ const datePalmDetail: ProductDetail = {
       kind: "image",
       src: "/Phoenix-Dactylifera.webp",
       alt: "Phoenix dactylifera date palm tree",
-      caption: "Date Palm",
+      caption: "Date Palm Tree",
       wide: true,
       columns: 4,
       images: [
@@ -1010,6 +1010,73 @@ const datePalmDetail: ProductDetail = {
       text: "Trunk height customisation options are available to suit your landscaping needs — contact our team to confirm current stock, sizes, delivery and installation.",
     },
   ],
+};
+
+/* Date Palm — separate listing with its own imagery from public/Date-Palm. */
+const datePalmDetail2: ProductDetail = {
+  ...datePalmDetail,
+  slug: "date-palm-2",
+  name: "Date Palm",
+  hero: {
+    ...datePalmDetail.hero,
+    description:
+      "Phoenix dactylifera, commonly known as the date palm, is a flowering palm grown for its sweet, edible fruit and its timeless silhouette. Supplied at a3 m trunk height for3,000 AED — a symbol of abundance for UAE gardens, farms and public landscapes.",
+    image: { src: "/Date-Palm/Date-Palm.webp", alt: "Date palm tree" },
+  },
+  buyBox: {
+    ...datePalmDetail.buyBox,
+    price: "3,000 AED",
+    specs: [
+      { label: "Trunk Height", value: "3 m" },
+      { label: "Price", value: "3,000 AED" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      { src: "/Date-Palm/Date-Palm.webp", alt: "Date palm tree" },
+      { src: "/Date-Palm/Date-Palm-1.webp", alt: "Date palm tree, full view" },
+      { src: "/Date-Palm/Date-Palm-2.webp", alt: "Date palm tree, trunk detail" },
+    ],
+  },
+  sections: datePalmDetail.sections.map((section) => {
+    if (section.kind === "prose") {
+      return {
+        ...section,
+        title: "A date palm, ready for its place.",
+        accent: "ready for its place",
+        description:
+          "Recognisable by its thick, diamond-textured trunk and crown of long, feathered fronds, this is the classic date palm of the region — grown for its sweet fruit and its heritage. It anchors courtyards, avenues and public landscapes with instant character, and this specimen is supplied at a3 m trunk height, delivered and planted by our team.",
+      };
+    }
+    if (section.kind === "pricing") {
+      return {
+        ...section,
+        description:
+          "This size is currently available at a fixed price — request a quotation on WhatsApp for quantity, delivery and planting.",
+        rows: [{ height: "3 m", price: "3,000 AED" }],
+      };
+    }
+    if (section.kind === "quote") {
+      return {
+        ...section,
+        text: "Send your quantity and project location for a current quotation — the3 m trunk height is3,000 AED.",
+      };
+    }
+    if (section.kind === "image") {
+      return {
+        ...section,
+        src: "/Date-Palm/Date-Palm.webp",
+        alt: "Date palm tree",
+        caption: "Date Palm",
+        wide: false,
+        columns: 3,
+        images: [
+          { src: "/Date-Palm/Date-Palm-1.webp", alt: "Date palm tree, full view" },
+          { src: "/Date-Palm/Date-Palm-2.webp", alt: "Date palm tree, trunk detail" },
+        ],
+      };
+    }
+    return section;
+  }),
 };
 
 const spanishWashingtonDetail: ProductDetail = {
@@ -1766,6 +1833,7 @@ const cutDatePalmTrunksDetail: ProductDetail = {
 export const PRODUCT_DETAILS: ProductDetail[] = [
   coconutPalmDetail,
   coconutPalmDetail2,
+  datePalmDetail2,
   datePalmDetail,
   cutDatePalmTrunksDetail,
   oliveTreeDetail,

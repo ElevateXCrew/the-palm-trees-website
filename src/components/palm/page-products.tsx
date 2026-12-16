@@ -14,30 +14,8 @@ import { Reveal, SectionHeading } from "./reveal";
 /* Products currently offered — each links to a data-driven detail page. */
 export const COLLECTION_CARDS = [
   {
-    slug: "coconut-palm",
-    name: "Coconut Palm Tree",
-    epithet: "Tropical Shade",
-    latin: "Cocos nucifera",
-    short:
-      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
-    image: { src: "/coconut palm tree/coconut palm tree.webp", alt: "Coconut palm tree" },
-    tag: "From 1,600 AED",
-    go: "#/products/coconut-palm",
-  },
-  {
-    slug: "coconut-palm-2",
-    name: "Coconut Palm Plant",
-    epithet: "Tropical Shade",
-    latin: "Cocos nucifera",
-    short:
-      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 250 AED (1 M trunk height) to 880 AED.",
-    image: { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
-    tag: "From 250 AED",
-    go: "#/products/coconut-palm-2",
-  },
-  {
     slug: "date-palm",
-    name: "Date Palm",
+    name: "Date Palm Tree",
     epithet: "Timeless Abundance",
     latin: "Phoenix dactylifera",
     short:
@@ -59,6 +37,39 @@ export const COLLECTION_CARDS = [
     },
     tag: "450 AED",
     go: "#/products/dry-date-trunk",
+  },
+  {
+    slug: "date-palm-2",
+    name: "Date Palm",
+    epithet: "Timeless Abundance",
+    latin: "Phoenix dactylifera",
+    short:
+      "The classic date palm of the region — feathery blue-green fronds, a diamond-scarred trunk and sweet, edible dates.3,000 AED at3 m trunk height.",
+    image: { src: "/Date-Palm/Date-Palm.webp", alt: "Date palm tree" },
+    tag: "3,000 AED",
+    go: "#/products/date-palm-2",
+  },
+  {
+    slug: "coconut-palm",
+    name: "Coconut Palm Tree",
+    epithet: "Tropical Shade",
+    latin: "Cocos nucifera",
+    short:
+      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 1,600 AED (1 M trunk height) to 6,400 AED.",
+    image: { src: "/coconut palm tree/coconut palm tree.webp", alt: "Coconut palm tree" },
+    tag: "From 1,600 AED",
+    go: "#/products/coconut-palm",
+  },
+  {
+    slug: "coconut-palm-2",
+    name: "Coconut Palm Plant",
+    epithet: "Tropical Shade",
+    latin: "Cocos nucifera",
+    short:
+      "The signature palm of warm coastlines — arching fronds and instant tropical character, from 250 AED (1 M trunk height) to 880 AED.",
+    image: { src: "/Coconut-Palm-Tree.webp", alt: "Coconut palm tree" },
+    tag: "From 250 AED",
+    go: "#/products/coconut-palm-2",
   },
   {
     slug: "olive-tree",
