@@ -101,6 +101,8 @@ interface SectionHeadingProps {
   align?: "left" | "center";
   dark?: boolean;
   className?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
 }
 
 export function SectionHeading({
@@ -110,6 +112,8 @@ export function SectionHeading({
   align = "center",
   dark = false,
   className,
+  titleClassName,
+  descriptionClassName,
 }: SectionHeadingProps) {
   return (
     <Reveal
@@ -143,7 +147,8 @@ export function SectionHeading({
       <h2
         className={cn(
           "mt-5 font-serif text-4xl font-semibold leading-[1.08] text-balance sm:text-5xl",
-          dark ? "text-cream" : "text-forest"
+          dark ? "text-cream" : "text-forest",
+          titleClassName
         )}
       >
         {title}
@@ -153,7 +158,8 @@ export function SectionHeading({
           className={cn(
             "mt-5 max-w-2xl text-[1.05rem] leading-relaxed",
             dark ? "text-cream/70" : "text-muted-foreground",
-            align === "center" ? "mx-auto" : "text-left"
+            align === "center" ? "mx-auto" : "text-left",
+            descriptionClassName
           )}
         >
           {description}

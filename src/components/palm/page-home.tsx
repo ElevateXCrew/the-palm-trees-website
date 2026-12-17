@@ -172,7 +172,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
 
       {/* ================= PRODUCT INTRODUCTION ================= */}
       <section id="signature" aria-label="The Signature Date Palm introduction" className="bg-white">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pt-24 pb-6 md:px-8 lg:grid-cols-2 lg:gap-20 lg:pt-32 lg:pb-8">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pt-24 pb-4 md:px-8 lg:grid-cols-2 lg:gap-20 lg:pt-32 lg:pb-6">
           {/* Arch composition */}
           <Reveal className="relative mx-auto w-full max-w-[34rem]" y={36}>
             <div
@@ -238,7 +238,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
 
       {/* ================= VISUAL SHOWCASE ================= */}
       <section aria-label="Visual showcase" className="bg-white">
-        <div className="mx-auto w-full max-w-7xl px-6 pt-10 pb-24 md:px-8 lg:pt-12 lg:pb-32">
+        <div className="mx-auto w-full max-w-7xl px-6 pt-6 pb-24 md:px-8 lg:pt-8 lg:pb-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               align="left"
@@ -250,6 +250,8 @@ export function PageHome({ onNavigate }: PageHomeProps) {
                 </>
               }
               description="A glimpse of the spaces our date palms call home — from quiet private gardens to golden nursery rows."
+              titleClassName="text-[1.75rem] sm:text-4xl md:text-5xl"
+              descriptionClassName="text-[0.92rem] md:text-[1.05rem]"
             />
             <Reveal delay={0.2}>
               <LuxuryButton
