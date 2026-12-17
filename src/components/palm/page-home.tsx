@@ -172,7 +172,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
 
       {/* ================= PRODUCT INTRODUCTION ================= */}
       <section id="signature" aria-label="The Signature Date Palm introduction" className="bg-white">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pt-24 pb-10 md:px-8 lg:grid-cols-2 lg:gap-20 lg:pt-32 lg:pb-14">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pt-24 pb-6 md:px-8 lg:grid-cols-2 lg:gap-20 lg:pt-32 lg:pb-8">
           {/* Arch composition */}
           <Reveal className="relative mx-auto w-full max-w-[34rem]" y={36}>
             <div
@@ -238,7 +238,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
 
       {/* ================= VISUAL SHOWCASE ================= */}
       <section aria-label="Visual showcase" className="bg-white">
-        <div className="mx-auto w-full max-w-7xl px-6 pt-14 pb-24 md:px-8 lg:pt-16 lg:pb-32">
+        <div className="mx-auto w-full max-w-7xl px-6 pt-10 pb-24 md:px-8 lg:pt-12 lg:pb-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               align="left"
