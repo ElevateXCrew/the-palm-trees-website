@@ -128,39 +128,57 @@ export const PROMISE_STRIP = [
 
 export const SHOWCASE = [
   {
-    image: IMAGES.gardenEvent,
-    title: "Garden Soirées",
-    caption: "Canopies that host a thousand evenings",
+    image: {
+      src: "/gallery/gallery-01.webp",
+      alt: "Row of mature fan palms rising above green groundcover",
+    },
+    title: "Fan Palm Avenue",
+    caption: "Mature fan palms holding a green line against the sky",
     span: "md:col-span-2 md:row-span-2",
   },
   {
-    image: IMAGES.datesYellow,
-    title: "Golden Clusters",
-    caption: "Sweetness forming under the desert sun",
+    image: {
+      src: "/gallery/gallery-05.webp",
+      alt: "Date palm crown of fronds against a clear blue sky",
+    },
+    title: "Crown Against Blue",
+    caption: "Fronds drawn against the desert sky",
     span: "",
   },
   {
-    image: IMAGES.villaGarden,
-    title: "Private Retreats",
-    caption: "Statement palms for villa poolsides",
+    image: {
+      src: "/Olive trees/olive trees-1.webp",
+      alt: "Olive tree with a characterful trunk and silvery canopy",
+    },
+    title: "Silver & Shade",
+    caption: "An olive tree — patience, trunk and quiet canopy",
     span: "",
   },
   {
-    image: IMAGES.plantation,
-    title: "The Nursery Rows",
-    caption: "Where every palm begins its story",
+    image: {
+      src: "/gallery/gallery-04.webp",
+      alt: "Neat rows of date palms in a cultivated grove",
+    },
+    title: "Grove Lines",
+    caption: "Rhythm and order in the grove rows",
     span: "md:col-span-2",
   },
   {
-    image: IMAGES.nurseryAvenue,
-    title: "Young Avenues",
-    caption: "The next generation, lined and waiting",
+    image: {
+      src: "/Coconut Palm Plant/Coconut palm plant-1.webp",
+      alt: "Coconut palm tree with arching fronds",
+    },
+    title: "Tropical Presence",
+    caption: "A coconut palm bringing movement to the landscape",
     span: "",
   },
   {
-    image: IMAGES.datesRed,
-    title: "Harvest Glow",
-    caption: "Heavy with the promise of summer",
+    image: {
+      src: "/Bismarck Palm/Bismarck Palm-2.webp",
+      alt: "Close view of Bismarck palm silver-blue fronds",
+    },
+    title: "Fronds in Full Fan",
+    caption: "Silver-blue fronds that anchor any focal point",
     span: "",
   },
 ] as const;

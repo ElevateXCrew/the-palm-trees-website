@@ -172,7 +172,7 @@ export function PageHome({ onNavigate }: PageHomeProps) {
 
       {/* ================= PRODUCT INTRODUCTION ================= */}
       <section id="signature" aria-label="The Signature Date Palm introduction" className="bg-white">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-6 py-24 md:px-8 lg:grid-cols-2 lg:gap-20 lg:py-32">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pt-24 pb-10 md:px-8 lg:grid-cols-2 lg:gap-20 lg:pt-32 lg:pb-14">
           {/* Arch composition */}
           <Reveal className="relative mx-auto w-full max-w-[34rem]" y={36}>
             <div
@@ -180,8 +180,8 @@ export function PageHome({ onNavigate }: PageHomeProps) {
               className="absolute -left-5 -top-5 h-full w-full rounded-b-[2.5rem] rounded-t-[16rem] border border-mist"
             />
             <RevealImage
-              src="/Bismarck-Palm.webp"
-              alt="Bismarck palm tree with silver-blue fan fronds"
+              src="/Date-Palm/Date-Palm-2.webp"
+              alt="Date palm tree with silver-blue fan fronds"
               className="relative aspect-[4/5] rounded-b-[2.5rem] rounded-t-[16rem] shadow-2xl shadow-forest/20"
               sizes="(max-width: 1024px) 100vw, 40vw"
             />
@@ -236,49 +236,63 @@ export function PageHome({ onNavigate }: PageHomeProps) {
         </div>
       </section>
 
-      {/* ================= WHY CHOOSE US ================= */}
-      <section
-        aria-label="Why choose The Palm Trees"
-        className="bg-mist/60 bg-[radial-gradient(ellipse_at_top,rgba(112,169,130,0.12),transparent_60%)]"
-      >
-        <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-8 lg:py-32">
-          <SectionHeading
-            eyebrow="Why The Palm Trees"
-            title={
-              <>
-                Chosen by those who accept{" "}
-                <span className="italic text-moss">nothing ordinary</span>.
-              </>
-            }
-            description="Six promises that shape everything we grow, deliver and plant across the Emirates."
-          />
+      {/* ================= VISUAL SHOWCASE ================= */}
+      <section aria-label="Visual showcase" className="bg-white">
+        <div className="mx-auto w-full max-w-7xl px-6 pt-14 pb-24 md:px-8 lg:pt-16 lg:pb-32">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              align="left"
+              eyebrow="Visual Showcase"
+              title={
+                <>
+                  Life beneath the{" "}
+                  <span className="italic text-moss">palms</span>.
+                </>
+              }
+              description="A glimpse of the spaces our date palms call home — from quiet private gardens to golden nursery rows."
+            />
+            <Reveal delay={0.2}>
+              <LuxuryButton
+                variant="outline"
+                onClick={() => onNavigate("gallery")}
+                icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                View the Collection
+              </LuxuryButton>
+            </Reveal>
+          </div>
 
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {WHY_CHOOSE_US.map((item, i) => {
-              const Icon = whyIcons[item.key];
-              return (
-                <Reveal key={item.key} delay={i * 0.08} className="h-full">
-                  <article className="group relative h-full overflow-hidden rounded-[1px] border border-forest/8 bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:border-forest/15 hover:shadow-[0_28px_60px_-18px_rgba(18,61,42,0.28)]">
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-7 top-6 font-serif text-4xl font-semibold text-mist transition-colors duration-500 group-hover:text-sage/40"
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-forest text-cream transition-all duration-500 group-hover:scale-105 group-hover:bg-moss">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-6 font-serif text-[1.45rem] font-semibold text-forest">
+          <div className="mt-14 grid auto-rows-[170px] grid-cols-2 gap-4 sm:auto-rows-[200px] md:auto-rows-[230px] md:grid-cols-4">
+            {SHOWCASE.map((item, i) => (
+              <Reveal
+                key={item.title}
+                delay={i * 0.06}
+                className={item.span}
+                y={24}
+              >
+                <figure className="group relative h-full w-full cursor-pointer overflow-hidden rounded-[1.4rem]">
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-forest-deep/5 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 translate-y-1.5 p-5 transition-transform duration-500 group-hover:translate-y-0">
+                    <p className="font-serif text-lg font-semibold italic text-white">
                       {item.title}
-                    </h3>
-                    <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">
-                      {item.text}
                     </p>
-                  </article>
-                </Reveal>
-              );
-            })}
-
+                    <p className="mt-0.5 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-white/65 opacity-0 transition-all duration-500 group-hover:opacity-100">
+                      {item.caption}
+                    </p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -337,63 +351,49 @@ export function PageHome({ onNavigate }: PageHomeProps) {
           </Reveal>
         </div>
       </section>
-      {/* ================= VISUAL SHOWCASE ================= */}
-      <section aria-label="Visual showcase" className="bg-white">
+      {/* ================= WHY CHOOSE US ================= */}
+      <section
+        aria-label="Why choose The Palm Trees"
+        className="bg-mist/60 bg-[radial-gradient(ellipse_at_top,rgba(112,169,130,0.12),transparent_60%)]"
+      >
         <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-8 lg:py-32">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              align="left"
-              eyebrow="Visual Showcase"
-              title={
-                <>
-                  Life beneath the{" "}
-                  <span className="italic text-moss">palms</span>.
-                </>
-              }
-              description="A glimpse of the spaces our date palms call home — from quiet private gardens to golden nursery rows."
-            />
-            <Reveal delay={0.2}>
-              <LuxuryButton
-                variant="outline"
-                onClick={() => onNavigate("gallery")}
-                icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-              >
-                View the Collection
-              </LuxuryButton>
-            </Reveal>
-          </div>
+          <SectionHeading
+            eyebrow="Why The Palm Trees"
+            title={
+              <>
+                Chosen by those who accept{" "}
+                <span className="italic text-moss">nothing ordinary</span>.
+              </>
+            }
+            description="Six promises that shape everything we grow, deliver and plant across the Emirates."
+          />
 
-          <div className="mt-14 grid auto-rows-[170px] grid-cols-2 gap-4 sm:auto-rows-[200px] md:auto-rows-[230px] md:grid-cols-4">
-            {SHOWCASE.map((item, i) => (
-              <Reveal
-                key={item.title}
-                delay={i * 0.06}
-                className={item.span}
-                y={24}
-              >
-                <figure className="group relative h-full w-full cursor-pointer overflow-hidden rounded-[1.4rem]">
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-forest-deep/5 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 translate-y-1.5 p-5 transition-transform duration-500 group-hover:translate-y-0">
-                    <p className="font-serif text-lg font-semibold italic text-white">
+          <div className="mt-16 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
+            {WHY_CHOOSE_US.map((item, i) => {
+              const Icon = whyIcons[item.key];
+              return (
+                <Reveal key={item.key} delay={i * 0.08} className="h-full">
+                  <article className="group relative h-full overflow-hidden rounded-[1px] border border-forest/8 bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:border-forest/15 hover:shadow-[0_28px_60px_-18px_rgba(18,61,42,0.28)]">
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-7 top-6 font-serif text-4xl font-semibold text-mist transition-colors duration-500 group-hover:text-sage/40"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex h-13 w-13 items-center justify-center rounded-2xl bg-forest text-cream transition-all duration-500 group-hover:scale-105 group-hover:bg-moss">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-6 font-serif text-[1.45rem] font-semibold text-forest">
                       {item.title}
+                    </h3>
+                    <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">
+                      {item.text}
                     </p>
-                    <p className="mt-0.5 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-white/65 opacity-0 transition-all duration-500 group-hover:opacity-100">
-                      {item.caption}
-                    </p>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+                  </article>
+                </Reveal>
+              );
+            })}
+
           </div>
         </div>
       </section>
