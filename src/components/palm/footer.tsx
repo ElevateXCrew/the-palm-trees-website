@@ -152,6 +152,7 @@ export function Footer({ onNavigate }: FooterProps) {
             © {new Date().getFullYear()} {SITE.name}. All rights
             reserved.
           </p>
+          <p className="text-cream/60">Developed by ElevateXCrew</p>
           <div className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-4 sm:text-right">
             <p>
               Dubai · United Arab Emirates — Demonstration site; imagery &
