@@ -234,4 +234,20 @@ export const GALLERY: GalleryItem[] = [
     category: "Nursery & Craft",
     ratio: "tall",
   },
+  {
+    src: "/gallery/gallery-15.webp",
+    alt: "Dry date palm trunk pedestals topped with glass display cases at an exhibition",
+    title: "Trunk Pedestals",
+    caption: "Dry date palm trunks reimagined as display plinths",
+    category: "Nursery & Craft",
+    ratio: "wide",
+  },
+  {
+    src: "/gallery/gallery-16.webp",
+    alt: "Dry date palm trunk columns supporting glass display cases indoors",
+    title: "Crafted Displays",
+    caption: "Palm-trunk plinths carrying glass cases for an event setting",
+    category: "Nursery & Craft",
+    ratio: "tall",
+  },
 ];
