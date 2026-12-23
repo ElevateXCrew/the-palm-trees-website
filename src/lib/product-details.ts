@@ -1830,12 +1830,89 @@ const cutDatePalmTrunksDetail: ProductDetail = {
   ],
 };
 
+/* Dry Date Palm Tree Trunk — sibling listing with its own pricing (3 m — 250 AED). */
+const cutDatePalmTrunksDetail2: ProductDetail = {
+  ...cutDatePalmTrunksDetail,
+  slug: "dry-date-palm-tree-trunk",
+  name: "Dry Date Palm Tree Trunk",
+  hero: {
+    ...cutDatePalmTrunksDetail.hero,
+    description:
+      "Authentic sections of date palm trunk — the same diamond-grained columns that carry the crowns of our specimens — supplied cut to length for edging, planters, pillars and sculptural landscape features across Dubai and the UAE. A 3 m section is 250 AED.",
+    image: {
+      src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk.webp",
+      alt: "Dry date palm tree trunk sections",
+    },
+  },
+  buyBox: {
+    ...cutDatePalmTrunksDetail.buyBox,
+    price: "250 AED",
+    specs: [
+      { label: "Form", value: "Dry trunk sections" },
+      { label: "Price", value: "250 AED · 3 m" },
+      { label: "Stock", value: "In Stock", highlight: true },
+    ],
+    gallery: [
+      {
+        src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk.webp",
+        alt: "Dry date palm tree trunk sections",
+      },
+      {
+        src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk-1.webp",
+        alt: "Dry date palm tree trunk, close view of the grain",
+      },
+      {
+        src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk-2.webp",
+        alt: "Dry date palm tree trunk sections stacked",
+      },
+    ],
+  },
+  sections: cutDatePalmTrunksDetail.sections.map((section) => {
+    if (section.kind === "image") {
+      return {
+        ...section,
+        src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk.webp",
+        alt: "Dry date palm tree trunk sections",
+        caption: "Dry Date Palm Tree Trunk",
+        images: [
+          {
+            src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk-1.webp",
+            alt: "Dry date palm tree trunk, close view of the grain",
+          },
+          {
+            src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk-2.webp",
+            alt: "Dry date palm tree trunk sections stacked",
+          },
+        ],
+      };
+    }
+    if (section.kind === "pricing") {
+      return {
+        ...section,
+        description:
+          "A 3 m cut section of date palm trunk is 250 AED. Longer or custom lengths are quoted on request.",
+        rows: [{ height: "3 m", price: "250 AED" }],
+      };
+    }
+    if (section.kind === "quote") {
+      return {
+        ...section,
+        text: "Send your required length, diameter, quantity and project location — 3 m cut sections are 250 AED and our team will reply with current stock, custom lengths and quotation.",
+        whatsappText:
+          "Hello The Palm Trees, I would like a quotation for dry date palm trunks (3 m — 250 AED). My required length, diameter, quantity and project location are:",
+      };
+    }
+    return section;
+  }),
+};
+
 export const PRODUCT_DETAILS: ProductDetail[] = [
   coconutPalmDetail,
   coconutPalmDetail2,
   datePalmDetail2,
   datePalmDetail,
   cutDatePalmTrunksDetail,
+  cutDatePalmTrunksDetail2,
   oliveTreeDetail,
   pakistaniWashingtonDetail,
   spanishWashingtonDetail,

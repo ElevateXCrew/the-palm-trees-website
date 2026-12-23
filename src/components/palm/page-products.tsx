@@ -39,6 +39,20 @@ export const COLLECTION_CARDS = [
     go: "#/products/dry-date-trunk",
   },
   {
+    slug: "dry-date-palm-tree-trunk",
+    name: "Dry Date Palm Tree Trunk",
+    epithet: "Raw Character",
+    latin: "Phoenix Dactylifera (cut trunks)",
+    short:
+      "Authentic date palm trunk sections for edging, planters, pillars and sculptural landscape features — 3 m sections at 250 AED.",
+    image: {
+      src: "/Dry Date Palm Tree Trunk/dry-date-palm-tree-trunk.webp",
+      alt: "Dry date palm tree trunk sections",
+    },
+    tag: "250 AED",
+    go: "#/products/dry-date-palm-tree-trunk",
+  },
+  {
     slug: "date-palm-2",
     name: "Date Palm",
     epithet: "Timeless Abundance",
